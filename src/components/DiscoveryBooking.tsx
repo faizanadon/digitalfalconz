@@ -302,40 +302,39 @@ export default function DiscoveryBooking({
 }
 
 /**
- * Calendly inline widget. Manual init (instead of the snippet's auto-init)
- * so it also mounts after client-side navigation, when widget.js is
- * already loaded. Same widget, same 700px height as Calendly's snippet.
+ * Calendly inline embed as a plain iframe (the same iframe Calendly's
+ * widget.js would inject). Rendering it directly in the page HTML lets the
+ * browser start loading Calendly immediately, instead of waiting for
+ * hydration + widget.js — noticeably faster first paint of the calendar.
+ * Height behaviour is identical: fixed 700px, content scrolls inside
+ * (verified live 2026-11-30 — the widget never auto-grows).
  */
 function CalendlyEmbed({ url }: { url: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    type CalendlyApi = {
-      initInlineWidget: (opts: { url: string; parentElement: HTMLElement }) => void;
-    };
-    const w = window as unknown as { Calendly?: CalendlyApi };
-    const init = () => {
-      if (w.Calendly && el.childElementCount === 0) {
-        w.Calendly.initInlineWidget({ url, parentElement: el });
-      }
-    };
-    if (w.Calendly) {
-      init();
-      return;
-    }
-    const SRC = "https://assets.calendly.com/assets/external/widget.js";
-    const existing = document.querySelector<HTMLScriptElement>(`script[src="${SRC}"]`);
-    if (existing) {
-      existing.addEventListener("load", init);
-      return () => existing.removeEventListener("load", init);
-    }
-    const s = document.createElement("script");
-    s.src = SRC;
-    s.async = true;
-    s.addEventListener("load", init);
-    document.body.appendChild(s);
-    return () => s.removeEventListener("load", init);
-  }, [url]);
-  return <div ref={ref} className="book-calendly" style={{ minWidth: 320, height: 700 }} />;
+  return (
+    <>
+      <link rel="preconnect" href="https://calendly.com" />
+      <div className="book-calendly" style={{ minWidth: 320, position: "relative" }}>
+        <span
+          className="mono"
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "#8a877e",
+          }}
+        >
+          Loading calendar…
+        </span>
+        <iframe
+          src={`${url}?embed_domain=www.digitalfalconz.com&embed_type=Inline`}
+          title="Book a 30-minute call with DigitalFalconz"
+          loading="eager"
+          style={{ position: "relative", width: "100%", height: 700, border: "none", display: "block" }}
+        />
+      </div>
+    </>
+  );
 }
