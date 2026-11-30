@@ -520,7 +520,7 @@ export default function KeystoneRealEstate() {
             <span>© 2026 Keystone Realty — a real estate template</span>
             <span>
               Website template by{" "}
-              <a href="https://digitalfalconz.com">DigitalFalconz</a>
+              <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
             </span>
           </div>
         </div>

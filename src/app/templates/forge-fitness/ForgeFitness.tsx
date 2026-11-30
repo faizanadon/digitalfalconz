@@ -497,7 +497,7 @@ export default function ForgeFitness() {
             <span>© 2026 Forge Fitness Club. Train hard, recover harder.</span>
             <span>
               Website template by{" "}
-              <a href="https://digitalfalconz.com">DigitalFalconz</a>
+              <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
             </span>
           </div>
         </div>

@@ -458,7 +458,7 @@ export default function AtelierInterior() {
             <span>© 2026 Atelier — Interior Design Studio</span>
             <span>
               Website template by{" "}
-              <a href="https://digitalfalconz.com">DigitalFalconz</a>
+              <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
             </span>
           </div>
         </div>

@@ -707,7 +707,7 @@ export default function SurfRetreat() {
           </div>
           <span className="srf-footer-copy">
             © 2026 Salt &amp; Swell Retreat · Website template by{" "}
-            <a href="https://digitalfalconz.com">DigitalFalconz</a>
+            <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
           </span>
         </div>
       </footer>

@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Free Discovery Call | DigitalFalconz",
   description:
     "In this 30-minute call, we will review your current marketing and lead generation, identify your biggest growth opportunities, and map out clear next steps for your business. No obligation and no pressure — just a clear plan.",
-  alternates: { canonical: "https://digitalfalconz.com/discovery" },
+  alternates: { canonical: "https://www.digitalfalconz.com/discovery" },
 };
 
 export default function DiscoveryPage() {

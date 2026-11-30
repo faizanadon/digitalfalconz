@@ -652,7 +652,7 @@ export default function MountainLodge() {
           </div>
           <span className="mtl-footer-copy">
             © 2026 Alder &amp; Pine Lodge · Website template by{" "}
-            <a href="https://digitalfalconz.com">DigitalFalconz</a>
+            <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
           </span>
         </div>
       </footer>

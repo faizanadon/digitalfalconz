@@ -10,11 +10,11 @@ export const metadata: Metadata = (() => {
 const LODGING_BUSINESS = {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
-  "@id": "https://digitalfalconz.com/templates/glamping-retreat#business",
+  "@id": "https://www.digitalfalconz.com/templates/glamping-retreat#business",
   name: "Ember & Oak — Glamping Retreat",
   description:
     "Safari tents in forty acres of Cotswold woodland with campfire evenings, woodland walks, outdoor cooking and slow mornings.",
-  url: "https://digitalfalconz.com/templates/glamping-retreat",
+  url: "https://www.digitalfalconz.com/templates/glamping-retreat",
   telephone: "+44 1608 000 000",
   email: "stay@emberandoak.co.uk",
   priceRange: "$$",

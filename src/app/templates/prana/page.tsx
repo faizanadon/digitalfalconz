@@ -10,11 +10,11 @@ export const metadata: Metadata = (() => {
 const RESORT_BUSINESS = {
   "@context": "https://schema.org",
   "@type": "Resort",
-  "@id": "https://digitalfalconz.com/templates/prana#business",
+  "@id": "https://www.digitalfalconz.com/templates/prana#business",
   name: "Prana — Yoga & Wellness Retreat",
   description:
     "A small yoga and wellness retreat on the banks of the Ganges in Rishikesh: sunrise practice, workshops, slow food, river evenings and stays in the garden.",
-  url: "https://digitalfalconz.com/templates/prana",
+  url: "https://www.digitalfalconz.com/templates/prana",
   telephone: "+91 135 000 0000",
   email: "hello@prana-rishikesh.com",
   priceRange: "$$",

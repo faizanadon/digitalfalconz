@@ -551,7 +551,7 @@ export default function GlampingRetreat() {
           </div>
           <span className="glp-footer-copy">
             © 2026 Ember &amp; Oak Glamping · Website template by{" "}
-            <a href="https://digitalfalconz.com">DigitalFalconz</a>
+            <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
           </span>
         </div>
       </footer>

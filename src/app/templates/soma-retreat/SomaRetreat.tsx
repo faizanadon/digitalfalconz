@@ -504,7 +504,7 @@ export default function SomaRetreat() {
             <em>Peace comes from within. Do not seek it without.</em>
             <span>
               Website template by{" "}
-              <a href="https://digitalfalconz.com">DigitalFalconz</a>
+              <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
             </span>
           </div>
         </div>

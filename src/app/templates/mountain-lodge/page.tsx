@@ -10,11 +10,11 @@ export const metadata: Metadata = (() => {
 const LODGING_BUSINESS = {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
-  "@id": "https://digitalfalconz.com/templates/mountain-lodge#business",
+  "@id": "https://www.digitalfalconz.com/templates/mountain-lodge#business",
   name: "Alder & Pine — Mountain Lodge",
   description:
     "Alpine cabins above Zermatt with guided hikes, lake swims, fireside evenings and slow mornings.",
-  url: "https://digitalfalconz.com/templates/mountain-lodge",
+  url: "https://www.digitalfalconz.com/templates/mountain-lodge",
   telephone: "+41 27 000 00 00",
   email: "stay@alderandpine.ch",
   priceRange: "$$",

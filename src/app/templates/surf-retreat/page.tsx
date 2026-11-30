@@ -10,11 +10,11 @@ export const metadata: Metadata = (() => {
 const LODGING_BUSINESS = {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
-  "@id": "https://digitalfalconz.com/templates/surf-retreat#business",
+  "@id": "https://www.digitalfalconz.com/templates/surf-retreat#business",
   name: "Salt & Swell — Surf Retreat",
   description:
     "A surf retreat on the Ericeira coast with daily lessons, longboard mornings, cliff walks and slow evenings.",
-  url: "https://digitalfalconz.com/templates/surf-retreat",
+  url: "https://www.digitalfalconz.com/templates/surf-retreat",
   telephone: "+351 261 000 000",
   email: "stay@saltandswell.com",
   priceRange: "$$",

@@ -10,11 +10,11 @@ export const metadata: Metadata = (() => {
 const LODGING_BUSINESS = {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
-  "@id": "https://digitalfalconz.com/templates/vineyard-retreat#business",
+  "@id": "https://www.digitalfalconz.com/templates/vineyard-retreat#business",
   name: "Vine & Stone — Vineyard Retreat",
   description:
     "A vineyard stay in the Douro Valley with tastings in the cellar, terrace dinners, river walks and slow evenings.",
-  url: "https://digitalfalconz.com/templates/vineyard-retreat",
+  url: "https://www.digitalfalconz.com/templates/vineyard-retreat",
   telephone: "+351 254 000 000",
   email: "stay@vineandstone.com",
   priceRange: "$$",

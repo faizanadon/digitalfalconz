@@ -478,7 +478,7 @@ export default function LumiereSalon() {
             <span>Lumière Salon &amp; Spa · 12 Rosewater Lane, Mayfair</span>
             <span>
               Website template by{" "}
-              <a href="https://digitalfalconz.com">DigitalFalconz</a>
+              <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
             </span>
           </div>
         </div>

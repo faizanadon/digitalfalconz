@@ -10,11 +10,11 @@ export const metadata: Metadata = (() => {
 const RESORT_BUSINESS = {
   "@context": "https://schema.org",
   "@type": "Resort",
-  "@id": "https://digitalfalconz.com/templates/sattva#business",
+  "@id": "https://www.digitalfalconz.com/templates/sattva#business",
   name: "Sattva — Ayurveda & Detox Retreat",
   description:
     "A slow Ayurveda and detox retreat on the Alleppey backwaters in Kerala: dosha consultation, daily treatments, a seven-day ritual, stays by the water and a booking form.",
-  url: "https://digitalfalconz.com/templates/sattva",
+  url: "https://www.digitalfalconz.com/templates/sattva",
   telephone: "+91 477 000 0000",
   email: "hello@sattva-kerala.com",
   priceRange: "$$",

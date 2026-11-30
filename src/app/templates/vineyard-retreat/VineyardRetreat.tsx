@@ -725,7 +725,7 @@ export default function VineyardRetreat() {
           </div>
           <span className="vny-footer-copy">
             © 2026 Vine &amp; Stone Quinta · Website template by{" "}
-            <a href="https://digitalfalconz.com">DigitalFalconz</a>
+            <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
           </span>
         </div>
       </footer>

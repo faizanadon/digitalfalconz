@@ -661,7 +661,7 @@ export default function DesertRetreat() {
           </div>
           <span className="dst-footer-copy">
             © 2026 Dune &amp; Star Camp · Website template by{" "}
-            <a href="https://digitalfalconz.com">DigitalFalconz</a>
+            <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
           </span>
         </div>
       </footer>

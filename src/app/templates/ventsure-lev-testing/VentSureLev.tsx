@@ -753,7 +753,7 @@ export default function VentSureLev() {
           <span className="lv-footer-word">VENTSURE</span>
           <span className="lv-footer-copy">
             © 2026 VentSure Ltd · Website template by{" "}
-            <a href="https://digitalfalconz.com">DigitalFalconz</a>
+            <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
           </span>
         </div>
       </footer>

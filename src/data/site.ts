@@ -1,7 +1,7 @@
 // Site constants + SEO metadata from SEO_PAGE_METADATA.json.
 export const site = {
   name: 'DigitalFalconz',
-  domain: 'https://digitalfalconz.com',
+  domain: 'https://www.digitalfalconz.com',
   email: 'contact@digitalfalconz.com',
   phoneUK: '+44 7988 594240',
   phoneUKHref: 'tel:+447988594240',
@@ -12,7 +12,7 @@ export const pageMeta = {
   "/": {
     "page_type": "main",
     "url_path": "/",
-    "canonical": "https://digitalfalconz.com/",
+    "canonical": "https://www.digitalfalconz.com/",
     "seo_title": "DigitalFalconz | Digital Marketing, Software & AI Agency",
     "title_chars": 56,
     "meta_description": "DigitalFalconz connects performance marketing, websites, software development, branding and AI automation to help ambitious businesses grow.",
@@ -25,7 +25,7 @@ export const pageMeta = {
   "/services": {
     "page_type": "main",
     "url_path": "/services",
-    "canonical": "https://digitalfalconz.com/services",
+    "canonical": "https://www.digitalfalconz.com/services",
     "seo_title": "Digital Marketing, Software & AI Services | DigitalFalconz",
     "title_chars": 58,
     "meta_description": "Explore DigitalFalconz services: lead generation, SEO, paid ads, websites, custom software, AI agents, CRM, branding, video, analytics and CRO.",
@@ -38,7 +38,7 @@ export const pageMeta = {
   "/work": {
     "page_type": "main",
     "url_path": "/work",
-    "canonical": "https://digitalfalconz.com/work",
+    "canonical": "https://www.digitalfalconz.com/work",
     "seo_title": "Selected Work & Digital Projects | DigitalFalconz",
     "title_chars": 49,
     "meta_description": "Explore DigitalFalconz website, marketing, software, branding and automation work through authorised projects and clearly labelled demonstrations.",
@@ -51,7 +51,7 @@ export const pageMeta = {
   "/industries": {
     "page_type": "main",
     "url_path": "/industries",
-    "canonical": "https://digitalfalconz.com/industries",
+    "canonical": "https://www.digitalfalconz.com/industries",
     "seo_title": "Retreat & Corporate Offsite Solutions | DigitalFalconz",
     "title_chars": 54,
     "meta_description": "Websites, lead generation, booking systems and CRM automation for retreat operators and corporate offsite planners. Explore DigitalFalconz solutions.",
@@ -64,7 +64,7 @@ export const pageMeta = {
   "/all-industries": {
     "page_type": "main",
     "url_path": "/all-industries",
-    "canonical": "https://digitalfalconz.com/all-industries",
+    "canonical": "https://www.digitalfalconz.com/all-industries",
     "seo_title": "Industries We Serve | DigitalFalconz Growth & Technology",
     "title_chars": 56,
     "meta_description": "Explore marketing, websites, software, CRM and AI automation for B2B services, HVAC, security, SaaS, e-commerce, manufacturing and more.",
@@ -77,7 +77,7 @@ export const pageMeta = {
   "/contact": {
     "page_type": "main",
     "url_path": "/contact",
-    "canonical": "https://digitalfalconz.com/contact",
+    "canonical": "https://www.digitalfalconz.com/contact",
     "seo_title": "Contact DigitalFalconz | Marketing, Software & AI Projects",
     "title_chars": 58,
     "meta_description": "Contact DigitalFalconz about lead generation, websites, custom software, CRM, AI automation, branding or video. UK and US telephone contacts available.",
@@ -104,7 +104,7 @@ export const pageMeta = {
   "/terms": {
     "page_type": "main",
     "url_path": "/terms",
-    "canonical": "https://digitalfalconz.com/terms",
+    "canonical": "https://www.digitalfalconz.com/terms",
     "seo_title": "Website Terms | DigitalFalconz",
     "title_chars": 29,
     "meta_description": "Website terms for digitalfalconz.com — using the site and contacting DigitalFalconz about a project.",
@@ -117,7 +117,7 @@ export const pageMeta = {
   "/faq": {
     "page_type": "main",
     "url_path": "/faq",
-    "canonical": "https://digitalfalconz.com/faq",
+    "canonical": "https://www.digitalfalconz.com/faq",
     "seo_title": "DigitalFalconz FAQ | Services, Pricing, AI & Development",
     "title_chars": 56,
     "meta_description": "Answers to common questions about DigitalFalconz marketing, lead generation, software, AI agents, CRM, branding, videos, pricing and project ownership.",
@@ -130,7 +130,7 @@ export const pageMeta = {
   "/services/ai-chatbots": {
     "page_type": "service",
     "url_path": "/services/ai-chatbots",
-    "canonical": "https://digitalfalconz.com/services/ai-chatbots",
+    "canonical": "https://www.digitalfalconz.com/services/ai-chatbots",
     "seo_title": "AI Chatbot Development & Integration Services | DigitalFalconz",
     "title_chars": 62,
     "meta_description": "Build conversational assistants that support routine customer questions, capture context and pass conversations to people or business systems when needed.",
@@ -143,7 +143,7 @@ export const pageMeta = {
   "/services/ai-search-visibility": {
     "page_type": "service",
     "url_path": "/services/ai-search-visibility",
-    "canonical": "https://digitalfalconz.com/services/ai-search-visibility",
+    "canonical": "https://www.digitalfalconz.com/services/ai-search-visibility",
     "seo_title": "AI Search Optimisation (AEO/GEO) Services | DigitalFalconz",
     "title_chars": 58,
     "meta_description": "Strengthen the information, evidence and search foundations that help customers discover and evaluate your brand across search and AI-assisted experiences.",
@@ -156,7 +156,7 @@ export const pageMeta = {
   "/services/ai-voice-agents": {
     "page_type": "service",
     "url_path": "/services/ai-voice-agents",
-    "canonical": "https://digitalfalconz.com/services/ai-voice-agents",
+    "canonical": "https://www.digitalfalconz.com/services/ai-voice-agents",
     "seo_title": "AI Voice Agent Development Services | DigitalFalconz",
     "title_chars": 52,
     "meta_description": "Design AI-assisted voice workflows for appropriate inbound enquiries, intake, routing and appointment coordination with human escalation.",
@@ -169,7 +169,7 @@ export const pageMeta = {
   "/services/ai-workflow-automation": {
     "page_type": "service",
     "url_path": "/services/ai-workflow-automation",
-    "canonical": "https://digitalfalconz.com/services/ai-workflow-automation",
+    "canonical": "https://www.digitalfalconz.com/services/ai-workflow-automation",
     "seo_title": "AI Workflow Automation Services | DigitalFalconz",
     "title_chars": 48,
     "meta_description": "Connect applications, data and human approvals to streamline repetitive tasks with AI where it adds practical value.",
@@ -182,7 +182,7 @@ export const pageMeta = {
   "/services/analytics-attribution": {
     "page_type": "service",
     "url_path": "/services/analytics-attribution",
-    "canonical": "https://digitalfalconz.com/services/analytics-attribution",
+    "canonical": "https://www.digitalfalconz.com/services/analytics-attribution",
     "seo_title": "Marketing Analytics & Attribution | DigitalFalconz",
     "title_chars": 50,
     "meta_description": "Implement measurement foundations, dashboards and CRM-connected reporting that turn scattered marketing data into useful decisions.",
@@ -195,7 +195,7 @@ export const pageMeta = {
   "/services/api-integrations": {
     "page_type": "service",
     "url_path": "/services/api-integrations",
-    "canonical": "https://digitalfalconz.com/services/api-integrations",
+    "canonical": "https://www.digitalfalconz.com/services/api-integrations",
     "seo_title": "API Integration & Systems Integration Services | DigitalFalconz",
     "title_chars": 63,
     "meta_description": "Help applications exchange reliable information through carefully designed APIs, webhooks and system integrations.",
@@ -208,7 +208,7 @@ export const pageMeta = {
   "/services/app-store-optimisation": {
     "page_type": "service",
     "url_path": "/services/app-store-optimisation",
-    "canonical": "https://digitalfalconz.com/services/app-store-optimisation",
+    "canonical": "https://www.digitalfalconz.com/services/app-store-optimisation",
     "seo_title": "App Store Optimisation & App Growth | DigitalFalconz",
     "title_chars": 52,
     "meta_description": "Improve app listing relevance, product-page clarity and acquisition journeys across major app marketplaces with a testable ASO strategy.",
@@ -221,7 +221,7 @@ export const pageMeta = {
   "/services/branding-identity": {
     "page_type": "service",
     "url_path": "/services/branding-identity",
-    "canonical": "https://digitalfalconz.com/services/branding-identity",
+    "canonical": "https://www.digitalfalconz.com/services/branding-identity",
     "seo_title": "Brand Strategy & Visual Identity Services | DigitalFalconz",
     "title_chars": 58,
     "meta_description": "Define how your brand is positioned, expressed and recognised through messaging, visual systems and usable identity guidelines.",
@@ -234,7 +234,7 @@ export const pageMeta = {
   "/services/conversion-rate-optimisation": {
     "page_type": "service",
     "url_path": "/services/conversion-rate-optimisation",
-    "canonical": "https://digitalfalconz.com/services/conversion-rate-optimisation",
+    "canonical": "https://www.digitalfalconz.com/services/conversion-rate-optimisation",
     "seo_title": "Conversion Rate Optimisation Services | DigitalFalconz",
     "title_chars": 54,
     "meta_description": "Find and test improvements to websites, landing pages and funnels using behavioural insight, analytics and disciplined experimentation.",
@@ -247,7 +247,7 @@ export const pageMeta = {
   "/services/crm-implementation": {
     "page_type": "service",
     "url_path": "/services/crm-implementation",
-    "canonical": "https://digitalfalconz.com/services/crm-implementation",
+    "canonical": "https://www.digitalfalconz.com/services/crm-implementation",
     "seo_title": "CRM Implementation, Integration & Management | DigitalFalconz",
     "title_chars": 61,
     "meta_description": "Configure CRM pipelines, contact data, reporting and integrations around the way your teams manage relationships and opportunities.",
@@ -260,7 +260,7 @@ export const pageMeta = {
   "/services/custom-software-development": {
     "page_type": "service",
     "url_path": "/services/custom-software-development",
-    "canonical": "https://digitalfalconz.com/services/custom-software-development",
+    "canonical": "https://www.digitalfalconz.com/services/custom-software-development",
     "seo_title": "Custom Software Development Services | DigitalFalconz",
     "title_chars": 53,
     "meta_description": "Design and engineer tailored web applications, portals and internal tools that reflect how your organisation actually works.",
@@ -273,7 +273,7 @@ export const pageMeta = {
   "/services/email-lifecycle-marketing": {
     "page_type": "service",
     "url_path": "/services/email-lifecycle-marketing",
-    "canonical": "https://digitalfalconz.com/services/email-lifecycle-marketing",
+    "canonical": "https://www.digitalfalconz.com/services/email-lifecycle-marketing",
     "seo_title": "Email Marketing & Lifecycle Automation | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "Build useful, permission-based email journeys for onboarding, nurturing, retention and re-engagement with CRM-connected segmentation.",
@@ -286,7 +286,7 @@ export const pageMeta = {
   "/services/google-ads-ppc": {
     "page_type": "service",
     "url_path": "/services/google-ads-ppc",
-    "canonical": "https://digitalfalconz.com/services/google-ads-ppc",
+    "canonical": "https://www.digitalfalconz.com/services/google-ads-ppc",
     "seo_title": "Google Ads & PPC Management Services | DigitalFalconz",
     "title_chars": 53,
     "meta_description": "Reach people actively researching your services or products with structured Google Ads campaigns, conversion tracking and continuous optimisation.",
@@ -299,7 +299,7 @@ export const pageMeta = {
   "/services/graphic-design": {
     "page_type": "service",
     "url_path": "/services/graphic-design",
-    "canonical": "https://digitalfalconz.com/services/graphic-design",
+    "canonical": "https://www.digitalfalconz.com/services/graphic-design",
     "seo_title": "Graphic Design & Creative Production Services | DigitalFalconz",
     "title_chars": 62,
     "meta_description": "Create coherent visual assets for marketing campaigns, digital channels, presentations and branded communications.",
@@ -312,7 +312,7 @@ export const pageMeta = {
   "/services/landing-page-design": {
     "page_type": "service",
     "url_path": "/services/landing-page-design",
-    "canonical": "https://digitalfalconz.com/services/landing-page-design",
+    "canonical": "https://www.digitalfalconz.com/services/landing-page-design",
     "seo_title": "Landing Page Design & Development Services | DigitalFalconz",
     "title_chars": 59,
     "meta_description": "Turn campaign visits into relevant enquiries, demos or purchases with focused landing pages, persuasive messaging and reliable tracking.",
@@ -325,7 +325,7 @@ export const pageMeta = {
   "/services/lead-generation": {
     "page_type": "service",
     "url_path": "/services/lead-generation",
-    "canonical": "https://digitalfalconz.com/services/lead-generation",
+    "canonical": "https://www.digitalfalconz.com/services/lead-generation",
     "seo_title": "B2B Lead Generation & Demand Generation | DigitalFalconz",
     "title_chars": 56,
     "meta_description": "Build a more accountable path from campaign interest to qualified sales conversations with lead generation, landing pages, CRM workflows and measurement.",
@@ -338,7 +338,7 @@ export const pageMeta = {
   "/services/mobile-app-development": {
     "page_type": "service",
     "url_path": "/services/mobile-app-development",
-    "canonical": "https://digitalfalconz.com/services/mobile-app-development",
+    "canonical": "https://www.digitalfalconz.com/services/mobile-app-development",
     "seo_title": "Mobile App Development Services | DigitalFalconz",
     "title_chars": 48,
     "meta_description": "Plan and build mobile application experiences with clear workflows, usable interfaces and appropriate platform architecture.",
@@ -351,7 +351,7 @@ export const pageMeta = {
   "/services/paid-social-advertising": {
     "page_type": "service",
     "url_path": "/services/paid-social-advertising",
-    "canonical": "https://digitalfalconz.com/services/paid-social-advertising",
+    "canonical": "https://www.digitalfalconz.com/services/paid-social-advertising",
     "seo_title": "Paid Social Advertising Services | DigitalFalconz",
     "title_chars": 49,
     "meta_description": "Develop Meta, LinkedIn, TikTok and other paid social campaigns that connect audience insight, creative testing and conversion journeys.",
@@ -364,7 +364,7 @@ export const pageMeta = {
   "/services/performance-creative": {
     "page_type": "service",
     "url_path": "/services/performance-creative",
-    "canonical": "https://digitalfalconz.com/services/performance-creative",
+    "canonical": "https://www.digitalfalconz.com/services/performance-creative",
     "seo_title": "Performance Creative & Ad Production Services | DigitalFalconz",
     "title_chars": 62,
     "meta_description": "Develop ad concepts, visuals, video variations and messaging built for real campaign environments and continuous creative learning.",
@@ -377,7 +377,7 @@ export const pageMeta = {
   "/services/performance-marketing": {
     "page_type": "service",
     "url_path": "/services/performance-marketing",
-    "canonical": "https://digitalfalconz.com/services/performance-marketing",
+    "canonical": "https://www.digitalfalconz.com/services/performance-marketing",
     "seo_title": "Performance Marketing Agency Services | DigitalFalconz",
     "title_chars": 54,
     "meta_description": "Plan and optimise paid campaigns across channels with clear acquisition goals, creative testing, conversion data and practical reporting.",
@@ -390,7 +390,7 @@ export const pageMeta = {
   "/services/saas-mvp-development": {
     "page_type": "service",
     "url_path": "/services/saas-mvp-development",
-    "canonical": "https://digitalfalconz.com/services/saas-mvp-development",
+    "canonical": "https://www.digitalfalconz.com/services/saas-mvp-development",
     "seo_title": "SaaS Product & MVP Development | DigitalFalconz",
     "title_chars": 47,
     "meta_description": "Move from product idea to a usable first release with focused discovery, UX design, software engineering and feedback-driven iterations.",
@@ -403,7 +403,7 @@ export const pageMeta = {
   "/services/sales-marketing-automation": {
     "page_type": "service",
     "url_path": "/services/sales-marketing-automation",
-    "canonical": "https://digitalfalconz.com/services/sales-marketing-automation",
+    "canonical": "https://www.digitalfalconz.com/services/sales-marketing-automation",
     "seo_title": "Sales & Marketing Automation Services | DigitalFalconz",
     "title_chars": 54,
     "meta_description": "Connect lead capture, CRM, email and approved messaging channels into useful follow-up and customer lifecycle workflows.",
@@ -416,7 +416,7 @@ export const pageMeta = {
   "/services/seo-local-seo": {
     "page_type": "service",
     "url_path": "/services/seo-local-seo",
-    "canonical": "https://digitalfalconz.com/services/seo-local-seo",
+    "canonical": "https://www.digitalfalconz.com/services/seo-local-seo",
     "seo_title": "SEO & Local SEO Services | DigitalFalconz",
     "title_chars": 41,
     "meta_description": "Improve website foundations, relevant content and local discoverability with technical SEO, on-page optimisation and measurable search strategy.",
@@ -429,7 +429,7 @@ export const pageMeta = {
   "/services/shopify-ecommerce-development": {
     "page_type": "service",
     "url_path": "/services/shopify-ecommerce-development",
-    "canonical": "https://digitalfalconz.com/services/shopify-ecommerce-development",
+    "canonical": "https://www.digitalfalconz.com/services/shopify-ecommerce-development",
     "seo_title": "Shopify & E-commerce Development Services | DigitalFalconz",
     "title_chars": 58,
     "meta_description": "Design and develop storefronts that help shoppers discover products, evaluate options and complete purchases with less friction.",
@@ -442,7 +442,7 @@ export const pageMeta = {
   "/services/social-media-management": {
     "page_type": "service",
     "url_path": "/services/social-media-management",
-    "canonical": "https://digitalfalconz.com/services/social-media-management",
+    "canonical": "https://www.digitalfalconz.com/services/social-media-management",
     "seo_title": "Social Media Management & Strategy | DigitalFalconz",
     "title_chars": 51,
     "meta_description": "Build a consistent social presence through thoughtful content strategy, publishing, community engagement and performance review.",
@@ -455,7 +455,7 @@ export const pageMeta = {
   "/services/ui-ux-design": {
     "page_type": "service",
     "url_path": "/services/ui-ux-design",
-    "canonical": "https://digitalfalconz.com/services/ui-ux-design",
+    "canonical": "https://www.digitalfalconz.com/services/ui-ux-design",
     "seo_title": "UI/UX Design & Product Design Services | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "Clarify user journeys, structure information and design interfaces for websites, applications and customer-facing systems.",
@@ -468,7 +468,7 @@ export const pageMeta = {
   "/services/video-editing-motion-graphics": {
     "page_type": "service",
     "url_path": "/services/video-editing-motion-graphics",
-    "canonical": "https://digitalfalconz.com/services/video-editing-motion-graphics",
+    "canonical": "https://www.digitalfalconz.com/services/video-editing-motion-graphics",
     "seo_title": "Video Editing & Motion Graphics Services | DigitalFalconz",
     "title_chars": 57,
     "meta_description": "Turn footage, product stories and creative concepts into polished short-form video, explainers, advertisements and motion-led content.",
@@ -481,7 +481,7 @@ export const pageMeta = {
   "/services/website-design-development": {
     "page_type": "service",
     "url_path": "/services/website-design-development",
-    "canonical": "https://digitalfalconz.com/services/website-design-development",
+    "canonical": "https://www.digitalfalconz.com/services/website-design-development",
     "seo_title": "Website Design & Development Company | DigitalFalconz",
     "title_chars": 53,
     "meta_description": "Create fast, accessible and conversion-conscious business websites that combine thoughtful design, clear content and maintainable engineering.",
@@ -494,7 +494,7 @@ export const pageMeta = {
   "/services/website-maintenance": {
     "page_type": "service",
     "url_path": "/services/website-maintenance",
-    "canonical": "https://digitalfalconz.com/services/website-maintenance",
+    "canonical": "https://www.digitalfalconz.com/services/website-maintenance",
     "seo_title": "Website Maintenance & Support Services | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "Keep business websites supported through planned updates, monitoring, troubleshooting and continual improvements.",
@@ -507,7 +507,7 @@ export const pageMeta = {
   "/services/wordpress-cms-development": {
     "page_type": "service",
     "url_path": "/services/wordpress-cms-development",
-    "canonical": "https://digitalfalconz.com/services/wordpress-cms-development",
+    "canonical": "https://www.digitalfalconz.com/services/wordpress-cms-development",
     "seo_title": "WordPress & CMS Development Services | DigitalFalconz",
     "title_chars": 53,
     "meta_description": "Build flexible, editable websites with practical content structures, thoughtful integrations and dependable CMS governance.",
@@ -520,7 +520,7 @@ export const pageMeta = {
   "/templates": {
     "page_type": "main",
     "url_path": "/templates",
-    "canonical": "https://digitalfalconz.com/templates",
+    "canonical": "https://www.digitalfalconz.com/templates",
     "seo_title": "Website Templates | DigitalFalconz",
     "title_chars": 33,
     "meta_description": "Ready-made premium website templates from DigitalFalconz. Preview a complete design, then have it tailored to your business.",
@@ -533,7 +533,7 @@ export const pageMeta = {
   "/templates-retreats": {
     "page_type": "main",
     "url_path": "/templates-retreats",
-    "canonical": "https://digitalfalconz.com/templates-retreats",
+    "canonical": "https://www.digitalfalconz.com/templates-retreats",
     "seo_title": "Retreat & Hospitality Website Templates | DigitalFalconz",
     "title_chars": 57,
     "meta_description": "Twelve ready-made retreat and hospitality website templates: a Bali retreat, yoga studio, restaurant, gym, salon, mountain lodge, desert, surf, glamping and vineyard retreats. Preview a complete design, then have it tailored to your business.",
@@ -546,7 +546,7 @@ export const pageMeta = {
   "/templates-lev": {
     "page_type": "main",
     "url_path": "/templates-lev",
-    "canonical": "https://digitalfalconz.com/templates-lev",
+    "canonical": "https://www.digitalfalconz.com/templates-lev",
     "seo_title": "LEV Testing Website Template | DigitalFalconz",
     "title_chars": 44,
     "meta_description": "VentSure: a ready-made website template for LEV testing companies — statutory 14-month testing, services, sectors, FAQ and a quote form. Preview it live, then have it tailored to your business.",
@@ -559,7 +559,7 @@ export const pageMeta = {
   "/templates/bali-retreat": {
     "page_type": "main",
     "url_path": "/templates/bali-retreat",
-    "canonical": "https://digitalfalconz.com/templates/bali-retreat",
+    "canonical": "https://www.digitalfalconz.com/templates/bali-retreat",
     "seo_title": "Amara Bali Retreat — Website Template | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "A premium Bali retreat website template: villas, experiences, gallery and booking, built around real photography from Ubud.",
@@ -572,7 +572,7 @@ export const pageMeta = {
   "/templates/soma-retreat": {
     "page_type": "main",
     "url_path": "/templates/soma-retreat",
-    "canonical": "https://digitalfalconz.com/templates/soma-retreat",
+    "canonical": "https://www.digitalfalconz.com/templates/soma-retreat",
     "seo_title": "Soma Yoga & Retreat — Website Template | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "A soft, minimal yoga and retreat website template: three paths, upcoming retreats, teachers and booking, built around calm, real photography.",
@@ -585,7 +585,7 @@ export const pageMeta = {
   "/templates/ember-restaurant": {
     "page_type": "main",
     "url_path": "/templates/ember-restaurant",
-    "canonical": "https://digitalfalconz.com/templates/ember-restaurant",
+    "canonical": "https://www.digitalfalconz.com/templates/ember-restaurant",
     "seo_title": "Ember Fine Dining — Website Template | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "A dark, moody fine-dining website template: signature dishes, the chef, a gallery and table reservations, built around cinematic food photography.",
@@ -598,7 +598,7 @@ export const pageMeta = {
   "/templates/keystone-real-estate": {
     "page_type": "main",
     "url_path": "/templates/keystone-real-estate",
-    "canonical": "https://digitalfalconz.com/templates/keystone-real-estate",
+    "canonical": "https://www.digitalfalconz.com/templates/keystone-real-estate",
     "seo_title": "Keystone Real Estate — Website Template | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "A clean, modern real-estate website template: featured listings, neighbourhoods, agents and viewing requests, built around bright home photography.",
@@ -611,7 +611,7 @@ export const pageMeta = {
   "/templates/forge-fitness": {
     "page_type": "main",
     "url_path": "/templates/forge-fitness",
-    "canonical": "https://digitalfalconz.com/templates/forge-fitness",
+    "canonical": "https://www.digitalfalconz.com/templates/forge-fitness",
     "seo_title": "Forge Fitness & Gym — Website Template | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "A bold, high-energy gym website template: programmes, coaches, memberships, a class schedule and joining, built around powerful training photography.",
@@ -624,7 +624,7 @@ export const pageMeta = {
   "/templates/atelier-interior": {
     "page_type": "main",
     "url_path": "/templates/atelier-interior",
-    "canonical": "https://digitalfalconz.com/templates/atelier-interior",
+    "canonical": "https://www.digitalfalconz.com/templates/atelier-interior",
     "seo_title": "Atelier Interior Design — Website Template | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "A minimal, editorial interior-design website template: a project portfolio, services, the design process and the studio, built around architectural photography.",
@@ -637,7 +637,7 @@ export const pageMeta = {
   "/templates/lumiere-salon": {
     "page_type": "main",
     "url_path": "/templates/lumiere-salon",
-    "canonical": "https://digitalfalconz.com/templates/lumiere-salon",
+    "canonical": "https://www.digitalfalconz.com/templates/lumiere-salon",
     "seo_title": "Lumière Beauty Salon & Spa — Website Template | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "A soft, elegant salon and spa website template: services with prices, a gallery, stylists, testimonials and booking, built around graceful beauty photography.",
@@ -650,7 +650,7 @@ export const pageMeta = {
   "/templates/mountain-lodge": {
     "page_type": "main",
     "url_path": "/templates/mountain-lodge",
-    "canonical": "https://digitalfalconz.com/templates/mountain-lodge",
+    "canonical": "https://www.digitalfalconz.com/templates/mountain-lodge",
     "seo_title": "Alder & Pine Mountain Lodge — Website Template | DigitalFalconz",
     "title_chars": 63,
     "meta_description": "A bold, editorial mountain-lodge website template: alpine cabins, guided hikes, a gallery and booking, built around real mountain photography.",
@@ -663,7 +663,7 @@ export const pageMeta = {
   "/templates/desert-retreat": {
     "page_type": "main",
     "url_path": "/templates/desert-retreat",
-    "canonical": "https://digitalfalconz.com/templates/desert-retreat",
+    "canonical": "https://www.digitalfalconz.com/templates/desert-retreat",
     "seo_title": "Dune & Star Desert Retreat — Website Template | DigitalFalconz",
     "title_chars": 62,
     "meta_description": "A stark, editorial desert-retreat website template: desert camps, stargazing, activities and booking, built around real desert photography.",
@@ -676,7 +676,7 @@ export const pageMeta = {
   "/templates/surf-retreat": {
     "page_type": "main",
     "url_path": "/templates/surf-retreat",
-    "canonical": "https://digitalfalconz.com/templates/surf-retreat",
+    "canonical": "https://www.digitalfalconz.com/templates/surf-retreat",
     "seo_title": "Salt & Swell Surf Retreat — Website Template | DigitalFalconz",
     "title_chars": 61,
     "meta_description": "A bold, editorial surf-retreat website template: surf packages, lessons, coastal activities and booking, built around real surf photography.",
@@ -689,7 +689,7 @@ export const pageMeta = {
   "/templates/glamping-retreat": {
     "page_type": "main",
     "url_path": "/templates/glamping-retreat",
-    "canonical": "https://digitalfalconz.com/templates/glamping-retreat",
+    "canonical": "https://www.digitalfalconz.com/templates/glamping-retreat",
     "seo_title": "Ember & Oak Glamping Retreat — Website Template | DigitalFalconz",
     "title_chars": 64,
     "meta_description": "A bold, editorial glamping website template: safari tents, campfire evenings, outdoor activities and booking, built around real camp photography.",
@@ -702,7 +702,7 @@ export const pageMeta = {
   "/templates/vineyard-retreat": {
     "page_type": "main",
     "url_path": "/templates/vineyard-retreat",
-    "canonical": "https://digitalfalconz.com/templates/vineyard-retreat",
+    "canonical": "https://www.digitalfalconz.com/templates/vineyard-retreat",
     "seo_title": "Vine & Stone Vineyard Retreat — Website Template | DigitalFalconz",
     "title_chars": 65,
     "meta_description": "A bold, editorial vineyard-retreat website template: wine tastings, vineyard stays, seasonal food and booking, built around real vineyard photography.",
@@ -715,7 +715,7 @@ export const pageMeta = {
   "/templates/yogagrove": {
     "page_type": "main",
     "url_path": "/templates/yogagrove",
-    "canonical": "https://digitalfalconz.com/templates/yogagrove",
+    "canonical": "https://www.digitalfalconz.com/templates/yogagrove",
     "seo_title": "Yogagrove — Yoga & Mindful Movement Studio Template | DigitalFalconz",
     "title_chars": 68,
     "meta_description": "A calm yoga-studio website template: small-group yoga, breathwork and mindful movement, classes, teachers, stories, pricing and FAQ — built around real studio photography.",
@@ -728,7 +728,7 @@ export const pageMeta = {
   "/templates/prana": {
     "page_type": "main",
     "url_path": "/templates/prana",
-    "canonical": "https://digitalfalconz.com/templates/prana",
+    "canonical": "https://www.digitalfalconz.com/templates/prana",
     "seo_title": "Prana Yoga & Wellness Retreat — Website Template | DigitalFalconz",
     "title_chars": 65,
     "meta_description": "A calm, breath-led yoga and wellness retreat website template: daily rhythm, programmes, stays, teachers and booking, built around real yoga photography.",
@@ -741,7 +741,7 @@ export const pageMeta = {
   "/templates/sattva": {
     "page_type": "main",
     "url_path": "/templates/sattva",
-    "canonical": "https://digitalfalconz.com/templates/sattva",
+    "canonical": "https://www.digitalfalconz.com/templates/sattva",
     "seo_title": "Sattva Ayurveda & Detox Retreat — Website Template | DigitalFalconz",
     "title_chars": 66,
     "meta_description": "A slow, earthy Ayurveda and detox retreat website template: dosha selector, seven-day ritual timeline, programmes, stays, treatments and booking, built around Kerala photography.",
@@ -754,7 +754,7 @@ export const pageMeta = {
   "/templates/ventsure-lev-testing": {
     "page_type": "main",
     "url_path": "/templates/ventsure-lev-testing",
-    "canonical": "https://digitalfalconz.com/templates/ventsure-lev-testing",
+    "canonical": "https://www.digitalfalconz.com/templates/ventsure-lev-testing",
     "seo_title": "VentSure LEV Testing & COSHH Compliance — Website Template | DigitalFalconz",
     "title_chars": 55,
     "meta_description": "A clean, serious industrial website template for LEV testing: 14-month COSHH compliance, services, sectors, process, FAQ and a quote form, with LocalBusiness and FAQ schema.",
@@ -769,7 +769,7 @@ export const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'DigitalFalconz',
-  url: 'https://digitalfalconz.com/',
+  url: 'https://www.digitalfalconz.com/',
   email: 'contact@digitalfalconz.com',
   description: 'Digital marketing, software development, AI automation and brand creative services.',
   contactPoint: [

@@ -484,7 +484,7 @@ export default function EmberRestaurant() {
             <span>© 2026 Ember Restaurant · 14 Ember Lane, New York</span>
             <span>
               Website template by{" "}
-              <a href="https://digitalfalconz.com">DigitalFalconz</a>
+              <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
             </span>
           </div>
         </div>

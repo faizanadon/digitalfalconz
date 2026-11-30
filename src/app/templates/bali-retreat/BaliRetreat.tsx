@@ -687,7 +687,7 @@ export default function BaliRetreatTemplate() {
             <span>Amara Retreat · Ubud, Bali · hello@amara-bali.com</span>
             <span>
               Website template by{" "}
-              <a href="https://digitalfalconz.com">DigitalFalconz</a>
+              <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
             </span>
           </div>
         </div>

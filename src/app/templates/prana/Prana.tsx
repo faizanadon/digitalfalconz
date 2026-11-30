@@ -1155,7 +1155,7 @@ export default function Prana() {
           </div>
           <span className="pr-footer-copy">
             © 2026 Prana Retreat · Website template by{" "}
-            <a href="https://digitalfalconz.com">DigitalFalconz</a>
+            <a href="https://www.digitalfalconz.com">DigitalFalconz</a>
           </span>
         </div>
       </footer>

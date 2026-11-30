@@ -10,11 +10,11 @@ export const metadata: Metadata = (() => {
 const LOCAL_BUSINESS = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "@id": "https://digitalfalconz.com/templates/ventsure-lev-testing#business",
+  "@id": "https://www.digitalfalconz.com/templates/ventsure-lev-testing#business",
   name: "VentSure",
   description:
     "Thorough Examination and Testing (TExT) of local exhaust ventilation (LEV) systems under COSHH Regulation 9, plus LEV design, installation, repair, maintenance, air monitoring, duct cleaning and commissioning.",
-  url: "https://digitalfalconz.com/templates/ventsure-lev-testing",
+  url: "https://www.digitalfalconz.com/templates/ventsure-lev-testing",
   telephone: "+44 161 000 0000",
   email: "info@ventsure.co.uk",
   priceRange: "££",

@@ -10,11 +10,11 @@ export const metadata: Metadata = (() => {
 const HEALTH_AND_BEAUTY_BUSINESS = {
   "@context": "https://schema.org",
   "@type": "HealthAndBeautyBusiness",
-  "@id": "https://digitalfalconz.com/templates/yogagrove#business",
+  "@id": "https://www.digitalfalconz.com/templates/yogagrove#business",
   name: "Yogagrove — Yoga & Mindful Movement",
   description:
     "Small-group yoga, breathwork and mindful movement for every body, in-studio or at home in Melbourne.",
-  url: "https://digitalfalconz.com/templates/yogagrove",
+  url: "https://www.digitalfalconz.com/templates/yogagrove",
   telephone: "+61394170432",
   email: "hello@yogagrove.studio",
   priceRange: "$",
