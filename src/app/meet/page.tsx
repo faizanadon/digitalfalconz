@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function MeetPage() {
-  return <DiscoveryBooking />;
+  return <DiscoveryBooking calendlyUrl="https://calendly.com/digitalfalconzsolutions/30min" />;
 }

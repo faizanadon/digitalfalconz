@@ -57,11 +57,14 @@ const CARD_DELAYS = [0, 0.85, 1.45, 2.0];
 export default function DiscoveryBooking({
   calendarId = "3uyvXhd8aw8baaZKsCb2",
   iframeId = "3uyvXhd8aw8baaZKsCb2_1794047366166",
+  calendlyUrl,
 }: {
   /** HighLevel booking calendar id (the /meet default, or /discovery's own). */
   calendarId?: string;
   /** The iframe id HighLevel's embed script targets. */
   iframeId?: string;
+  /** When set, the calendar panel shows this Calendly inline widget instead of the HighLevel embed. */
+  calendlyUrl?: string;
 }) {
   const reduce = useReducedMotion();
   const diagramRef = useRef<HTMLDivElement>(null);
@@ -123,6 +126,9 @@ export default function DiscoveryBooking({
               </div>
               <div className="book-cal">
                 <Reveal delay={0.1}>
+                {calendlyUrl ? (
+                  <CalendlyEmbed url={calendlyUrl} />
+                ) : (
                 <iframe
                   src={`https://api.leadconnectorhq.com/widget/booking/${calendarId}`}
                   title="Book a free discovery call with DigitalFalconz"
@@ -137,6 +143,7 @@ export default function DiscoveryBooking({
                   scrolling="no"
                   id={iframeId}
                 />
+                )}
                 </Reveal>
               </div>
             </div>
@@ -286,8 +293,49 @@ export default function DiscoveryBooking({
         </div>
       </section>
 
-      {/* HighLevel booking widget embed — resizes the iframe above. */}
-      <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="afterInteractive" />
+      {/* HighLevel booking widget embed — resizes the iframe above (GHL mode only). */}
+      {!calendlyUrl && (
+        <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="afterInteractive" />
+      )}
     </>
   );
+}
+
+/**
+ * Calendly inline widget. Manual init (instead of the snippet's auto-init)
+ * so it also mounts after client-side navigation, when widget.js is
+ * already loaded. Same widget, same 700px height as Calendly's snippet.
+ */
+function CalendlyEmbed({ url }: { url: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    type CalendlyApi = {
+      initInlineWidget: (opts: { url: string; parentElement: HTMLElement }) => void;
+    };
+    const w = window as unknown as { Calendly?: CalendlyApi };
+    const init = () => {
+      if (w.Calendly && el.childElementCount === 0) {
+        w.Calendly.initInlineWidget({ url, parentElement: el });
+      }
+    };
+    if (w.Calendly) {
+      init();
+      return;
+    }
+    const SRC = "https://assets.calendly.com/assets/external/widget.js";
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${SRC}"]`);
+    if (existing) {
+      existing.addEventListener("load", init);
+      return () => existing.removeEventListener("load", init);
+    }
+    const s = document.createElement("script");
+    s.src = SRC;
+    s.async = true;
+    s.addEventListener("load", init);
+    document.body.appendChild(s);
+    return () => s.removeEventListener("load", init);
+  }, [url]);
+  return <div ref={ref} className="book-calendly" style={{ minWidth: 320, height: 700 }} />;
 }
