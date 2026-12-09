@@ -241,6 +241,20 @@ export const TEMPLATES: TemplateEntry[] = [
       "A premium barbershop website template: services and prices, the crew, a gallery, reviews and a booking flow — fades, tapers, beard work and hot towel shaves, built around real barbershop photography.",
     image:
       "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1600&auto=format&fit=crop",
+    cover: "/templates/covers/fade-and-fury-cover.jpg",
     href: "/templates/fade-and-fury",
+  },
+  {
+    slug: "taper-barbers",
+    name: "Taper Barbers — Brooklyn Barbershop",
+    category: "Barbershop & Grooming",
+    niche: "barbershops",
+    tagline: "Forty-five minutes, no rush.",
+    description:
+      "A neighbourhood barbershop website template: services, barbers, gallery, reviews and chair booking — skin fades, scissor cuts and hot towel shaves, built around real barbershop photography.",
+    image:
+      "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1600&auto=format&fit=crop",
+    cover: "/templates/covers/taper-barbers-cover.jpg",
+    href: "/templates/taper-barbers",
   },
 ];

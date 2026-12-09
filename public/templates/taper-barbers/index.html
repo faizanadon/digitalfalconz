@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f1ebdf">
+<link rel="icon" href="data:,">
+<title>Taper Barbers · Brooklyn barbershop</title>
+<meta name="description" content="Skin fades, scissor cuts and hot towel shaves in Brooklyn. Book a chair at Taper Barbers, 214 Fulton St.">
+<link rel="preload" href="/templates/taper-barbers/font-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/templates/taper-barbers/font-2.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Oswald";src:url(/templates/taper-barbers/font-1.woff2) format("woff2"),url(/templates/taper-barbers/font-3.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Oswald";src:url(/templates/taper-barbers/font-2.woff2) format("woff2"),url(/templates/taper-barbers/font-4.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Yellowtail";src:url(/templates/taper-barbers/font-5.woff2) format("woff2"),url(/templates/taper-barbers/font-6.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url(/templates/taper-barbers/font-7.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/templates/taper-barbers/font-8.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/templates/taper-barbers/font-9.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --cream:#f1ebdf; --cream2:#e9e1d0; --paper:#f7f2e7;
+  --ink:#12161d; --ink2:#1a2029; --muted:#575146;
+  --red:#d92c2c; --red2:#f04a3a; --blue:#2447a8; --green:#1faa59;
+  --line:rgba(18,22,29,.16);
+  --display:"Oswald","Arial Narrow","Archivo",sans-serif; --script:"Yellowtail",cursive;
+  --body:"Archivo",system-ui,sans-serif; --mono:"Space Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;min-height:2.25rem}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.wide{width:min(1440px,100% - 24px);margin-inline:auto}
+.script{font-family:var(--script);color:var(--red);font-weight:400;text-transform:none;letter-spacing:0}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;font-weight:600;line-height:.95;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;
+  padding:.85rem 1.6rem;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .18s,background .18s;min-height:48px}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#b91f1f}
+.btn-ghost{background:rgba(18,22,29,.25);color:#fff;border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid rgba(18,22,29,.4)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+
+.wipe{position:fixed;inset:-6% -18%;z-index:201;background:var(--red);pointer-events:none;visibility:hidden;
+  transform:translateX(-145%) skewX(-13deg);animation:wipeMove .95s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes wipeMove{
+  0%,30%{transform:translateX(-145%) skewX(-13deg);visibility:visible}
+  58%,64%{transform:translateX(0) skewX(-13deg);visibility:visible}
+  100%{transform:translateX(145%) skewX(-13deg);visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.wipe{display:none}}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(241,235,223,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:2rem;height:72px}
+.logo{display:flex;align-items:center;gap:.55rem;text-decoration:none;flex:none}
+.pole{width:16px;height:34px;border-radius:8px;border:2px solid var(--ink);flex:none;
+  background:repeating-linear-gradient(55deg,#fff 0 5px,var(--red) 5px 10px,#fff 10px 15px,var(--blue) 15px 20px)}
+.logo b{font-family:var(--display);font-weight:600;font-size:1.7rem;letter-spacing:.01em;line-height:1}
+.logo .script{font-size:1.25rem;margin-left:-.15rem;transform:rotate(-3deg)}
+.nav nav{display:flex;gap:1.9rem;margin-inline:auto}
+.nav nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:#33302a;padding:.5rem 0}
+.nav nav a:hover{color:var(--red)}
+.open-now{display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.75rem;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(31,170,89,.5);animation:pulse 2s infinite}
+.dot.closed{background:var(--red);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(31,170,89,0)}100%{box-shadow:0 0 0 0 rgba(31,170,89,0)}}
+.nav .btn{padding:.7rem 1.4rem;min-height:44px;white-space:nowrap;flex:none}
+.burger{display:none;background:none;border:0;width:44px;height:44px;font-size:1.4rem;margin-left:auto}
+
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:14px;overflow:hidden;margin-top:12px;min-height:min(88vh,860px);min-height:min(88svh,860px);
+  display:flex;flex-direction:column;color:#fff;isolation:isolate;background:#171310}
+/* Full-bleed photo of the back/side of the head being faded — no face in
+   frame, so the giant title can sit over the photo like the original. */
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 38%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(10,12,16,.58),rgba(10,12,16,.18) 46%,transparent 68%),
+             linear-gradient(0deg,rgba(10,12,16,.5),transparent 42%)}
+.hero-top,.hero-mid,.hero-title,.hero-bottom{animation:heroIn .6s ease .55s backwards}
+.hero-mid{animation-delay:.63s}.hero-title{animation-delay:.71s}.hero-bottom{animation-delay:.79s}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.hero-top,.hero-mid,.hero-title,.hero-bottom{animation:none}}
+.hero-top{display:flex;justify-content:space-between;gap:1rem;padding:2rem 2.4rem 0;font-family:var(--mono);
+  font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;line-height:1.9}
+.hero-top .red{color:#ff7a66}
+.hero-top .r{text-align:right}
+.hero-mid{flex:1;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:2rem 2.4rem}
+.hero-mid p{max-width:430px;font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.45;margin:0;font-weight:500}
+.hero-cta{display:flex;gap:.8rem;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.hero-title{position:relative;padding:0 2.4rem}
+.hero-title h1{font-size:clamp(6rem,16.5vw,16.5rem);line-height:.82;letter-spacing:.005em;color:var(--paper)}
+.hero-title h1::before{content:"";display:block;height:3px;background:var(--red2);width:2.92em;max-width:88%;
+  margin-bottom:-.11em;position:relative;z-index:2;box-shadow:0 0 14px rgba(240,74,58,.8)}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  margin:1.4rem 2.4rem 1.6rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.35)}
+.rating{display:flex;align-items:center;gap:.9rem}
+.avatars{display:flex}
+.avatars img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85);margin-left:-10px}
+.avatars img:first-child{margin-left:0}
+.rating b{font-family:var(--display);font-size:1.5rem;font-weight:600}
+.rating small{display:block;opacity:.85;font-size:.8rem}
+.chairs{display:flex;align-items:center;gap:1rem;background:var(--paper);color:var(--ink);border-radius:999px;padding:.45rem .5rem .45rem 1.3rem}
+.chairs .blocks{display:flex;gap:3px}
+.chairs .blocks i{width:9px;height:18px;border-radius:2px;background:var(--ink)}
+.chairs .blocks i.free{background:var(--green)}
+.chairs span{font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.12em}
+.chairs .btn{padding:.6rem 1.3rem;min-height:42px}
+
+/* ---------- marquee tapes ---------- */
+.tapes{position:relative;padding:5.2rem 0 4.6rem;overflow:hidden}
+.tape{overflow:hidden;white-space:nowrap;padding:1.5rem 0;position:relative;width:104%;margin-left:-2%}
+.tape::before,.tape::after{content:"";position:absolute;left:0;right:0;height:12px;z-index:2;
+  background:repeating-linear-gradient(55deg,var(--red) 0 15px,#fff 15px 30px)}
+.tape::before{top:0}.tape::after{bottom:0}
+.tape-cream{background:var(--paper);transform:rotate(-2.4deg);position:relative;z-index:2;box-shadow:0 16px 34px rgba(18,22,29,.18)}
+.tape-black{background:var(--ink);color:var(--paper);transform:rotate(1.9deg);margin-top:-2.6rem}
+.tape-track{display:inline-flex;animation:scroll 30s linear infinite;will-change:transform}
+.tape-black .tape-track{animation-direction:reverse}
+.tape:hover .tape-track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.tape .item{display:inline-flex;align-items:baseline;gap:1.1rem;padding-right:1.1rem;
+  font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(1.5rem,3vw,2.3rem)}
+.tape .item .script{font-size:.95em;text-transform:lowercase}
+
+/* ---------- sections ---------- */
+section{padding:5.5rem 0}
+.sec-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid var(--line);
+  font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;margin-bottom:3rem}
+.sec-head .num{color:var(--red)}
+.sec-head .right{color:var(--muted)}
+.manifesto{font-size:clamp(1.95rem,4.9vw,4.55rem);font-weight:500;line-height:1.06;letter-spacing:.002em;text-wrap:balance}
+.manifesto .red{color:var(--red)}
+.manifesto-sub{max-width:640px;color:#4c473e;font-size:1.08rem;line-height:1.65;margin:2rem 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:3.5rem;border-top:1px solid var(--line)}
+.stat{padding:2rem 2rem 0 0}
+.stat + .stat{border-left:1px solid var(--line);padding-left:2rem}
+.stat b{font-family:var(--display);font-weight:600;font-size:clamp(3rem,6vw,5rem);line-height:1}
+.stat b small{font-size:.45em;color:var(--red)}
+.stat p{color:var(--muted);margin:.6rem 0 0}
+
+/* menu */
+.menu-title{font-size:clamp(2.6rem,6.5vw,5.2rem);margin-bottom:3rem}
+.menu-title .script{font-size:1.02em}
+.menu-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:start}
+.board{background:var(--ink);color:var(--paper);border-radius:14px;padding:1.2rem 2.2rem;box-shadow:0 30px 60px rgba(18,22,29,.25);
+  border:8px solid #232b36}
+.svc{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:1rem;width:100%;text-align:left;
+  background:none;border:0;border-bottom:1px dashed rgba(247,242,231,.22);color:inherit;padding:1.15rem 0;min-height:44px}
+.svc:last-child{border-bottom:0}
+.svc-name{display:block;font-family:var(--display);text-transform:uppercase;font-weight:600;line-height:.95;font-size:clamp(1.6rem,3vw,2.3rem);transition:color .15s,transform .15s}
+.svc small{display:block;font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;font-size:.72rem;color:#bcb49e;margin-top:.35rem}
+.svc .price{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3vw,2.3rem)}
+.svc .arrow{color:var(--red2);opacity:0;transition:opacity .15s;font-size:1.3rem}
+.svc:hover .svc-name,.svc.active .svc-name{color:var(--red2);transform:translateX(6px)}
+.svc:hover .arrow,.svc.active .arrow{opacity:1}
+.menu-photo{position:sticky;top:100px}
+.arch{border-radius:999px 999px 14px 14px;overflow:hidden;border:10px solid #d9d2c2;aspect-ratio:4/5;background:var(--cream2);position:relative}
+.arch img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.menu-photo figcaption{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;
+  padding:2.2rem 1.2rem 1rem;color:#fff;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;
+  background:linear-gradient(0deg,rgba(10,12,16,.72),transparent);border-radius:0 0 6px 6px;pointer-events:none}
+.menu-note{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:2.5rem;color:#4c473e}
+
+/* pole divider */
+.pole-line{height:16px;background:repeating-linear-gradient(55deg,var(--red) 0 22px,#fff 22px 44px,var(--blue) 44px 66px,#fff 66px 88px)}
+
+/* timer / dark */
+.dark{background:var(--ink);color:var(--paper)}
+.dark .sec-head{border-color:rgba(247,242,231,.2)}
+.dark .sec-head .right{color:#b3ab97}
+.dark h2.big{font-size:clamp(2.8rem,7vw,6rem);margin-bottom:1.2rem}
+.timer-in .sec-head{margin-bottom:1.4rem;border:0;padding:0;color:var(--red2)}
+.timer-in .sec-head .num{color:var(--red2)}
+.js .timer-sec{padding:0}
+.js .timer-pin{height:260vh;position:relative}
+.js .timer-sticky{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);
+  display:flex;align-items:center;overflow:hidden;padding:1.2rem 0}
+.timer-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.watch-col{display:flex;justify-content:center}
+.watch{width:min(540px,60svh,88vw)}
+.js #steps{position:relative;height:min(560px,64svh)}
+.step{padding:1.2rem 0}
+.js .step{position:absolute;inset:0;padding:0;display:flex;flex-direction:column;justify-content:center;
+  opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .35s,transform .35s}
+.js .step.active{opacity:1;transform:none;pointer-events:auto}
+.step img{border-radius:10px;height:min(38svh,360px);object-fit:cover;width:100%;margin-bottom:1.2rem}
+.step .t{font-family:var(--mono);color:var(--red2);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+.step h3{font-size:clamp(2.2rem,4.5vw,3.4rem);margin:.4rem 0 .7rem}
+.step p{color:#b9b2a1;line-height:1.65;max-width:460px;margin:0;font-size:1.05rem}
+.step{max-width:560px}
+
+/* hanging sign */
+.sign-zone{padding:5rem 0 6rem;text-align:center;overflow:hidden}
+.sign-bar{width:min(760px,88vw);height:10px;border-radius:99px;background:var(--ink);margin:0 auto}
+.sign-swing{transform-origin:50% -96px;animation:swing 7s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(2.6deg)}50%{transform:rotate(-2.6deg)}}
+.sign-ropes{display:flex;justify-content:space-between;width:min(600px,70vw);margin:0 auto}
+.sign-ropes i{width:0;height:96px;border-left:3px dashed #8a8271}
+.sign{display:inline-block;background:var(--paper);border:5px solid var(--ink);border-radius:16px;
+  padding:3.8rem clamp(2rem,7vw,6rem);box-shadow:0 34px 50px rgba(18,22,29,.22);position:relative}
+.sign::after{content:"";position:absolute;inset:9px;border:2px solid var(--red);border-radius:10px;pointer-events:none}
+.sign h2{font-size:clamp(3.2rem,9vw,6.8rem)}
+.sign p{font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;color:var(--muted);margin:1rem 0 0;font-size:.8rem}
+
+/* fade guide */
+.fade-title{font-size:clamp(2.6rem,6.5vw,5.2rem)}
+.fade-title .script{font-size:1em}
+.fade-intro{max-width:560px;color:#4c473e;line-height:1.65;font-size:1.05rem}
+.fade-tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin:2.2rem 0}
+.fade-tabs button{border:1px solid rgba(18,22,29,.35);background:transparent;border-radius:999px;
+  padding:.65rem 1.35rem;font-weight:600;font-size:.95rem;min-height:44px}
+.fade-tabs button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fade-track{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem;scrollbar-width:none;cursor:grab}
+.fade-track::-webkit-scrollbar{display:none}
+.fade-card{flex:0 0 min(900px,92%);scroll-snap-align:start;display:grid;grid-template-columns:.9fr 1.1fr;background:var(--paper);border:1px solid var(--line);
+  border-radius:16px;overflow:hidden}
+.fade-card img{width:100%;height:560px;object-fit:cover}
+.fade-body{padding:2.6rem;align-self:center}
+.fade-body h3{font-size:clamp(2.2rem,4.5vw,3.4rem)}
+.fade-body p{color:#4c473e;line-height:1.65;font-size:1.05rem}
+.fade-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.8rem 0;border-top:1px solid var(--line);padding-top:1.4rem}
+.fade-meta small{display:block;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-size:.72rem;margin-bottom:.4rem}
+.fade-meta b{font-family:var(--display);font-weight:600;font-size:1.25rem;text-transform:uppercase}
+
+/* shave banner */
+.shave{position:relative;border-radius:16px;overflow:hidden;color:#fff;min-height:440px;display:flex;align-items:flex-end}
+.shave img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.shave::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,12,16,.78),transparent 60%)}
+.shave-in{position:relative;z-index:1;padding:2.6rem;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;width:100%}
+.shave h2{font-size:clamp(2.4rem,6vw,4.6rem)}
+.shave p{margin:.8rem 0 0;font-size:1.1rem;opacity:.92}
+
+/* barbers */
+.barbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.barber{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;color:inherit;display:flex;flex-direction:column;cursor:pointer}
+.barber img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;filter:saturate(.92);transition:transform .35s}
+.barber:hover img{transform:scale(1.04)}
+.barber .b-in{padding:1.2rem 1.3rem 1.4rem;flex:1;display:flex;flex-direction:column}
+.barber h3{font-size:1.7rem}
+.barber .role{display:block;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;color:#c22222;margin:.35rem 0 .6rem}
+.barber p{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0}
+.barber .book-line{margin-top:auto;padding:1rem 0 0;background:none;border:0;text-align:left;font-weight:700;font-size:.9rem;color:inherit;min-height:44px}
+.barber .book-line span{color:var(--red)}
+
+/* gallery */
+.gallery{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem;scrollbar-width:none;cursor:grab}
+.gallery::-webkit-scrollbar{display:none}
+.gallery figure{margin:0;border-radius:12px;overflow:hidden;position:relative;flex:0 0 min(430px,32%);scroll-snap-align:start}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:.8rem;bottom:.8rem;color:#fff;font-family:var(--mono);
+  text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;background:rgba(10,12,16,.58);
+  padding:.35rem .65rem;border-radius:999px;backdrop-filter:blur(3px)}
+
+/* reviews receipt */
+.reviews-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:start}
+.reviews-grid h2{font-size:clamp(2.6rem,6vw,4.8rem)}
+.reviews-grid .score{font-family:var(--display);font-size:1.6rem;margin-top:1.4rem}
+.reviews-grid .score .stars{color:var(--red);letter-spacing:.15em}
+.receipt{background:#fffdf6;border-radius:6px;padding:2.4rem 2.4rem 2rem;box-shadow:0 26px 50px rgba(18,22,29,.16);
+  font-family:var(--mono);position:relative;transform:rotate(.6deg)}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:10px;
+  background:linear-gradient(-45deg,transparent 7px,#fffdf6 0) 0 0/14px 14px repeat-x}
+.receipt::before{top:-9px;transform:scaleY(-1)}
+.receipt::after{bottom:-9px}
+.receipt h3{text-align:center;font-size:1.5rem;letter-spacing:.14em}
+.receipt .sub{text-align:center;font-size:.72rem;letter-spacing:.12em;color:var(--muted);line-height:2}
+.receipt hr{border:0;border-top:2px dashed rgba(18,22,29,.3);margin:1.3rem 0}
+.receipt .r-head{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.12em;color:var(--muted);margin-top:.8rem}
+.review .r-top{display:flex;justify-content:space-between;align-items:center}
+.review{padding:.4rem 0 1rem}
+.review .stars{color:var(--red);letter-spacing:.2em}
+.review p{font-family:var(--body);font-size:1.02rem;line-height:1.6;margin:.5rem 0}
+.review small{color:var(--muted)}
+.receipt .total{display:flex;justify-content:space-between;font-weight:700;letter-spacing:.1em;padding:.35rem 0}
+.receipt .thanks{text-align:center;letter-spacing:.16em;font-size:.74rem;margin-top:1.2rem;color:var(--muted)}
+
+/* club */
+.club{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:var(--ink);color:var(--paper);border-radius:18px;overflow:hidden}
+.club-in{padding:3.2rem}
+.club h2{font-size:clamp(2.8rem,6vw,5rem)}
+.club h2 .script{font-size:1em}
+.club p{color:#b9b2a1;line-height:1.7;font-size:1.05rem;max-width:480px}
+.club ul{list-style:none;padding:0;margin:1.8rem 0;display:grid;gap:.8rem}
+.club li{display:flex;gap:.7rem;align-items:baseline}
+.club li::before{content:"✂";color:var(--red2)}
+.club .price-row{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.club .price-row b{font-family:var(--display);font-size:3.4rem;font-weight:600}
+.club .price-row span{color:#b3ab97}
+.club img{width:100%;height:100%;max-height:780px;object-fit:cover;min-height:420px}
+
+/* final cta + footer */
+.cta h2{font-size:clamp(2.8rem,7vw,5.6rem)}
+.cta h2 .script{font-size:.95em}
+.cta-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;margin-top:2.5rem;align-items:start}
+.hours{width:100%;border-collapse:collapse;font-size:1.05rem}
+.hours td{padding:.95rem 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:.92rem}
+.hours tr.today td{color:var(--red);font-weight:700}
+.newsletter{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:2rem}
+.newsletter h3{font-size:1.8rem}
+.newsletter p{color:var(--muted);line-height:1.6}
+.newsletter form{display:flex;gap:.6rem;flex-wrap:wrap}
+.newsletter input{flex:1;min-width:200px;border:1px solid rgba(18,22,29,.3);border-radius:999px;
+  padding:.85rem 1.3rem;font:inherit;background:#fff;min-height:48px}
+footer{background:var(--ink);color:var(--paper);padding:4rem 0 0;overflow:hidden}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr;gap:2.5rem;padding-bottom:3rem}
+.foot-grid h4{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;color:#b3ab97;margin:0 0 1rem}
+.foot-grid p,.foot-grid a{color:#d8d1bf;line-height:1.9;text-decoration:none;display:block}
+.foot-grid a:hover{color:var(--red2)}
+.foot-grid .plain{color:#d8d1bf;line-height:1.9;display:block}
+.foot-big{font-family:var(--display);font-weight:600;text-transform:uppercase;text-align:center;
+  font-size:clamp(5rem,21vw,21rem);line-height:.78;color:var(--paper);letter-spacing:.01em;margin-bottom:-.16em}
+.foot-bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem 0;
+  border-top:1px solid rgba(247,242,231,.18);font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:#b3ab97}
+
+/* booking dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(620px,calc(100% - 28px));background:var(--paper);color:var(--ink);
+  box-shadow:0 40px 90px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,12,16,.62);backdrop-filter:blur(3px)}
+.book-in{padding:2rem;max-height:88vh;max-height:88svh;overflow:auto}
+.book-in h2{font-size:2.4rem}
+.book-in h2 .script{font-size:.95em}
+.book-close{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;font-size:1.1rem}
+.field{margin-top:1.5rem}
+.field>span{display:block;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:.68rem;color:var(--muted);margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips button{border:1px solid rgba(18,22,29,.3);background:#fff;border-radius:999px;padding:.6rem 1.05rem;
+  font-weight:600;font-size:.9rem;min-height:44px}
+.chips button.active{background:var(--red);border-color:var(--red);color:#fff}
+.chips button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.book-in input[type=text]{width:100%;border:1px solid rgba(18,22,29,.3);border-radius:12px;padding:.9rem 1.1rem;
+  font:inherit;background:#fff;min-height:48px}
+.summary{background:var(--cream);border:1px dashed rgba(18,22,29,.35);border-radius:12px;padding:1.1rem 1.3rem;
+  margin-top:1.6rem;font-family:var(--mono);font-size:.85rem;line-height:1.9;white-space:pre-line}
+.book-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+.book-actions .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--ink);color:var(--paper);padding:.9rem 1.5rem;border-radius:999px;
+  font-weight:600;z-index:90;opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform .3s,opacity .3s,visibility .3s;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.reveal{transform:translateY(18px);transition:transform .7s}
+.reveal.in{transform:none}
+
+@media (max-width:1020px){
+  .hero-top{flex-direction:column;gap:.1rem}
+  .hero-top .r{text-align:left}
+  .nav nav,.open-now{display:none}
+  .burger{display:block}
+  .nav nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;
+    background:var(--cream);padding:.6rem 20px 1.2rem;border-bottom:1px solid var(--line)}
+  .nav nav.open a{padding:.9rem 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .menu-grid,.timer-grid,.reviews-grid,.club,.cta-grid{grid-template-columns:1fr}
+  .menu-photo{position:relative;max-width:440px}
+  .barbers{grid-template-columns:repeat(2,1fr)}
+  .timer-grid{grid-template-columns:1fr;gap:.8rem}
+  .dark h2.big{font-size:clamp(2.1rem,9vw,3.4rem);margin-bottom:.6rem}
+  .timer-in .sec-head{margin-bottom:.9rem}
+  .watch{width:min(190px,26svh,58vw)}
+  .js #steps{height:min(440px,50svh)}
+  .step img{height:22svh;margin-bottom:.8rem}
+  .step h3{font-size:1.9rem}
+  .club img{min-height:300px}
+}
+@media (max-width:640px){
+  .nav{gap:.7rem}
+  .nav .btn{padding:.6rem 1rem;font-size:.88rem}
+  .logo b{font-size:1.45rem}
+  .logo .script{font-size:1.05rem}
+  section{padding:3.6rem 0}
+  /* Phones: still full-bleed, back-of-head photo, copy over hair/background. */
+  .hero{min-height:min(88svh,760px)}
+  .hero-bg{object-position:66% 30%}
+  .hero::after{background:linear-gradient(180deg,rgba(10,12,16,.45),rgba(10,12,16,.18) 42%,rgba(10,12,16,.55))}
+  .hero-top,.hero-mid,.hero-title{padding-left:1.2rem;padding-right:1.2rem}
+  .hero-top{padding-top:1.4rem}
+  .hero-bottom{margin-left:1.2rem;margin-right:1.2rem}
+  .hero-top .r{display:none}
+  .hero-mid{flex-direction:column;align-items:flex-start;justify-content:center;gap:1.3rem;padding-top:1.2rem;padding-bottom:.6rem}
+  .hero-cta{justify-content:flex-start}
+  .hero-title h1{font-size:25vw}
+  .tapes{padding:3.6rem 0 3.2rem}
+  .tape-cream{transform:rotate(-3deg)}
+  .tape-black{transform:rotate(2.4deg);margin-top:-1.8rem}
+  .chairs{padding-left:.9rem}
+  .chairs span{font-size:.72rem;letter-spacing:.06em}
+  .stats{grid-template-columns:1fr}
+  .stat + .stat{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:1.6rem}
+  .board{padding:.8rem 1.2rem;border-width:5px}
+  .svc small{font-size:.68rem}
+  .fade-track{display:grid;grid-template-columns:1fr;overflow:visible;cursor:default}
+  .fade-card{grid-template-columns:1fr}
+  .fade-card img{height:auto;aspect-ratio:4/3}
+  .fade-body{padding:1.6rem}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;overflow:visible;cursor:default}
+  .gallery figure{flex:none}
+  .barbers{grid-template-columns:1fr 1fr;gap:.9rem}
+  .barber .b-in{padding:.9rem}
+  .barber h3{font-size:1.35rem}
+  .foot-grid{grid-template-columns:1fr}
+  .club-in{padding:2rem 1.5rem}
+  .receipt{padding:1.8rem 1.4rem}
+  .sign{padding:2.4rem 1.4rem}
+  .fade-meta b{font-size:1rem}
+  .book-in{padding:1.4rem 1.2rem}
+  .book-in h2{font-size:2rem}
+}
+@media (max-width:380px){
+  .logo .script{display:none}
+  .nav .btn{padding:.55rem .85rem;font-size:.84rem}
+  .burger{width:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Taper Barbers home"><span class="pole" aria-hidden="true"></span><b>TAPER</b><span class="script">barbers</span></a>
+    <nav id="mainNav" aria-label="Main">
+      <a href="#services">Services</a><a href="#barbers">Barbers</a><a href="#club">The Club</a>
+      <a href="#about">About</a><a href="#journal">Journal</a>
+    </nav>
+    <span class="open-now"><span class="dot" id="openDot"></span><span id="openText">Open</span>·<span id="clock">— ET</span></span>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <button class="btn btn-red" data-book>Book a chair</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wide">
+    <div class="hero">
+      <img class="hero-bg" fetchpriority="high" src="/templates/taper-barbers/img-01.jpg" alt="Barber fading the back and side of a client's head at Taper Barbers">
+      <div class="hero-top">
+        <div><span class="red">(Barbershop · Est. 2016)</span><br>214 Fulton St · Brooklyn, NY</div>
+        <div class="r"><span class="red">Brooklyn, now</span><br><span id="heroClock">— ET</span> · <span id="heroOpen">Open till 9pm</span></div>
+      </div>
+      <div class="hero-mid">
+        <p>Skin fades, scissor cuts and hot towel shaves from four barbers who don't rush. Book online in under a minute, or just walk in.</p>
+        <div class="hero-cta">
+          <button class="btn btn-red" data-book>Book a chair</button>
+          <a class="btn btn-ghost" href="#services">See prices</a>
+        </div>
+      </div>
+      <div class="hero-title"><h1>Taper</h1></div>
+      <div class="hero-bottom">
+        <div class="rating">
+          <div class="avatars" aria-hidden="true">
+            <img src="/templates/taper-barbers/img-02.jpg" alt=""><img src="/templates/taper-barbers/img-03.jpg" alt="">
+            <img src="/templates/taper-barbers/img-04.jpg" alt=""><img src="/templates/taper-barbers/img-05.jpg" alt="">
+          </div>
+          <div><b>4.9 ★</b><small>2,140 Google reviews</small></div>
+        </div>
+        <div class="chairs">
+          <span class="blocks" id="chairBlocks" aria-hidden="true"><i class="free"></i><i class="free"></i><i></i><i></i></span>
+          <span id="chairsText">2 chairs free</span>
+          <button class="btn btn-dark" data-book>Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAPES -->
+  <div class="tapes" aria-hidden="true">
+    <div class="tape tape-cream"><div class="tape-track" data-tape></div></div>
+    <div class="tape tape-black"><div class="tape-track" data-tape></div></div>
+  </div>
+
+  <!-- 01 THE SHOP -->
+  <section id="about" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="sec-head"><span><span class="num">(01)</span>&nbsp; The shop</span><span class="right">Est. 2016 · 4 chairs</span></div>
+      <h2 class="manifesto reveal">Taper is a neighbourhood barbershop with one rule: <span class="red">every cut leaves the chair finished.</span> No rushing the blend, no skipping the line-up, no “that'll do”.</h2>
+      <p class="manifesto-sub reveal">Four barbers, a coffee machine, a good playlist, and the same chair waiting for you every three weeks.</p>
+      <div class="stats reveal">
+        <div class="stat"><b>45<small> min</small></b><p>For a fade, start to finish</p></div>
+        <div class="stat"><b>4.9<small> stars</small></b><p>From 2,140 Google reviews</p></div>
+        <div class="stat"><b>38k</b><p>Cuts since we opened in 2016</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 MENU -->
+  <section id="services" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="sec-head"><span><span class="num">(02)</span>&nbsp; The menu</span><span class="right">Prices · hover to see the cut</span></div>
+      <h2 class="menu-title reveal">Six things we do <span class="script">really well.</span></h2>
+      <div class="menu-grid">
+        <div class="board" id="board"></div>
+        <figure class="menu-photo" style="margin:0">
+          <div class="arch"><img id="menuImg" src="/templates/taper-barbers/img-06.jpg" alt="Skin fade being blended with clippers"></div>
+          <figcaption><span id="menuCap">Skin fade</span><span id="menuPrice">$48 · 45 min</span></figcaption>
+        </figure>
+      </div>
+      <div class="menu-note">
+        <p style="margin:0">Every cut includes a wash, a hot towel on the neck and a coffee. Card, Apple Pay or cash.</p>
+        <button class="btn btn-outline" data-book>All services</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="pole-line" aria-hidden="true"></div>
+
+  <!-- 03 TIMER -->
+  <section class="dark timer-sec" id="cut">
+    <div class="timer-pin" id="timerPin">
+    <div class="timer-sticky">
+    <div class="wide timer-in">
+      <div class="sec-head"><span><span class="num">(03)</span>&nbsp; A cut at Taper</span></div>
+      <h2 class="big">Forty-five minutes, no rush.</h2>
+      <div class="timer-grid">
+        <div class="watch-col">
+          <svg class="watch" viewBox="0 0 300 330" role="img" aria-label="Stopwatch showing the stages of a 45 minute cut">
+            <rect x="136" y="2" width="28" height="20" rx="5" fill="#2a333f"/>
+            <circle cx="150" cy="172" r="142" fill="#161c24" stroke="#2a333f" stroke-width="10"/>
+            <g id="ticks"></g>
+            <circle id="arc" cx="150" cy="172" r="112" fill="none" stroke="#f04a3a" stroke-width="7"
+              stroke-linecap="round" transform="rotate(-90 150 172)"/>
+            <g id="dots"></g>
+            <line id="hand" x1="150" y1="188" x2="150" y2="62" stroke="#f7f2e7" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="150" cy="172" r="9" fill="#f04a3a" stroke="#f7f2e7" stroke-width="3"/>
+            <rect x="104" y="222" width="92" height="38" rx="8" fill="#10151c" stroke="#2a333f"/>
+            <text id="digital" x="150" y="249" text-anchor="middle" fill="#f7f2e7"
+              font-family="Space Mono, monospace" font-size="24">00:00</text>
+          </svg>
+        </div>
+        <div id="steps"></div>
+      </div>
+    </div>
+    </div>
+    </div>
+  </section>
+  <div class="pole-line" aria-hidden="true"></div>
+
+  <!-- SIGN -->
+  <div class="sign-zone">
+    <div class="sign-bar"></div>
+    <div class="sign-swing">
+      <div class="sign-ropes"><i></i><i></i></div>
+      <div class="sign"><h2>Sharp lines.</h2><p>Taper · Walk-ins welcome</p></div>
+    </div>
+  </div>
+
+  <!-- 04 FADE GUIDE -->
+  <section id="journal" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="sec-head"><span><span class="num">(04)</span>&nbsp; The fade guide</span><span class="right">Know what to ask for</span></div>
+      <h2 class="fade-title reveal">Not sure what <span class="script">to ask for?</span></h2>
+      <p class="fade-intro reveal">Five fades, from barely there to bold. Scroll through, pick one, and say its name when you sit down. We'll handle the rest.</p>
+      <div class="fade-tabs" id="fadeTabs"></div>
+      <div class="fade-track" id="fadeTrack"></div>
+
+      <div class="shave reveal" style="margin-top:4rem">
+        <img src="/templates/taper-barbers/img-07.jpg" alt="Hot towel shave with a straight razor">
+        <div class="shave-in">
+          <div><h2>The hot towel shave.</h2><p>Three hot towels, warm lather and a straight razor. Forty minutes, $45.</p></div>
+          <button class="btn btn-red" data-book data-service="Hot towel shave">Book a shave</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 BARBERS -->
+  <section id="barbers" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="sec-head"><span><span class="num">(05)</span>&nbsp; The barbers</span><span class="right">Tap a barber to book</span></div>
+      <h2 class="fade-title reveal">Pick your <span class="script">barber.</span></h2>
+      <p class="fade-intro reveal">Four chairs, four specialists. Book the same barber every time, or take the next free chair.</p>
+      <div class="barbers" id="barberGrid" style="margin-top:2.6rem"></div>
+    </div>
+  </section>
+
+  <!-- 06 GALLERY -->
+  <section style="padding-top:1rem">
+    <div class="wrap">
+      <div class="sec-head"><span><span class="num">(06)</span>&nbsp; The shop</span><span class="right">Scroll</span></div>
+      <h2 class="fade-title reveal" style="margin-bottom:2.6rem">Four chairs. <span class="script">One playlist.</span></h2>
+      <div class="gallery">
+        <figure><img src="/templates/taper-barbers/img-08.jpg" alt="The four chairs and mirrors inside Taper Barbers" loading="lazy"><figcaption>Four chairs</figcaption></figure>
+        <figure><img src="/templates/taper-barbers/img-09.jpg" alt="Barber cutting hair in front of the shop mirror" loading="lazy"><figcaption>Chair 01</figcaption></figure>
+        <figure><img src="/templates/taper-barbers/img-10.jpg" alt="Hands finishing the blend on top" loading="lazy"><figcaption>The blend</figcaption></figure>
+        <figure><img src="/templates/taper-barbers/img-11.jpg" alt="A young client getting a kids cut" loading="lazy"><figcaption>Kids' cuts</figcaption></figure>
+        <figure><img src="/templates/taper-barbers/img-12.webp" alt="Finished beard sculpt and fade" loading="lazy"><figcaption>Finished</figcaption></figure>
+        <figure><img src="/templates/taper-barbers/img-13.jpg" alt="Clippers, guards and tools laid out on the counter" loading="lazy"><figcaption>Tools of the trade</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 REVIEWS -->
+  <section style="padding-top:1rem">
+    <div class="wrap reviews-grid">
+      <div>
+        <div class="sec-head" style="border:0;margin-bottom:1rem;padding:0"><span><span class="num">(07)</span>&nbsp; Reviews</span></div>
+        <h2 class="reveal">Don't take <span class="script">our word</span> for it.</h2>
+        <p class="score">4.9 <span class="stars">★★★★★</span><br><small style="font-family:var(--body);font-size:1rem;color:var(--muted)">2,140 reviews</small></p>
+      </div>
+      <div class="receipt reveal">
+        <h3>TAPER BARBERS</h3>
+        <p class="sub">214 FULTON ST · BROOKLYN NY</p>
+        <div class="r-head"><span>GUEST REVIEWS</span><span>★★★★★</span></div>
+        <hr>
+        <div id="reviewList"></div>
+        <hr>
+        <div class="total"><span>TOTAL</span><span>4.9 ★</span></div>
+        <div class="total"><span>REVIEWS</span><span>2,140 reviews</span></div>
+        <p class="thanks">THANK YOU · SEE YOU IN 3 WEEKS</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 CLUB -->
+  <section id="club" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="sec-head"><span><span class="num">(08)</span>&nbsp; The Taper Club</span><span class="right">Members</span></div>
+      <div class="club reveal">
+        <div class="club-in">
+          <h2>Never book <span class="script">again.</span></h2>
+          <p>One monthly plan, two cuts a month, your chair held at the same time every other week. Members also get free line-ups and 10% off products.</p>
+          <ul>
+            <li>Two cuts a month, same barber, same time</li>
+            <li>Free line-ups between cuts</li>
+            <li>10% off everything on the shelf</li>
+            <li>Pause or cancel any month</li>
+          </ul>
+          <div class="price-row"><b>$79</b><span>/ month · two cuts included</span></div>
+          <a class="btn btn-red" href="mailto:hello@taper.shop?subject=Join%20the%20Taper%20Club&body=Hi%20Taper%2C%20I%27d%20like%20to%20join%20the%20Taper%20Club.">Join the club</a>
+        </div>
+        <img src="/templates/taper-barbers/img-14.jpg" alt="Club member with a fresh taper fade">
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 CTA -->
+  <section class="cta" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="sec-head"><span><span class="num">(09)</span>&nbsp; Your next cut</span><span class="right">Walk-ins welcome</span></div>
+      <h2 class="reveal">Grab a chair, <span class="script">we'll do the rest.</span></h2>
+      <p class="fade-intro reveal">Book online in under a minute, or walk in and we'll fit you in. Every cut comes with a coffee and a hot towel.</p>
+      <p style="margin-top:1.8rem"><button class="btn btn-red" data-book>Book a chair</button></p>
+      <div class="cta-grid">
+        <div>
+          <h3 style="font-size:1.8rem;margin-bottom:.6rem">Hours</h3>
+          <table class="hours" id="hoursTable">
+            <tr data-days="2,3,4,5"><td>Tue – Fri</td><td>9am – 9pm</td></tr>
+            <tr data-days="6"><td>Saturday</td><td>8am – 6pm</td></tr>
+            <tr data-days="0"><td>Sunday</td><td>10am – 4pm</td></tr>
+            <tr data-days="1"><td>Monday</td><td>Closed</td></tr>
+          </table>
+        </div>
+        <div class="newsletter">
+          <h3>The line-up</h3>
+          <p>Open slots, new barbers and the odd hair-care tip. One email a month, never more.</p>
+          <form id="newsForm">
+            <input type="email" id="newsEmail" placeholder="you@email.com" aria-label="Email address" required>
+            <button class="btn btn-dark" type="submit">Sign up</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h4>Find us</h4><p>214 Fulton Street<br>Brooklyn, NY 11201</p>
+        <a href="tel:+17185550214">(718) 555 0214</a><a href="mailto:hello@taper.shop">hello@taper.shop</a></div>
+      <div><h4>Follow</h4><span class="plain">Instagram</span><span class="plain">TikTok</span>
+        <a href="https://www.google.com/maps/search/?api=1&query=214+Fulton+St+Brooklyn+NY" target="_blank" rel="noopener">Google Maps</a></div>
+    </div>
+    <div class="foot-bar"><span>© <span id="year">2026</span> Taper Barbers</span><span>Walk-ins welcome · Tue – Sun</span><span>Privacy</span></div>
+    <div class="foot-big" aria-hidden="true">Taper</div>
+  </div>
+</footer>
+
+<!-- BOOKING -->
+<dialog id="bookDialog" aria-labelledby="bookTitle">
+  <button class="book-close" id="bookClose" aria-label="Close booking">✕</button>
+  <div class="book-in">
+    <p class="mono" style="color:var(--red);margin:0">214 Fulton St · Brooklyn</p>
+    <h2 id="bookTitle">Book a <span class="script">chair.</span></h2>
+    <div class="field"><span>Service</span><div class="chips" id="svcChips"></div></div>
+    <div class="field"><span>Barber</span><div class="chips" id="barberChips"></div></div>
+    <div class="field"><span>Day</span><div class="chips" id="dayChips"></div></div>
+    <div class="field"><span>Time</span><div class="chips" id="timeChips"></div></div>
+    <div class="field"><span>Your name</span>
+      <input type="text" id="bookName" placeholder="e.g. Jordan" autocomplete="name"></div>
+    <div class="summary" id="summary"></div>
+    <div class="book-actions">
+      <a class="btn btn-red" id="sendBtn" href="#">Send booking by email</a>
+      <button class="btn btn-outline" id="copyBtn" type="button">Copy details</button>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+document.documentElement.className+=" js";
+var SERVICES=[
+ {name:"Skin fade",price:48,min:45,desc:"Clippers to the skin, blended by hand",img:"/templates/taper-barbers/img-06.jpg",alt:"Skin fade being blended with clippers"},
+ {name:"Classic cut",price:42,min:40,desc:"Scissors on top, tapered sides",img:"/templates/taper-barbers/img-15.jpg",alt:"Classic scissor-over-comb cut"},
+ {name:"Cut + beard",price:65,min:60,desc:"Any cut plus a full beard sculpt",img:"/templates/taper-barbers/img-16.jpg",alt:"Cut and beard finish"},
+ {name:"Hot towel shave",price:45,min:40,desc:"Three towels, warm lather, straight razor",img:"/templates/taper-barbers/img-17.jpg",alt:"Hot towel shave"},
+ {name:"Beard sculpt",price:32,min:30,desc:"Shaped, lined and finished with oils",img:"/templates/taper-barbers/img-18.jpg",alt:"Beard sculpting"},
+ {name:"Kids' cut",price:30,min:30,desc:"Patient cuts, finished with a lollipop",img:"/templates/taper-barbers/img-19.jpg",alt:"Kids cut"}
+];
+var BARBERS=[
+ {name:"Marcus",role:"Founder · Skin fades",bio:"Opened Taper in 2016. Remembers exactly how you like it, every time.",img:"/templates/taper-barbers/img-02.jpg"},
+ {name:"Danny",role:"Classic cuts · Scissor work",bio:"Trained in London. If it needs scissors, it goes in Danny's chair.",img:"/templates/taper-barbers/img-03.jpg"},
+ {name:"Rafael",role:"Beards · Hot towel shaves",bio:"Straight-razor specialist. Forty minutes you'll wish lasted longer.",img:"/templates/taper-barbers/img-04.jpg"},
+ {name:"Theo",role:"Tapers · Kids' cuts",bio:"The calmest chair in the shop — first cuts and brave kids welcome.",img:"/templates/taper-barbers/img-05.jpg"}
+];
+var FADES=[
+ {name:"Skin fade",img:"/templates/taper-barbers/img-20.jpg",desc:"Down to the skin at the sides, the sharpest finish we do.",ask:"“Bald / skin fade”",guard:"#0",upkeep:"2–3 weeks"},
+ {name:"Low fade",img:"/templates/taper-barbers/img-21.jpg",desc:"Starts just above the ear. Clean and conservative, grows out soft.",ask:"“Low fade”",guard:"#0.5",upkeep:"3 weeks"},
+ {name:"Mid fade",img:"/templates/taper-barbers/img-22.jpg",desc:"The crowd-pleaser — halfway up, balanced from every angle.",ask:"“Mid fade”",guard:"#0.5",upkeep:"3 weeks"},
+ {name:"High fade",img:"/templates/taper-barbers/img-23.jpg",desc:"Taken high and tight for maximum contrast on top.",ask:"“High fade”",guard:"#0",upkeep:"2 weeks"},
+ {name:"The taper",img:"/templates/taper-barbers/img-24.jpg",desc:"Only the edges fade — neckline and sideburns. The grown-up option.",ask:"“Just a taper”",guard:"#1",upkeep:"3–4 weeks"}
+];
+var STEPS=[
+ {t:"0 min",h:"The talk",p:"Photos, how you wear it, how long until your next cut. Then a coffee.",img:"/templates/taper-barbers/img-25.jpg",alt:"Talking through the cut"},
+ {t:"10 min",h:"Clippers",p:"Guards down to the skin, blended by hand. No harsh lines, ever.",img:"/templates/taper-barbers/img-26.jpg",alt:"Clippers blending the fade"},
+ {t:"25 min",h:"Scissors",p:"Length and texture on top, shaped to how your hair actually grows.",img:"/templates/taper-barbers/img-27.jpg",alt:"Scissor work on top"},
+ {t:"35 min",h:"Line-up & towel",p:"Edges sharpened with the razor, then a hot towel on the neck.",img:"/templates/taper-barbers/img-28.jpg",alt:"Line-up and beard detail"},
+ {t:"45 min",h:"Out the door",p:"Styled, brushed off and booked in for three weeks' time.",img:"/templates/taper-barbers/img-29.jpg",alt:"Finished fade in profile"}
+];
+var REVIEWS=[
+ ["Best skin fade I've had in this city, and Marcus remembered exactly how I like it.","Jordan"],
+ ["Booked online in a minute, in and out in forty-five. My new barber, done.","Sam"],
+ ["Took my son for his first real cut. Patient, kind, and he got a lollipop.","Priya"],
+ ["The hot towel shave is the best forty minutes of my month.","Andre"],
+ ["Clean shop, good music, no upselling. Just a great cut.","Leo"]
+];
+function $(s){return document.querySelector(s)}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+/* tapes */
+var tapeWords=[["Skin fades","fresh"],["Hot towel shaves","slow"],["Beard sculpting","clean"],["Kids' cuts","brave"],["Walk-ins welcome","daily"]];
+document.querySelectorAll("[data-tape]").forEach(function(track){
+  var seq="";
+  for(var r=0;r<4;r++) tapeWords.forEach(function(w){
+    seq+='<span class="item">'+w[0]+' <span class="script">'+w[1]+'</span></span>';
+  });
+  track.innerHTML=seq+seq;
+});
+
+/* clock + open status (Brooklyn / ET) */
+var HOURS={0:[10,16],1:null,2:[9,21],3:[9,21],4:[9,21],5:[9,21],6:[8,18]};
+function fmtHour(h){var ap=h>=12?"pm":"am",hh=h%12||12;return hh+ap}
+function etNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}))}
+function nextOpen(et){
+  for(var i=0;i<8;i++){
+    var d=new Date(et);d.setDate(et.getDate()+i);
+    var hrs=HOURS[d.getDay()];if(!hrs)continue;
+    if(i===0&&et.getHours()>=hrs[1])continue;
+    if(i===0)return "Opens "+fmtHour(hrs[0])+" today";
+    if(i===1)return "Opens "+fmtHour(hrs[0])+" tomorrow";
+    return "Opens "+d.toLocaleDateString("en-US",{weekday:"short"})+" "+fmtHour(hrs[0]);
+  }
+  return "Closed";
+}
+function tickClock(){
+  var now=new Date();
+  var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit",hour12:true,weekday:"short"}).formatToParts(now);
+  var get=function(t){var p=parts.filter(function(x){return x.type===t})[0];return p?p.value:""};
+  var label=get("hour")+":"+get("minute")+" "+get("dayPeriod")+" ET";
+  $("#clock").textContent=label; $("#heroClock").textContent=label;
+  var et=etNow();
+  var hrs=HOURS[et.getDay()], open=!!hrs && et.getHours()>=hrs[0] && et.getHours()<hrs[1];
+  $("#openDot").className="dot"+(open?"":" closed");
+  $("#openText").textContent=open?"Open":"Closed";
+  $("#heroOpen").textContent=open?("Open till "+fmtHour(hrs[1])):nextOpen(et);
+  $("#chairsText").textContent=open?"2 chairs free":nextOpen(et);
+  document.querySelectorAll("#chairBlocks i").forEach(function(b,i){
+    b.classList.toggle("free",open&&i<2);
+  });
+  document.querySelectorAll("#hoursTable tr").forEach(function(tr){
+    tr.classList.toggle("today",tr.dataset.days.split(",").indexOf(String(et.getDay()))>-1);
+  });
+}
+tickClock(); setInterval(tickClock,30000);
+
+/* mobile nav */
+var burger=$("#burger"),nav=$("#mainNav");
+burger.addEventListener("click",function(){
+  var open=nav.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open); burger.textContent=open?"✕":"☰";
+});
+function closeNav(){nav.classList.remove("open");burger.textContent="☰";burger.setAttribute("aria-expanded","false")}
+nav.addEventListener("click",closeNav);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeNav()});
+window.addEventListener("resize",function(){if(window.innerWidth>1020)closeNav()});
+
+/* menu board */
+var board=$("#board"),menuImg=$("#menuImg"),menuToken=0;
+SERVICES.forEach(function(s,i){
+  var b=el("button","svc"+(i===0?" active":""),
+    '<span><span class="svc-name">'+s.name+"</span><small>"+s.min+" min · "+s.desc+"</small></span>"+
+    '<span class="price">$'+s.price+'</span><span class="arrow" aria-hidden="true">→</span>');
+  b.type="button";
+  b.setAttribute("aria-label","Book "+s.name+", $"+s.price+", "+s.min+" minutes");
+  function show(){
+    board.querySelectorAll(".svc").forEach(function(x){x.classList.remove("active")});
+    b.classList.add("active");
+    var token=++menuToken;
+    var pre=new Image();
+    pre.onload=function(){
+      if(token!==menuToken)return;
+      menuImg.src=s.img;menuImg.alt=s.alt;menuImg.style.opacity=1;
+      $("#menuCap").textContent=s.name;
+      $("#menuPrice").textContent="$"+s.price+" · "+s.min+" min";
+    };
+    menuImg.style.opacity=0;
+    pre.src=s.img;
+    if(pre.complete&&pre.naturalWidth)pre.onload();
+  }
+  b.addEventListener("mouseenter",show);
+  b.addEventListener("focus",show);
+  b.addEventListener("click",function(){show();openBook(s.name)});
+  board.appendChild(b);
+});
+
+/* steps + stopwatch */
+var stepsBox=$("#steps");
+STEPS.forEach(function(s,i){
+  var d=el("article","step"+(i===0?" active":""),
+    '<img src="'+s.img+'" alt="'+s.alt+'" loading="lazy"><span class="t">'+s.t+'</span><h3>'+s.h+'</h3><p>'+s.p+"</p>");
+  stepsBox.appendChild(d);
+});
+(function buildWatch(){
+  var ticks=$("#ticks"),dots=$("#dots"),ns="http://www.w3.org/2000/svg";
+  for(var i=0;i<60;i++){
+    var a=i/60*Math.PI*2-Math.PI/2,long=i%5===0,r1=long?118:126,r2=134;
+    var l=document.createElementNS(ns,"line");
+    l.setAttribute("x1",150+Math.cos(a)*r1);l.setAttribute("y1",172+Math.sin(a)*r1);
+    l.setAttribute("x2",150+Math.cos(a)*r2);l.setAttribute("y2",172+Math.sin(a)*r2);
+    l.setAttribute("stroke",long?"#c9c0aa":"#5a6370");l.setAttribute("stroke-width",long?3:1.6);
+    ticks.appendChild(l);
+  }
+  [0,10,25,35,45].forEach(function(m){
+    var a=m/45*Math.PI*2-Math.PI/2,c=document.createElementNS(ns,"circle");
+    c.setAttribute("cx",150+Math.cos(a)*112);c.setAttribute("cy",172+Math.sin(a)*112);
+    c.setAttribute("r",6);c.setAttribute("fill","#161c24");c.setAttribute("stroke","#c9c0aa");c.setAttribute("stroke-width",2.5);
+    dots.appendChild(c);
+  });
+})();
+var arc=$("#arc"),hand=$("#hand"),digital=$("#digital"),CIRC=2*Math.PI*112;
+arc.setAttribute("stroke-dasharray",CIRC);arc.setAttribute("stroke-dashoffset",CIRC);
+function updateWatch(){
+  var pin=$("#timerPin"),r=pin.getBoundingClientRect(),vh=window.innerHeight;
+  var total=pin.offsetHeight-(vh-72),prog=total>0?Math.min(1,Math.max(0,(72-r.top)/total)):0;
+  var secs=Math.round(prog*45*60),mm=Math.floor(secs/60),ss=secs%60;
+  digital.textContent=(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss;
+  arc.setAttribute("stroke-dashoffset",CIRC*(1-prog));
+  hand.setAttribute("transform","rotate("+(prog*360)+" 150 172)");
+  var mins=prog*45,idx=mins<10?0:mins<25?1:mins<35?2:mins<44?3:4;
+  stepsBox.querySelectorAll(".step").forEach(function(s,i){s.classList.toggle("active",i===idx)});
+}
+var watchQueued=false;
+function queueWatch(){
+  if(watchQueued)return;watchQueued=true;
+  requestAnimationFrame(function(){watchQueued=false;updateWatch()});
+}
+window.addEventListener("scroll",queueWatch,{passive:true});
+window.addEventListener("resize",queueWatch);updateWatch();
+
+/* fade guide: scroll through the cards (tabs jump to a card) */
+var fadeTabs=$("#fadeTabs"),fadeTrack=$("#fadeTrack");
+FADES.forEach(function(f,i){
+  var card=el("article","fade-card",
+    '<img src="'+f.img+'" alt="'+f.name+' in profile" loading="lazy">'+
+    '<div class="fade-body"><p class="mono" style="color:#c22222;margin:0">Fade 0'+(i+1)+' · from $48</p>'+
+    "<h3>"+f.name+"</h3><p>"+f.desc+"</p>"+
+    '<div class="fade-meta"><div><small>Ask for</small><b>'+f.ask+"</b></div>"+
+    "<div><small>Guard</small><b>"+f.guard+"</b></div>"+
+    "<div><small>Every</small><b>"+f.upkeep+"</b></div></div>"+
+    '<button class="btn btn-red" type="button">Book this fade</button></div>');
+  card.querySelector("button").addEventListener("click",function(){openBook("Skin fade",null)});
+  fadeTrack.appendChild(card);
+  var b=el("button",i===0?"active":"",f.name);b.type="button";
+  b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.addEventListener("click",function(){
+    card.scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});
+  });
+  fadeTabs.appendChild(b);
+});
+var fadeIO=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var i=Array.prototype.indexOf.call(fadeTrack.children,e.target);
+    fadeTabs.querySelectorAll("button").forEach(function(b,j){
+      b.classList.toggle("active",j===i);b.setAttribute("aria-pressed",j===i?"true":"false");
+    });
+  });
+},{root:fadeTrack,threshold:.55});
+fadeTrack.querySelectorAll(".fade-card").forEach(function(c){fadeIO.observe(c)});
+(function(){
+  var down=false,startX=0,startL=0;
+  fadeTrack.addEventListener("pointerdown",function(e){down=true;startX=e.clientX;startL=fadeTrack.scrollLeft});
+  window.addEventListener("pointermove",function(e){if(down)fadeTrack.scrollLeft=startL-(e.clientX-startX)});
+  window.addEventListener("pointerup",function(){down=false});
+})();
+
+/* barbers */
+var grid=$("#barberGrid");
+BARBERS.forEach(function(b){
+  var card=el("article","barber",
+    '<img src="'+b.img+'" alt="'+b.name+', barber at Taper">'+
+    '<div class="b-in"><h3>'+b.name+'</h3><span class="role">'+b.role+"</span>"+
+    "<p>"+b.bio+'</p><button type="button" class="book-line">Book with '+b.name+' <span aria-hidden="true">→</span></button></div>');
+  card.addEventListener("click",function(){openBook(null,b.name)});
+  grid.appendChild(card);
+});
+
+/* reviews */
+var rl=$("#reviewList");
+REVIEWS.forEach(function(r){
+  rl.appendChild(el("div","review",
+    '<div class="r-top"><span class="stars">★★★★★</span><span>Google</span></div><p>'+r[0]+"</p><small>— "+r[1]+"</small>"));
+});
+
+/* reveal */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+},{threshold:.05});
+document.querySelectorAll(".reveal").forEach(function(e){io.observe(e)});
+
+/* toast */
+var toastTimer;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3200);
+}
+
+/* newsletter */
+$("#newsForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var email=$("#newsEmail").value.trim();if(!email)return;
+  var a=document.createElement("a");
+  a.href="mailto:hello@taper.shop?subject="+encodeURIComponent("The line-up — sign me up")+
+    "&body="+encodeURIComponent("Hi Taper, please add "+email+" to The line-up.");
+  document.body.appendChild(a);a.click();a.remove();
+  toast("Opening your email app to confirm signup");
+});
+
+/* ---------- booking ---------- */
+var dlg=$("#bookDialog");
+var sel={service:"Skin fade",barber:"Next free chair",day:null,time:null};
+function chipGroup(box,items,getLabel,onPick,isActive,isDisabled){
+  box.innerHTML="";
+  items.forEach(function(it){
+    var b=el("button",isActive(it)?"active":"",getLabel(it));b.type="button";
+    if(isDisabled&&isDisabled(it))b.disabled=true;
+    b.addEventListener("click",function(){onPick(it)});
+    box.appendChild(b);
+  });
+}
+function nextDays(){
+  var out=[],d=etNow();d.setHours(0,0,0,0);
+  while(out.length<10){ if(d.getDay()!==1) out.push(new Date(d)); d.setDate(d.getDate()+1); }
+  return out;
+}
+function isTodayET(d){
+  var n=etNow();
+  return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();
+}
+function dayLabel(d){
+  if(isTodayET(d))return "Today";
+  return d.toLocaleDateString("en-US",{weekday:"short"})+" "+d.getDate();
+}
+function timesFor(d){
+  var hrs=HOURS[d.getDay()];if(!hrs)return[];
+  var svc=SERVICES.filter(function(s){return s.name===sel.service})[0];
+  var dur=svc?svc.min:45,now=etNow(),today=isTodayET(d);
+  var cutoff=now.getHours()*60+now.getMinutes()+30,out=[];
+  for(var mins=hrs[0]*60;mins+dur<=hrs[1]*60;mins+=30){
+    if(today&&mins<=cutoff)continue;
+    var h=Math.floor(mins/60),m=mins%60,ap=h>=12?"pm":"am",hh=h%12||12;
+    out.push(hh+":"+(m?"30":"00")+" "+ap);
+  }
+  return out;
+}
+function renderBook(){
+  chipGroup($("#svcChips"),SERVICES,function(s){return s.name+" · $"+s.price},
+    function(s){sel.service=s.name;renderBook()},function(s){return sel.service===s.name});
+  chipGroup($("#barberChips"),["Next free chair"].concat(BARBERS.map(function(b){return b.name})),
+    function(b){return b},function(b){sel.barber=b;renderBook()},function(b){return sel.barber===b});
+  var days=nextDays();
+  if(!sel.day||days.every(function(d){return d.toDateString()!==sel.day.toDateString()})){
+    sel.day=days.filter(function(d){return timesFor(d).length})[0]||days[0];
+    sel.time=null;
+  }
+  chipGroup($("#dayChips"),days,function(d){return dayLabel(d)},
+    function(d){sel.day=d;sel.time=null;renderBook()},
+    function(d){return sel.day.toDateString()===d.toDateString()});
+  var times=timesFor(sel.day);
+  if(sel.time&&times.indexOf(sel.time)<0)sel.time=null;
+  if(!times.length){
+    $("#timeChips").innerHTML='<span style="color:var(--muted)">No slots left that day — pick another day.</span>';
+  }else{
+    chipGroup($("#timeChips"),times,function(t){return t},
+      function(t){sel.time=t;renderBook()},function(t){return sel.time===t});
+  }
+  var svc=SERVICES.filter(function(s){return s.name===sel.service})[0];
+  var name=$("#bookName").value.trim();
+  var dayStr=sel.day.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  var lines=[
+    "SERVICE  "+sel.service+" ($"+svc.price+" · "+svc.min+" min)",
+    "BARBER   "+sel.barber,
+    "WHEN     "+dayStr+(sel.time?" at "+sel.time+" ET":" — pick a time"),
+    "WHERE    214 Fulton St, Brooklyn",
+    name?("NAME     "+name):""
+  ].filter(Boolean).join("\n");
+  $("#summary").textContent=lines;
+  $("#sendBtn").href="mailto:hello@taper.shop?subject="+
+    encodeURIComponent("Booking: "+sel.service+" — "+dayStr+(sel.time?" "+sel.time:""))+
+    "&body="+encodeURIComponent("Hi Taper,\n\nI'd like to book:\n\n"+lines+"\n\nThanks!");
+  var send=$("#sendBtn");
+  send.style.opacity=sel.time?1:.55;
+  send.textContent=sel.time?"Send booking by email":"Pick a time to send";
+  send.setAttribute("aria-disabled",sel.time?"false":"true");
+}
+$("#bookName").addEventListener("input",renderBook);
+$("#sendBtn").addEventListener("click",function(e){
+  if(!sel.time){e.preventDefault();toast("Pick a time first");}
+});
+$("#copyBtn").addEventListener("click",function(){
+  var text=$("#summary").textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Booking details copied")},
+      function(){toast("Copy failed — screenshot the summary instead")});
+  }else toast("Copy isn't available here — screenshot the summary instead");
+});
+function openBook(service,barber){
+  if(service)sel.service=service;
+  if(barber)sel.barber=barber;
+  if(sel.day&&!timesFor(sel.day).length&&isTodayET(sel.day)){sel.day=null;sel.time=null}
+  renderBook();
+  if(dlg.open)return;
+  if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
+}
+$("#bookClose").addEventListener("click",function(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+document.querySelectorAll("[data-book]").forEach(function(b){
+  b.addEventListener("click",function(){openBook(b.dataset.service||null,null)});
+});
+renderBook();
+setTimeout(function(){var w=$("#wipe");if(w)w.remove()},1100);
+/* gallery drag-to-scroll */
+(function(){
+  var g=document.querySelector(".gallery"),down=false,startX=0,startL=0;
+  g.addEventListener("pointerdown",function(e){down=true;startX=e.clientX;startL=g.scrollLeft});
+  window.addEventListener("pointermove",function(e){if(down)g.scrollLeft=startL-(e.clientX-startX)});
+  window.addEventListener("pointerup",function(){down=false});
+})();
+/* menu name scramble on hover, like the original */
+(function(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#";
+  board.querySelectorAll(".svc").forEach(function(b){
+    var nameEl=b.querySelector(".svc-name"),final=nameEl.textContent,timer=null;
+    var descEl=b.querySelector("small"),finalDesc=descEl.textContent;
+    function scramble(el,txt,frame){
+      el.textContent=txt.split("").map(function(c,i){
+        return c===" "||i<frame-2?c:chars[Math.floor(Math.random()*chars.length)];
+      }).join("");
+    }
+    b.addEventListener("mouseenter",function(){
+      var frame=0;clearInterval(timer);
+      timer=setInterval(function(){
+        frame++;scramble(nameEl,final,frame);scramble(descEl,finalDesc,frame);
+        if(frame>Math.max(final.length,finalDesc.length)+2){
+          clearInterval(timer);nameEl.textContent=final;descEl.textContent=finalDesc;
+        }
+      },28);
+    });
+    b.addEventListener("mouseleave",function(){
+      clearInterval(timer);nameEl.textContent=final;descEl.textContent=finalDesc;
+    });
+  });
+})();
+$("#year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

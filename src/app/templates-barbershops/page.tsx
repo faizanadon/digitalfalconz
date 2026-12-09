@@ -41,7 +41,7 @@ export default function TemplatesBarbershopsPage() {
         }
       >
         <p className="lede">
-          <strong>One bold barbershop template with real shop energy.</strong>
+          <strong>Two barbershop templates with real shop energy.</strong>
         </p>
         <p className="plain-p">
           Fade &amp; Fury is a complete website for a premium barbershop in
@@ -49,6 +49,9 @@ export default function TemplatesBarbershopsPage() {
           line-ups and hot towel shaves, with a services menu, the crew, a
           gallery, reviews and a booking flow. Dark, confident and built
           around real barbershop photography — real cuts, real people.
+          Taper Barbers is its Brooklyn counterpart: skin fades, scissor
+          cuts and hot towel shaves with chair booking — forty-five minutes,
+          no rush.
         </p>
         <p>
           <Link className="btn" href="/contact">
@@ -63,10 +66,11 @@ export default function TemplatesBarbershopsPage() {
       <section className="tight">
         <div className="wrap">
           <Reveal>
-            <h2>The barbershop template</h2>
+            <h2>The barbershop templates</h2>
             <p className="plain-p">
-              One template live in this niche today — Fade &amp; Fury. A
-              complete, working site you can walk through before you commit.
+              Two templates live in this niche today — Fade &amp; Fury and
+              Taper Barbers. Complete, working sites you can walk through
+              before you commit.
             </p>
           </Reveal>
           <Stagger className="card-grid">

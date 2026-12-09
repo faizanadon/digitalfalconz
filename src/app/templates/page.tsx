@@ -103,8 +103,9 @@ export default function TemplatesPage() {
             <Reveal>
               <h2>Barbershops</h2>
               <p className="plain-p">
-                A bold, dark template for a premium barbershop — services and
-                prices, the crew, a gallery, reviews and a booking flow.
+                Two templates for barbershops — Fade &amp; Fury and Taper
+                Barbers — with services and prices, the crew, galleries,
+                reviews and booking flows.
               </p>
             </Reveal>
             <Stagger className="card-grid">
@@ -114,7 +115,7 @@ export default function TemplatesPage() {
             </Stagger>
             <Reveal>
               <p className="plain-p" style={{ marginTop: 20 }}>
-                <Link href="/templates-barbershops">See the barbershop template →</Link>
+                <Link href="/templates-barbershops">See the barbershop templates →</Link>
               </p>
             </Reveal>
           </div>

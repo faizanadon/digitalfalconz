@@ -789,6 +789,19 @@ export const pageMeta = {
     "words": 600,
     "source_file": "templates/fade-and-fury",
     "publication_priority": "Core"
+  },
+  "/templates/taper-barbers": {
+    "page_type": "main",
+    "url_path": "/templates/taper-barbers",
+    "canonical": "https://www.digitalfalconz.com/templates/taper-barbers",
+    "seo_title": "Taper Barbers — Barbershop Website Template | DigitalFalconz",
+    "title_chars": 60,
+    "meta_description": "A Brooklyn barbershop website template: skin fades, scissor cuts and hot towel shaves, with services, barbers, gallery, reviews and booking — built around real photography.",
+    "description_chars": 172,
+    "h1": "Taper Barbers — a Brooklyn barbershop",
+    "words": 600,
+    "source_file": "templates/taper-barbers",
+    "publication_priority": "Core"
   }
 };
 export const orgJsonLd = {
