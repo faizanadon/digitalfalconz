@@ -148,9 +148,6 @@ export default function Footer() {
               </span>
             </Link>
           </p>
-          <p className="foot-shot-note">
-            These are contact numbers, not statements that DigitalFalconz maintains physical offices in the UK or USA.
-          </p>
         </div>
       </div>
 
