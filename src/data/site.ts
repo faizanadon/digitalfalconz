@@ -562,8 +562,8 @@ export const pageMeta = {
     "canonical": "https://www.digitalfalconz.com/templates-barbershops",
     "seo_title": "Barbershop Website Templates | DigitalFalconz",
     "title_chars": 45,
-    "meta_description": "Fade & Fury: a ready-made website template for barbershops — services and prices, the crew, gallery, reviews and a booking flow. Preview it live, then have it tailored to your shop.",
-    "description_chars": 181,
+    "meta_description": "Three ready-made barbershop website templates — Fade & Fury, Taper Barbers and Street Barber: services and prices, the crew, gallery, reviews and booking. Preview live, then have one tailored to your shop.",
+    "description_chars": 205,
     "h1": "Barbershop templates",
     "words": 200,
     "source_file": "templates-barbershops",
@@ -801,6 +801,19 @@ export const pageMeta = {
     "h1": "Taper Barbers — a Brooklyn barbershop",
     "words": 600,
     "source_file": "templates/taper-barbers",
+    "publication_priority": "Core"
+  },
+  "/templates/street-barber": {
+    "page_type": "main",
+    "url_path": "/templates/street-barber",
+    "canonical": "https://www.digitalfalconz.com/templates/street-barber",
+    "seo_title": "Street Barber — Barbershop Website Template | DigitalFalconz",
+    "title_chars": 60,
+    "meta_description": "A classic corner barbershop website template: the menu, barbers, gallery, reviews, prices and booking — six chairs, walk-ins welcome, built around real photography.",
+    "description_chars": 164,
+    "h1": "Street Barber — sharp cuts, no nonsense",
+    "words": 600,
+    "source_file": "templates/street-barber",
     "publication_priority": "Core"
   }
 };

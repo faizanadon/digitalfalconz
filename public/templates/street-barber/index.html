@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Street Barber — Sharp Cuts, No Nonsense</title>
+<meta name="description" content="A proper barbershop on the corner of 8th and Main. Six chairs, walk-ins welcome.">
+<style>
+@font-face{font-family:"Archivo";src:url(/templates/street-barber/font-1.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/templates/street-barber/font-2.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/templates/street-barber/font-3.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Marker";src:url(/templates/street-barber/font-4.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  --ink:#161510; --ink2:#1e1d17; --cream:#f4f0e3; --paper:#efe9d7; --sand:#e8dfc9;
+  --red:#cf1d11; --red-d:#a91409; --muted:#6d675a; --muted-l:#b9b2a0;
+  --wrap:1120px; --nav:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;background:var(--ink);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  cursor:url("/templates/street-barber/cursor.svg") 4 4,auto}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{margin:0;text-transform:uppercase;font-weight:900;letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px;position:relative;z-index:2}
+section{scroll-margin-top:calc(var(--nav) + 8px)}
+.kicker{font-family:"Space Mono",monospace;font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+h2{font-size:clamp(42px,6.2vw,76px);line-height:1.0}
+.lede{font-size:20px;line-height:1.5;margin-top:20px;max-width:560px}
+.dark{background:var(--ink);color:var(--cream)}
+.dark .lede{color:var(--muted-l)}
+.light{background:var(--cream)}
+.light .lede{color:#3d3a31}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:10px;
+  font-family:"Space Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.btn svg{width:15px;height:15px;flex:none}
+.btn-red{background:var(--red);color:#fff;border-color:#0d0c09;box-shadow:5px 5px 0 rgba(0,0,0,.55)}
+.btn-red:hover{background:var(--red-d);transform:translate(-1px,-1px);box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+.btn-cream{background:var(--cream);color:var(--ink);box-shadow:5px 5px 0 rgba(0,0,0,.55)}
+.btn-cream:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+.btn-outline{background:var(--cream);color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.btn-outline:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.btn-ghost{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:6px 6px 0 rgba(244,240,227,.25)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:2px solid #0d0c09;
+  font-family:"Space Mono",monospace;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  padding:9px 16px;border-radius:8px;transform:rotate(-3deg);box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:"Space Mono",monospace;font-weight:700;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:7px;border:1.5px solid var(--ink);background:var(--cream);color:var(--ink)}
+.tag.feat{background:var(--red);color:#fff;border-color:#0d0c09}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:60;background:var(--ink);color:var(--cream);border-bottom:2px solid var(--red)}
+.nav{max-width:1440px;margin:0 auto;padding:0 28px;height:var(--nav);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.nav nav{display:flex;gap:30px;align-items:center}
+.nav nav.right{justify-content:flex-end}
+.nav nav a{font-family:"Space Mono",monospace;font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:10px 2px}
+.nav nav a:hover{color:#ff5a4d}
+.logo{font-weight:900;font-size:23px;letter-spacing:.01em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.book-now{background:var(--red);color:#fff!important;padding:14px 24px!important;border-radius:9px 9px 0 0;align-self:end;display:inline-flex;gap:9px;align-items:center}
+.book-now:hover{background:var(--red-d)}
+.book-now svg{width:14px;height:14px}
+.burger{display:none;background:none;border:0;color:var(--cream);width:44px;height:44px;padding:10px}
+.burger svg{width:24px;height:24px}
+.mobile-menu{display:none;background:var(--ink);border-top:1px solid #333128;padding:10px 24px 20px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 2px;font-family:"Space Mono",monospace;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:14px;text-decoration:none;border-bottom:1px solid #2b2a22}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 520px at 78% 8%,rgba(207,29,17,.20),transparent 60%),
+  radial-gradient(700px 500px at 8% 90%,rgba(120,90,40,.18),transparent 60%),
+  linear-gradient(160deg,#24221a 0%,#171611 45%,#100f0c 100%);color:var(--cream)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background:
+   radial-gradient(circle at 18% 22%,rgba(244,240,227,.10) 0 2px,transparent 3px),
+   radial-gradient(circle at 84% 30%,rgba(244,240,227,.08) 0 2px,transparent 3px),
+   radial-gradient(circle at 62% 78%,rgba(207,29,17,.25) 0 3px,transparent 4px),
+   radial-gradient(circle at 38% 60%,rgba(0,0,0,.5) 0 90px,transparent 130px),
+   radial-gradient(circle at 92% 85%,rgba(0,0,0,.55) 0 120px,transparent 170px);
+  background-size:340px 300px,420px 380px,520px 460px,100% 100%,100% 100%}
+.tag-word{position:absolute;font-family:"Marker",cursive;color:rgba(150,18,8,.62);transform:rotate(-6deg);
+  font-size:clamp(170px,24vw,360px);line-height:1;right:2%;bottom:5%;pointer-events:none;white-space:nowrap;
+  text-shadow:0 0 34px rgba(207,29,17,.35)}
+.tag-word.top{color:rgba(244,240,227,.13);font-size:clamp(120px,17vw,260px);right:auto;left:30%;top:-4%;bottom:auto;transform:rotate(-4deg);text-shadow:none}
+.pole{position:absolute;left:2.5%;top:6%;height:88%;opacity:.92;filter:saturate(.85) brightness(.82);pointer-events:none}
+.hero-tools{position:absolute;right:1.5%;top:8%;height:82%;opacity:.55;pointer-events:none}
+.hero-in{padding:76px 24px 108px;max-width:var(--wrap);margin:0 auto;position:relative;z-index:3}
+.hero .kicker{color:#ff4a3a}
+.hero h1{font-size:clamp(54px,8.4vw,112px);line-height:.99;max-width:900px}
+.hero .lede{color:#ddd6c4;max-width:580px}
+.hero-cta{display:flex;gap:18px;flex-wrap:wrap;margin-top:38px}
+.hero .badge{margin-top:30px}
+
+/* drips + marquee */
+.drips{background:var(--cream);line-height:0}
+.drips svg{width:100%;height:150px;display:block}
+.marquee{background:var(--cream);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);overflow:hidden;padding:12px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+.marquee span{font-weight:900;text-transform:uppercase;font-size:clamp(40px,5.4vw,68px);line-height:1;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee i{font-style:normal;color:var(--red);font-size:.55em}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+
+/* hazard band: stripe sits on the diagonal boundary between sections */
+.hazard{position:relative;height:76px;overflow:hidden;--prev:var(--cream)}
+.hazard.on-sand{--prev:var(--sand)}
+.hazard::after{content:"";position:absolute;inset:0;background:var(--prev);
+  clip-path:polygon(0 0,calc(50% + 358px) 0,0 calc(10px + 1.4vw))}
+.hazard::before{content:"";position:absolute;left:-4%;right:-4%;top:10px;height:38px;transform:rotate(-1.6deg);z-index:1;
+  background:repeating-linear-gradient(115deg,var(--red) 0 26px,var(--ink) 26px 52px)}
+.chairs-badge{position:absolute;left:max(24px,calc(50% - 640px));top:36px;z-index:5}
+
+/* torn edge */
+.torn{line-height:0;background:var(--ink)}
+.torn svg{width:100%;height:56px;display:block}
+.torn.on-cream{background:var(--cream)}
+.torn.on-red{background:var(--red)}
+
+/* ---------- sections ---------- */
+.sec{padding:128px 0 124px;position:relative;overflow:hidden}
+#services,#crew,#prices{padding-top:164px}
+#shop,#gallery,#book{padding-top:104px}
+.outline-art{position:absolute;pointer-events:none;opacity:.08}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
+.card{background:var(--cream);color:var(--ink);border-radius:5px;overflow:hidden;text-align:left;border:0;padding:0;width:100%;
+  display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(0,0,0,.45)}
+.card .ph{overflow:hidden;flex:none}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.05)}
+.menu-card .ph{aspect-ratio:8/5}
+.card-body{padding:22px 22px 28px;display:flex;flex-direction:column;gap:0;flex:1}
+.tags{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.card h3{font-size:22px;line-height:1.15}
+.price-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.price{font-size:25px;font-weight:800;white-space:nowrap}
+.dur{display:block;color:var(--muted);font-size:14px;margin-top:7px}
+.desc{color:#454138;font-size:15.5px;line-height:1.55;margin-top:16px}
+
+/* shop */
+.shop-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;margin-top:60px;align-items:start}
+.shop-grid img{width:100%;aspect-ratio:4/3.1;object-fit:cover;border-radius:14px;border:2px solid var(--ink)}
+.shop-copy{font-size:20px;line-height:1.55;color:#2c2a23}
+.shop-copy .btn{margin-top:34px}
+
+/* crew */
+.crew-card .ph{aspect-ratio:1/1.02}
+.role{font-family:"Space Mono",monospace;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-top:9px}
+.spec{color:#454138;font-size:15.5px;margin-top:13px;line-height:1.5}
+.handle{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.08em;color:var(--muted);margin-top:16px;text-transform:uppercase}
+.book-link{margin-top:auto;padding-top:20px;font-family:"Space Mono",monospace;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+.gallery button{border:2px solid var(--ink);border-radius:14px;overflow:hidden;padding:0;background:none;aspect-ratio:4/3.35}
+.gallery img{width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:transform .4s}
+.gallery button:hover img{transform:scale(1.06)}
+.sec .btn-row{margin-top:40px}
+
+/* reviews */
+.reviews{background:var(--sand)}
+.reviews .cards{margin-top:52px}
+.review-card{background:var(--cream);border:2.5px solid var(--ink);border-radius:5px;padding:30px 28px;display:flex;flex-direction:column}
+.stars{color:var(--red);font-size:19px;letter-spacing:5px;margin-bottom:20px}
+.review-card blockquote{margin:0;font-weight:800;text-transform:uppercase;font-size:20.5px;line-height:1.32;letter-spacing:-.01em}
+.review-who{margin-top:auto;padding-top:26px}
+.review-who .rule{border-top:1.5px solid #c9c0a6;margin-bottom:18px}
+.who-in{display:flex;gap:14px;align-items:center}
+.who-in img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+.who-in b{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;display:block}
+.who-in span{color:var(--muted);font-size:14px}
+
+/* price list */
+.price-list{margin-top:60px}
+.price-item{display:grid;grid-template-columns:1fr auto;gap:8px 26px;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1.5px solid #333128;color:var(--cream);padding:24px 10px;align-items:center;transition:background .15s}
+.price-item:hover{background:var(--ink2)}
+.price-item .tags{margin-bottom:12px}
+.price-item .tag{background:var(--cream)}
+.price-item .tag.feat{background:var(--red);color:#fff}
+.price-item h3{font-size:clamp(21px,2.6vw,27px)}
+.price-item .dur{color:var(--muted-l);margin-top:6px}
+.price-item .price{font-size:clamp(24px,3vw,32px)}
+.price-item .book-hint{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ff5a4d;text-align:right;margin-top:6px}
+
+/* red cta */
+.cta{background:var(--red);color:var(--cream)}
+.cta .kicker{color:#ffd9d4}
+.cta .lede{color:#ffe9e5}
+.cta .btn{margin-top:40px}
+.cta-note{display:flex;align-items:center;gap:10px;margin-top:28px;font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.cta-note svg{width:17px;height:17px}
+.cta .outline-art{opacity:.16;right:-10px;top:50%;transform:translateY(-50%) rotate(18deg);height:112%}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;margin-top:60px;align-items:start}
+.visit-addr{font-size:21px;line-height:1.55;color:#2c2a23}
+.visit-addr b{font-size:24px}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:24px;font-family:"Space Mono",monospace;font-weight:700;
+  font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff8}
+.status .dot{width:10px;height:10px;border-radius:50%;background:#1d9e4b}
+.status.closed .dot{background:var(--red)}
+.visit-cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
+.hours{border:2.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:30px 30px 22px;box-shadow:8px 8px 0 var(--ink)}
+.hours h3{font-size:19px;margin-bottom:18px}
+.hours table{width:100%;border-collapse:collapse;font-size:16.5px}
+.hours td{padding:11px 0;border-bottom:1.5px solid #d8cfb4}
+.hours tr:last-child td{border-bottom:0}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr.today td{color:var(--red-d)}
+.hours .closed-day{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+
+/* footer */
+footer{background:var(--ink);color:var(--cream);padding:88px 0 0;border-top:2px solid var(--red)}
+.foot-grid{display:grid;grid-template-columns:1.5fr .8fr .9fr .8fr;gap:40px}
+.foot-logo{font-weight:900;font-size:34px;text-transform:uppercase}
+.foot-tag{color:var(--muted-l);line-height:1.55;margin-top:16px;max-width:340px;font-size:16px}
+footer h4{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#ff5a4d;margin:6px 0 20px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:13px}
+footer li a,footer li span{text-decoration:none;color:#e6e0cd;font-size:16px}
+footer li a:hover{color:#ff5a4d}
+.foot-bar{border-top:1px solid #333128;margin-top:64px;padding:24px 0 30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:"Space Mono",monospace;font-size:12.5px;letter-spacing:.08em;color:var(--muted-l);text-transform:uppercase}
+
+/* mobile bottom bar */
+.mobile-bar{display:none}
+
+/* dialogs */
+dialog{border:2.5px solid var(--ink);border-radius:16px;background:var(--cream);color:var(--ink);padding:0;max-width:min(560px,calc(100vw - 32px));width:100%;box-shadow:10px 10px 0 rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(10,9,7,.72)}
+.dlg-in{padding:32px 32px 30px;max-height:86svh;overflow:auto}
+.dlg-in h3{font-size:30px}
+.dlg-sub{color:var(--muted);margin-top:10px;line-height:1.5}
+.dlg-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:var(--cream);font-size:18px;font-weight:800;line-height:1}
+.field{margin-top:20px}
+.field label{display:block;font-family:"Space Mono",monospace;font-weight:700;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px}
+.field select,.field input{width:100%;min-height:50px;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:#fffdf4;font:inherit;font-size:16px}
+.slots{display:flex;flex-wrap:wrap;gap:9px}
+.slot{font-family:"Space Mono",monospace;font-weight:700;font-size:13px;padding:11px 15px;min-height:44px;border:2px solid var(--ink);border-radius:9px;background:#fffdf4}
+.slot[aria-pressed="true"]{background:var(--red);color:#fff;border-color:#0d0c09}
+.slot-note{color:var(--muted);font-size:15px;line-height:1.5}
+.dlg-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.dlg-actions .btn{flex:1;justify-content:center}
+.btn[disabled],.btn.is-disabled{opacity:.45;pointer-events:none}
+.summary-box{margin-top:24px;border:2px dashed #b7ad8f;border-radius:12px;padding:18px 20px;background:#fffdf4;line-height:1.65;font-size:15.5px;display:none}
+.summary-box.show{display:block}
+.lightbox{max-width:min(920px,calc(100vw - 32px));background:var(--ink);border-color:#000}
+.lightbox img{width:100%;max-height:78svh;object-fit:contain}
+.lightbox figcaption{color:var(--cream);font-family:"Space Mono",monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:16px 20px}
+.toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+  background:var(--ink);color:var(--cream);border:2px solid var(--red);border-radius:999px;padding:13px 24px;z-index:90;
+  font-family:"Space Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.08em;transition:transform .3s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast{opacity:0;visibility:hidden}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* reveal */
+.rv{transform:translateY(18px);transition:transform .7s ease}
+.rv.in{transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .cards{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .pole{left:-70px;opacity:.55}
+  .hero-tools{display:none}
+}
+@media (max-width:760px){
+  :root{--nav:60px}
+  .nav{padding:0 16px;grid-template-columns:auto 1fr auto;gap:8px}
+  .nav nav.left,.nav nav.right a:not(.book-now){display:none}
+  .nav nav.right{gap:6px}
+  .logo{font-size:18px}
+  .book-now{padding:10px 12px!important;border-radius:9px;align-self:center;white-space:nowrap;font-size:11.5px}
+  .book-now svg{display:none}
+  .hero h1{font-size:12.6vw}
+  .hero-cta .btn{white-space:nowrap;padding:14px 10px;font-size:12px;letter-spacing:.08em}
+  .burger{display:block}
+  .hero-in{padding:52px 20px 84px}
+  .pole{display:none}
+  .tag-word{font-size:150px;bottom:6%}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .lede{font-size:18px}
+  .sec{padding:76px 0 88px}
+  #services,#crew,#prices{padding-top:108px}
+  #shop,#gallery,#book{padding-top:64px}
+  .cards{gap:22px;margin-top:44px}
+  .reviews .cards{margin-top:40px}
+  .gallery{gap:16px;margin-top:44px}
+  .shop-grid,.visit-grid{gap:36px;margin-top:44px}
+  .price-list{margin-top:44px}
+  .price-item{padding:20px 4px}
+  .torn svg{height:40px}
+  .cards,.gallery,.shop-grid,.visit-grid{grid-template-columns:1fr}
+  .crew-card .ph{aspect-ratio:4/3.4}
+  .drips svg{height:84px}
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    background:var(--ink);border-top:2px solid var(--red);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .mobile-bar a,.mobile-bar button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;
+    color:var(--cream);text-decoration:none;background:none;border:0;
+    font-family:"Space Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .mobile-bar .mb-book{background:var(--red);color:#fff}
+  body{padding-bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .toast{bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot-grid{grid-template-columns:1fr;gap:34px}
+  .dlg-in{padding:28px 22px 26px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <nav class="left" aria-label="Primary">
+      <a href="#services">Services</a><a href="#crew">The Crew</a><a href="#gallery">Gallery</a>
+    </nav>
+    <a class="logo" href="#top">Street Barber</a>
+    <nav class="right" aria-label="Secondary">
+      <a href="#shop">About</a><a href="#reviews">Blog</a>
+      <a class="book-now" href="#book" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></svg>Book Now</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a><a href="#crew">The Crew</a><a href="#gallery">Gallery</a>
+    <a href="#shop">The Shop</a><a href="#visit">Visit</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="tag-word top" aria-hidden="true">STREET</div>
+  <div class="tag-word" aria-hidden="true">BARBER</div>
+  <svg class="pole" viewBox="0 0 120 560" aria-hidden="true">
+    <defs><clipPath id="poleClip"><rect x="22" y="70" width="76" height="420" rx="38"/></clipPath></defs>
+    <rect x="42" y="18" width="36" height="34" rx="8" fill="#2c2a24"/>
+    <circle cx="60" cy="16" r="13" fill="#3a382f"/>
+    <rect x="14" y="52" width="92" height="26" rx="10" fill="#211f1a"/>
+    <g clip-path="url(#poleClip)">
+      <rect x="22" y="70" width="76" height="420" fill="#d8d2bf"/>
+      <g fill="#a91409">
+        <path d="M-10 130 L130 60 L130 112 L-10 182Z"/><path d="M-10 240 L130 170 L130 222 L-10 292Z"/>
+        <path d="M-10 350 L130 280 L130 332 L-10 402Z"/><path d="M-10 460 L130 390 L130 442 L-10 512Z"/>
+      </g>
+      <rect x="22" y="70" width="26" height="420" fill="rgba(255,255,255,.20)"/>
+      <rect x="76" y="70" width="22" height="420" fill="rgba(0,0,0,.28)"/>
+    </g>
+    <rect x="14" y="482" width="92" height="26" rx="10" fill="#211f1a"/>
+    <rect x="42" y="508" width="36" height="30" rx="8" fill="#2c2a24"/>
+  </svg>
+  <svg class="hero-tools" viewBox="0 0 300 560" fill="none" stroke="#0c0b09" stroke-width="13" aria-hidden="true">
+    <circle cx="86" cy="96" r="42"/><circle cx="196" cy="74" r="42"/>
+    <path d="M112 128 L238 330M178 108 L66 318"/>
+    <rect x="96" y="372" width="128" height="168" rx="30"/>
+    <path d="M104 372v-34M132 372v-40M160 372v-40M188 372v-40M214 372v-34"/>
+    <path d="M128 448h64M128 486h64" stroke-width="10"/>
+  </svg>
+  <div class="hero-in">
+    <p class="kicker">Est. 2011 — 8th &amp; Main</p>
+    <h1>Sharp Cuts<br>No Nonsense</h1>
+    <p class="lede">A proper barbershop on the corner of 8th and Main. Six chairs, no apps, and a straight razor that has been in the family since 1962.</p>
+    <div class="hero-cta">
+      <button class="btn btn-red" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></svg>Book a Chair</button>
+      <a class="btn btn-cream" href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></svg>See Services</a>
+    </div>
+    <span class="badge">♛ Walk-Ins Welcome</span>
+  </div>
+</section>
+
+<div class="drips" aria-hidden="true">
+  <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
+    <rect width="1440" height="26" fill="#161510"/>
+    <path fill="#161510" d="M0 26h250c4 30 10 52 22 66 12-14 18-36 22-66h280c6 38 14 64 28 80 14-16 22-42 28-80h300c4 44 10 72 22 88 12-16 18-44 22-88h250c4 30 10 50 20 62 10-12 16-32 20-62h176v-26H0z"/>
+    <g fill="#161510"><circle cx="238" cy="66" r="4"/><circle cx="262" cy="82" r="3"/><circle cx="560" cy="78" r="4"/><circle cx="706" cy="62" r="3"/><circle cx="900" cy="84" r="4"/><circle cx="1188" cy="70" r="4"/><circle cx="1214" cy="54" r="3"/><circle cx="1240" cy="78" r="3"/></g>
+  </svg>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- MENU -->
+<section class="sec dark" id="services">
+  <div class="hazard" style="position:absolute;top:0;left:0;right:0"><span class="badge chairs-badge">♛ Six Chairs Open</span></div>
+  <svg class="outline-art" style="right:-40px;top:220px;height:640px" viewBox="0 0 300 560" fill="none" stroke="#f4f0e3" stroke-width="9" aria-hidden="true">
+    <path d="M52 96v-52M92 96v-60M132 96v-60M172 96v-60M212 96v-60M248 96v-52"/>
+    <rect x="34" y="96" width="232" height="74" rx="14"/>
+    <rect x="58" y="196" width="184" height="330" rx="42"/>
+    <path d="M104 330h92M104 400h92" stroke-width="8"/>
+  </svg>
+  <div class="wrap">
+    <p class="kicker rv">What We Do</p>
+    <h2 class="rv">The Menu</h2>
+    <p class="lede rv">Eight services, one price list, no upsell at the chair. Every cut includes a razor line-up and a hot towel.</p>
+    <div class="cards">
+      <button class="card menu-card rv" data-book data-service="Skin Fade">
+        <span class="ph"><img src="/templates/street-barber/img-01.jpg" alt="Barber blending a skin fade with clippers"></span>
+        <span class="card-body">
+          <span class="tags"><span class="tag">Cuts</span><span class="tag feat">♛ Featured</span></span>
+          <span class="price-row"><h3>Skin Fade</h3><span class="price">$<span data-count="38">38</span></span></span>
+          <span class="dur">45 min</span>
+          <span class="desc">Tight on the sides, sharp on top. Blended down to the skin and finished with a straight razor.</span>
+        </span>
+      </button>
+      <button class="card menu-card rv" data-book data-service="Classic Scissor Cut">
+        <span class="ph"><img src="/templates/street-barber/img-02.jpg" alt="Barber doing scissor-over-comb work"></span>
+        <span class="card-body">
+          <span class="tags"><span class="tag">Cuts</span></span>
+          <span class="price-row"><h3>Classic Scissor Cut</h3><span class="price">$<span data-count="34">34</span></span></span>
+          <span class="dur">45 min</span>
+          <span class="desc">Scissor over comb for a softer shape that grows out clean. Clippers only if you ask for them.</span>
+        </span>
+      </button>
+      <button class="card menu-card rv" data-book data-service="Beard Sculpt &amp; Line-Up">
+        <span class="ph"><img src="/templates/street-barber/img-03.jpg" alt="Barber sculpting and lining up a beard"></span>
+        <span class="card-body">
+          <span class="tags"><span class="tag">Beard</span><span class="tag feat">♛ Featured</span></span>
+          <span class="price-row"><h3>Beard Sculpt &amp; Line-Up</h3><span class="price">$<span data-count="28">28</span></span></span>
+          <span class="dur">30 min</span>
+          <span class="desc">Shape, balance and a razor line-up, finished with a hot towel and beard oil.</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="torn" aria-hidden="true"><svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#f4f0e3" d="M0 44 L0 12 L71 12 L135 10 L183 21 L251 11 L298 23 L362 17 L407 24 L477 25 L538 12 L584 26 L653 24 L692 25 L740 19 L777 12 L833 12 L881 10 L931 17 L998 26 L1039 12 L1092 13 L1163 24 L1215 16 L1265 10 L1319 26 L1359 23 L1420 23 L1440 22 L1440 44 Z"/></svg></div>
+
+<!-- SHOP -->
+<section class="sec light" id="shop">
+  <div class="wrap">
+    <p class="kicker rv">The Shop</p>
+    <h2 class="rv">Fourteen Years On One Corner</h2>
+    <p class="lede rv">We opened with two chairs and a secondhand mirror. The mirror is still on the wall.</p>
+    <div class="shop-grid">
+      <img class="rv" src="/templates/street-barber/img-04.jpg" alt="Clippers, scissors and barber tools laid out on the bench">
+      <div class="shop-copy rv">
+        <p>Marcus opened the first chair in 2011 after twelve years in a shop his uncle ran out in Queens. Six chairs now, same corner, same rule — nobody rushes a cut.</p>
+        <a class="btn btn-outline" href="#crew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></svg>Read The Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREW -->
+<section class="sec dark" id="crew">
+  <div class="hazard on-cream" style="position:absolute;top:0;left:0;right:0"></div>
+  <svg class="outline-art" style="left:-70px;top:280px;height:520px;transform:rotate(-8deg)" viewBox="0 0 420 300" fill="none" stroke="#f4f0e3" stroke-width="8" aria-hidden="true">
+    <path d="M70 20 L300 250 L340 214 L118 6Z"/><path d="M40 268h300"/><circle cx="356" cy="252" r="26"/>
+  </svg>
+  <div class="wrap">
+    <p class="kicker rv">The Crew</p>
+    <h2 class="rv">Six Chairs, Six Hands</h2>
+    <p class="lede rv">Every barber here trained somewhere else first. Pick one, or let us put you with whoever frees up.</p>
+    <div class="cards">
+      <button class="card crew-card rv" data-book data-barber="Marcus “Sarge” Ellison">
+        <span class="ph"><img src="/templates/street-barber/img-05.jpg" alt="Marcus at work in the shop"></span>
+        <span class="card-body">
+          <span class="tags"><span class="tag feat">♛ Featured</span></span>
+          <h3>Marcus “Sarge” Ellison</h3>
+          <span class="role">Master Barber &amp; Owner</span>
+          <span class="spec">Skin fades, straight razor work</span>
+          <span class="handle">@sarge.cuts</span>
+          <span class="book-link">Book with Marcus →</span>
+        </span>
+      </button>
+      <button class="card crew-card rv" data-book data-barber="Dee Okonkwo">
+        <span class="ph"><img style="object-position:68% center" src="/templates/street-barber/img-06.jpg" alt="Dee shaping a textured crop"></span>
+        <span class="card-body">
+          <span class="tags"><span class="tag feat">♛ Featured</span></span>
+          <h3>Dee Okonkwo</h3>
+          <span class="role">Senior Barber</span>
+          <span class="spec">Textured crops, afro shaping</span>
+          <span class="handle">@dee.okonkwo</span>
+          <span class="book-link">Book with Dee →</span>
+        </span>
+      </button>
+      <button class="card crew-card rv" data-book data-barber="Tobias Lindqvist">
+        <span class="ph"><img style="object-position:38% center" src="/templates/street-barber/img-07.jpg" alt="Tobias doing scissor work on longer hair"></span>
+        <span class="card-body">
+          <span class="tags" aria-hidden="true"><span class="tag" style="visibility:hidden">♛ Featured</span></span>
+          <h3>Tobias Lindqvist</h3>
+          <span class="role">Barber</span>
+          <span class="spec">Scissor work, long hair</span>
+          <span class="handle">@tobias.lindqvist</span>
+          <span class="book-link">Book with Tobias →</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="torn" aria-hidden="true"><svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#f4f0e3" d="M0 44 L0 11 L53 10 L111 22 L171 26 L230 11 L283 12 L333 26 L378 12 L437 21 L494 20 L533 20 L573 10 L630 14 L671 26 L710 10 L760 24 L823 12 L866 13 L910 16 L981 21 L1020 21 L1088 24 L1149 13 L1215 11 L1275 26 L1316 20 L1368 15 L1427 14 L1440 22 L1440 44 Z"/></svg></div>
+
+<!-- WORK -->
+<section class="sec light" id="gallery">
+  <div class="wrap">
+    <p class="kicker rv">The Work</p>
+    <h2 class="rv">Straight Off The Chair</h2>
+    <p class="lede rv">No filters, no stock photos. Every cut on this wall walked out of the shop.</p>
+    <div class="gallery" id="galleryGrid">
+      <button class="rv" data-cap="The shopfront, 8th &amp; Main"><img src="/templates/street-barber/img-08.jpg" alt="Barbershop storefront on the street"></button>
+      <button class="rv" data-cap="Inside the shop"><img src="/templates/street-barber/img-09.jpg" alt="Barber chairs and mirrors inside the shop"></button>
+      <button class="rv" data-cap="Fresh fade, straight off the chair"><img src="/templates/street-barber/img-10.jpg" alt="Client showing a fresh fade"></button>
+      <button class="rv" data-cap="Mid fade, textured top"><img src="/templates/street-barber/img-11.jpg" alt="Mid fade with textured top"></button>
+      <button class="rv" data-cap="Textured crop, low fade"><img src="/templates/street-barber/img-12.jpg" alt="Textured curly crop with a low fade"></button>
+      <button class="rv" data-cap="Cut and beard, finished"><img src="/templates/street-barber/img-13.jpg" alt="Finished cut and beard"></button>
+    </div>
+    <div class="btn-row rv">
+      <button class="btn btn-outline" id="seeGallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></svg>See The Gallery</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <p class="kicker rv">Word Of Mouth</p>
+    <h2 class="rv">What The Chair Says</h2>
+    <div class="cards">
+      <article class="review-card rv">
+        <div class="stars" aria-label="Five stars">★★★★★</div>
+        <blockquote>First shop in six years that got the fade right the first time. Marcus took one look and knew what I was asking for.</blockquote>
+        <div class="review-who"><div class="rule"></div><div class="who-in">
+          <img src="/templates/street-barber/img-14.jpg" alt="Andre Whitlock"><div><b>Andre Whitlock</b><span>Skin Fade</span></div>
+        </div></div>
+      </article>
+      <article class="review-card rv">
+        <div class="stars" aria-label="Five stars">★★★★★</div>
+        <blockquote>Booked the hot towel shave as a birthday thing and now it’s monthly. Ray doesn’t rush a single pass.</blockquote>
+        <div class="review-who"><div class="rule"></div><div class="who-in">
+          <img src="/templates/street-barber/img-15.jpg" alt="Sean Doherty"><div><b>Sean Doherty</b><span>Hot Towel Shave</span></div>
+        </div></div>
+      </article>
+      <article class="review-card rv">
+        <div class="stars" aria-label="Five stars">★★★★★</div>
+        <blockquote>Combo every three weeks. Cheaper than booking them apart, and the beard actually matches the cut now.</blockquote>
+        <div class="review-who"><div class="rule"></div><div class="who-in">
+          <img src="/templates/street-barber/img-16.jpg" alt="Malik Reyes"><div><b>Malik Reyes</b><span>Cut &amp; Beard Combo</span></div>
+        </div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE LIST -->
+<section class="sec dark" id="prices">
+  <div class="hazard on-sand" style="position:absolute;top:0;left:0;right:0"></div>
+  <svg class="outline-art" style="right:-110px;top:260px;height:560px" viewBox="0 0 300 420" fill="none" stroke="#f4f0e3" stroke-width="9" aria-hidden="true">
+    <rect x="30" y="30" width="240" height="96" rx="20"/>
+    <path d="M64 150v240M118 150v240M172 150v240M226 150v240"/>
+  </svg>
+  <div class="wrap">
+    <p class="kicker rv">Price List</p>
+    <h2 class="rv">What It Costs</h2>
+    <p class="lede rv">Everything on the list includes a razor line-up and a hot towel. No surprises at the counter.</p>
+    <div class="price-list" id="priceList"></div>
+    <div class="btn-row rv">
+      <a class="btn btn-ghost" href="#services">Full Price List</a>
+    </div>
+  </div>
+</section>
+
+<div class="torn" aria-hidden="true"><svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#cf1d11" d="M0 44 L0 18 L54 21 L104 22 L154 21 L198 24 L268 20 L322 26 L385 22 L421 18 L466 24 L518 12 L581 22 L633 15 L683 11 L754 13 L813 13 L869 23 L927 18 L991 22 L1055 12 L1125 21 L1179 20 L1226 10 L1284 18 L1343 12 L1395 18 L1440 22 L1440 44 Z"/></svg></div>
+
+<!-- CTA -->
+<section class="sec cta" id="book">
+  <svg class="outline-art" viewBox="0 0 300 560" fill="none" stroke="#f4f0e3" stroke-width="10" aria-hidden="true">
+    <circle cx="86" cy="96" r="42"/><circle cx="196" cy="74" r="42"/>
+    <path d="M112 128 L238 330M178 108 L66 318"/>
+  </svg>
+  <div class="wrap">
+    <p class="kicker rv">No Appointment, No Problem</p>
+    <h2 class="rv">Get In The Chair</h2>
+    <p class="lede rv">Six chairs, open six days. Book online in under a minute, or take your chances on the walk-in list.</p>
+    <button class="btn btn-cream rv" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></svg>Book a Chair</button>
+    <p class="cta-note rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Saturdays book out by Thursday</p>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="sec light" id="visit">
+  <div class="wrap">
+    <p class="kicker rv">Come By</p>
+    <h2 class="rv">Find The Shop</h2>
+    <div class="visit-grid">
+      <div class="rv">
+        <p class="visit-addr"><b>148 8th Street</b><br>Brooklyn, NY 11215<br><a href="tel:+17185550142" style="text-decoration:none">(718) 555-0142</a></p>
+        <p class="status" id="openStatus"><span class="dot"></span><span id="openStatusText">Checking hours…</span></p>
+        <div class="visit-cta">
+          <button class="btn btn-red" data-book>Book a Chair</button>
+          <a class="btn btn-outline" href="tel:+17185550142">Call The Shop</a>
+        </div>
+      </div>
+      <div class="hours rv">
+        <h3>Opening Hours</h3>
+        <table id="hoursTable">
+          <tr data-days="2,3,4,5"><td>Tuesday – Friday</td><td>9:00 – 19:00</td></tr>
+          <tr data-days="6"><td>Saturday</td><td>8:00 – 19:00</td></tr>
+          <tr data-days="0"><td>Sunday</td><td>10:00 – 16:00</td></tr>
+          <tr data-days="1"><td>Monday</td><td class="closed-day">Closed</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Street Barber</div>
+        <p class="foot-tag">Six chairs on the corner of 8th and Main. Open six days, walk-ins always welcome.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#crew">The Crew</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#shop">The Shop</a></li>
+          <li><a href="#reviews">Journal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><span>148 8th Street</span></li>
+          <li><span>Brooklyn, NY 11215</span></li>
+          <li><a href="tel:+17185550142">(718) 555-0142</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar"><span>© 2026 Street Barber</span><span>Sharp cuts · No nonsense</span></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <button class="mb-book" data-book>Book</button>
+  <a href="tel:+17185550142">Call</a>
+  <a href="#visit">Map</a>
+</div>
+
+<!-- BOOKING -->
+<dialog id="bookDlg" aria-labelledby="bookTitle">
+  <button class="dlg-close" data-close aria-label="Close booking">✕</button>
+  <div class="dlg-in">
+    <p class="kicker" style="margin-bottom:10px">Street Barber</p>
+    <h3 id="bookTitle">Book a Chair</h3>
+    <p class="dlg-sub">Pick a service, a barber and a time. Saturdays book out by Thursday — walk-ins still welcome.</p>
+    <form id="bookForm" novalidate>
+      <div class="field"><label for="fService">Service</label><select id="fService"></select></div>
+      <div class="field"><label for="fBarber">Barber</label>
+        <select id="fBarber">
+          <option>First available</option>
+          <option>Marcus “Sarge” Ellison</option>
+          <option>Dee Okonkwo</option>
+          <option>Tobias Lindqvist</option>
+        </select>
+      </div>
+      <div class="field"><label for="fDate">Day</label><input type="date" id="fDate"></div>
+      <div class="field"><label>Time</label><div class="slots" id="slots"></div></div>
+      <div class="field"><label for="fName">Your name</label><input type="text" id="fName" autocomplete="name" placeholder="e.g. Andre Whitlock"></div>
+      <div class="summary-box" id="summaryBox"></div>
+      <div class="dlg-actions">
+        <a class="btn btn-red" id="sendBtn" href="#" aria-disabled="true">Send by Email</a>
+        <button type="button" class="btn btn-outline" id="copyBtn" disabled>Copy Details</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- LIGHTBOX -->
+<dialog id="lightbox" class="lightbox" aria-label="Gallery photo">
+  <button class="dlg-close" data-close aria-label="Close photo">✕</button>
+  <figure style="margin:0"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var SERVICES=[
+ {name:"Skin Fade",cat:"Cuts",feat:true,min:45,price:38},
+ {name:"Classic Scissor Cut",cat:"Cuts",feat:false,min:45,price:34},
+ {name:"Beard Sculpt & Line-Up",cat:"Cuts",feat:true,min:30,price:28},
+ {name:"Hot Towel Shave",cat:"Cuts",feat:false,min:45,price:42},
+ {name:"Cut & Beard Combo",cat:"Cuts",feat:true,min:75,price:58}
+];
+/* hours by JS day: [open, close] in 24h, null = closed */
+var HOURS={0:[10,16],1:null,2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[8,19]};
+var DAYNAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+/* marquee */
+(function(){
+  var unit='<span>Fresh Fades <i>✂</i></span>';
+  document.getElementById('marqueeTrack').innerHTML=unit.repeat(8);
+})();
+
+/* price list */
+(function(){
+  var html='';
+  SERVICES.forEach(function(s){
+    html+='<button class="price-item rv" data-book data-service="'+s.name.replace(/&/g,'&amp;')+'">'
+      +'<span><span class="tags"><span class="tag">'+s.cat+'</span>'+(s.feat?'<span class="tag feat">♛ Featured</span>':'')+'</span>'
+      +'<h3>'+s.name+'</h3><span class="dur">'+s.min+' min</span></span>'
+      +'<span><span class="price">$<span data-count="'+s.price+'">'+s.price+'</span></span><span class="book-hint" style="display:block">Book →</span></span>'
+      +'</button>';
+  });
+  document.getElementById('priceList').innerHTML=html;
+})();
+
+/* mobile menu */
+var burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
+burger.addEventListener('click',function(){
+  var open=mm.classList.toggle('open');
+  burger.setAttribute('aria-expanded',open?'true':'false');
+});
+mm.addEventListener('click',function(e){if(e.target.tagName==='A'){mm.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+
+/* reveal + price count-up, with hard fallback so nothing stays hidden */
+function countUp(el){
+  var target=+el.getAttribute('data-count'),start=null;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=target;return;}
+  function step(t){if(!start)start=t;var p=Math.min((t-start)/900,1);
+    el.textContent=Math.round(target*(0.55+0.45*p));
+    if(p<1)requestAnimationFrame(step);else el.textContent=target;}
+  requestAnimationFrame(step);
+}
+var counted=new WeakSet();
+function reveal(el){
+  el.classList.add('in');
+  el.querySelectorAll('[data-count]').forEach(function(c){if(!counted.has(c)){counted.add(c);countUp(c);}});
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){reveal(e.target);io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+}else{document.querySelectorAll('.rv').forEach(reveal);}
+setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(reveal);},2600);
+
+/* open-now status, Brooklyn time */
+function brooklynNow(){
+  try{return new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));}
+  catch(e){return new Date();}
+}
+function fmtHour(h){var ap=h>=12?'PM':'AM';var hh=h%12;if(hh===0)hh=12;return hh+' '+ap;}
+(function(){
+  var now=brooklynNow(),day=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  var today=HOURS[day],el=document.getElementById('openStatus'),txt=document.getElementById('openStatusText');
+  document.querySelectorAll('#hoursTable tr').forEach(function(tr){
+    if(tr.getAttribute('data-days').split(',').map(Number).indexOf(day)>-1)tr.classList.add('today');
+  });
+  if(today&&h>=today[0]&&h<today[1]){
+    txt.textContent='Open now · closes '+fmtHour(today[1])+' ET';
+  }else{
+    el.classList.add('closed');
+    var d=day,add=0;
+    if(today&&h<today[0]){txt.textContent='Closed · opens today '+fmtHour(today[0])+' ET';return;}
+    do{d=(d+1)%7;add++;}while(!HOURS[d]);
+    txt.textContent='Closed · opens '+(add===1?'tomorrow':DAYNAMES[d])+' '+fmtHour(HOURS[d][0])+' ET';
+  }
+})();
+
+/* toast */
+var toastTimer;
+function toast(msg){
+  var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},3200);
+}
+
+/* booking */
+var dlg=document.getElementById('bookDlg'),
+    fService=document.getElementById('fService'),
+    fBarber=document.getElementById('fBarber'),
+    fDate=document.getElementById('fDate'),
+    fName=document.getElementById('fName'),
+    slotsEl=document.getElementById('slots'),
+    sendBtn=document.getElementById('sendBtn'),
+    copyBtn=document.getElementById('copyBtn'),
+    summaryBox=document.getElementById('summaryBox'),
+    chosenTime='';
+fService.innerHTML=SERVICES.map(function(s){
+  return '<option value="'+s.name.replace(/&/g,'&amp;')+'">'+s.name+' — $'+s.price+' · '+s.min+' min</option>';
+}).join('');
+
+function pad(n){return (n<10?'0':'')+n;}
+function isoDate(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function serviceObj(){return SERVICES.filter(function(s){return s.name===fService.value;})[0]||SERVICES[0];}
+
+function renderSlots(){
+  chosenTime='';
+  var val=fDate.value;
+  if(!val){slotsEl.innerHTML='<p class="slot-note">Pick a day first.</p>';updateSummary();return;}
+  var d=new Date(val+'T12:00:00'),day=d.getDay(),hrs=HOURS[day];
+  if(!hrs){slotsEl.innerHTML='<p class="slot-note">Closed Mondays — pick another day, or walk in Tuesday.</p>';updateSummary();return;}
+  var svc=serviceObj(),now=brooklynNow(),isToday=val===isoDate(now);
+  var earliest=isToday?(now.getHours()*60+now.getMinutes()+30):0;
+  var html='',count=0;
+  for(var m=hrs[0]*60;m+svc.min<=hrs[1]*60;m+=45){
+    if(m<earliest)continue;
+    var hh=Math.floor(m/60),mm=m%60,ap=hh>=12?'PM':'AM',h12=hh%12||12;
+    var label=h12+':'+pad(mm)+' '+ap;
+    html+='<button type="button" class="slot" aria-pressed="false" data-time="'+label+'">'+label+'</button>';
+    count++;
+  }
+  slotsEl.innerHTML=count?html:'<p class="slot-note">No chairs left that day — try the next one, or walk in.</p>';
+  slotsEl.querySelectorAll('.slot').forEach(function(b){
+    b.addEventListener('click',function(){
+      slotsEl.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');chosenTime=b.getAttribute('data-time');updateSummary();
+    });
+  });
+  updateSummary();
+}
+function bookingText(){
+  var svc=serviceObj();
+  var d=fDate.value?new Date(fDate.value+'T12:00:00'):null;
+  var when=d?(DAYNAMES[d.getDay()]+', '+d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})):'';
+  return {svc:svc,when:when,
+    text:'Street Barber booking\nName: '+(fName.value.trim()||'—')+'\nService: '+svc.name+' ($'+svc.price+', '+svc.min+' min)\nBarber: '+fBarber.value+'\nWhen: '+when+' at '+chosenTime+'\nShop: 148 8th Street, Brooklyn, NY 11215 · (718) 555-0142'};
+}
+function updateSummary(){
+  var ready=!!(fDate.value&&chosenTime&&fName.value.trim());
+  copyBtn.disabled=!ready;sendBtn.classList.toggle('is-disabled',!ready);sendBtn.setAttribute('aria-disabled',ready?'false':'true');if(ready){var bb=bookingText();sendBtn.href='mailto:?subject='+encodeURIComponent('Booking — '+bb.svc.name+' · '+bb.when+' '+chosenTime)+'&body='+encodeURIComponent(bb.text);}else{sendBtn.href='#';}
+  if(fDate.value&&chosenTime){
+    var b=bookingText();
+    summaryBox.innerHTML='<b>'+b.svc.name+'</b> with <b>'+fBarber.value+'</b><br>'+b.when+' at <b>'+chosenTime+'</b> · $'+b.svc.price
+      +(fName.value.trim()?'':'<br>Add your name to send it.');
+    summaryBox.classList.add('show');
+  }else{summaryBox.classList.remove('show');summaryBox.innerHTML='';}
+}
+[fService,fDate].forEach(function(el){el.addEventListener('change',renderSlots);});
+fBarber.addEventListener('change',updateSummary);
+fName.addEventListener('input',updateSummary);
+
+function openBooking(service,barber){
+  if(service)fService.value=service;
+  if(barber)fBarber.value=barber;
+  var now=brooklynNow();
+  fDate.min=isoDate(now);
+  if(!fDate.value||fDate.value<fDate.min){
+    var d=new Date(now);
+    if(!HOURS[d.getDay()])d.setDate(d.getDate()+1);
+    fDate.value=isoDate(d);
+  }
+  renderSlots();
+  if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-book]');
+  if(t){e.preventDefault();openBooking(t.getAttribute('data-service'),t.getAttribute('data-barber'));}
+  var c=e.target.closest('[data-close]');
+  if(c){var d=c.closest('dialog');if(d)d.close();}
+});
+[dlg,document.getElementById('lightbox')].forEach(function(d){
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
+});
+sendBtn.addEventListener('click',function(){toast('Opening your email with the booking details');});
+copyBtn.addEventListener('click',function(){
+  var text=bookingText().text;
+  function done(){toast('Booking details copied — call (718) 555-0142 to confirm');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();
+  }
+});
+
+/* gallery lightbox */
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+var galleryBtns=Array.prototype.slice.call(document.querySelectorAll('#galleryGrid button'));
+function showPhoto(btn){
+  var img=btn.querySelector('img');
+  lbImg.src=img.src;lbImg.alt=img.alt;lbCap.textContent=btn.getAttribute('data-cap')||img.alt;
+  if(typeof lb.showModal==='function')lb.showModal();else lb.setAttribute('open','');
+}
+galleryBtns.forEach(function(b){b.addEventListener('click',function(){showPhoto(b);});});
+document.getElementById('seeGallery').addEventListener('click',function(){showPhoto(galleryBtns[0]);});
+</script>
+</body>
+</html>

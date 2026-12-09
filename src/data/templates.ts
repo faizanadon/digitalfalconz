@@ -257,4 +257,17 @@ export const TEMPLATES: TemplateEntry[] = [
     cover: "/templates/covers/taper-barbers-cover.jpg",
     href: "/templates/taper-barbers",
   },
+  {
+    slug: "street-barber",
+    name: "Street Barber — Sharp Cuts, No Nonsense",
+    category: "Barbershop & Grooming",
+    niche: "barbershops",
+    tagline: "Sharp cuts, no nonsense.",
+    description:
+      "A classic corner barbershop website template: the menu, the barbers, gallery, reviews, prices and booking — six chairs, walk-ins welcome, built around real barbershop photography.",
+    image:
+      "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1600&auto=format&fit=crop",
+    cover: "/templates/covers/street-barber-cover.jpg",
+    href: "/templates/street-barber",
+  },
 ];
