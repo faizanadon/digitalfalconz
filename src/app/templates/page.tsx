@@ -14,6 +14,7 @@ export const metadata: Metadata = (() => {
 export default function TemplatesPage() {
   const retreats = TEMPLATES.filter((t) => t.niche === "retreats");
   const lev = TEMPLATES.filter((t) => t.niche === "lev");
+  const barbershops = TEMPLATES.filter((t) => t.niche === "barbershops");
   return (
     <>
       <TwoColumnHero
@@ -55,9 +56,9 @@ export default function TemplatesPage() {
           <Reveal>
             <h2>Available templates</h2>
             <p className="plain-p">
-              Two niches live today — Retreats and LEV Testing &amp; Compliance —
-              with more niches on the way. Each template is a complete, working
-              site you can walk through before you commit.
+              Three niches live today — Retreats, LEV Testing &amp; Compliance
+              and Barbershops — with more niches on the way. Each template is a
+              complete, working site you can walk through before you commit.
             </p>
           </Reveal>
           <div className="cat-block">
@@ -95,6 +96,25 @@ export default function TemplatesPage() {
             <Reveal>
               <p className="plain-p" style={{ marginTop: 20 }}>
                 <Link href="/templates-lev">See the LEV template →</Link>
+              </p>
+            </Reveal>
+          </div>
+          <div className="cat-block">
+            <Reveal>
+              <h2>Barbershops</h2>
+              <p className="plain-p">
+                A bold, dark template for a premium barbershop — services and
+                prices, the crew, a gallery, reviews and a booking flow.
+              </p>
+            </Reveal>
+            <Stagger className="card-grid">
+              {barbershops.map((t) => (
+                <TemplateCard key={t.slug} t={t} />
+              ))}
+            </Stagger>
+            <Reveal>
+              <p className="plain-p" style={{ marginTop: 20 }}>
+                <Link href="/templates-barbershops">See the barbershop template →</Link>
               </p>
             </Reveal>
           </div>

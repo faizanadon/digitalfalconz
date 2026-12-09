@@ -11,7 +11,7 @@ export interface TemplateEntry {
   name: string;
   category: string;
   /** Niche this template belongs to (used to group the index page). */
-  niche: "retreats" | "lev";
+  niche: "retreats" | "lev" | "barbershops";
   tagline: string;
   description: string;
   /** Hero image (Unsplash photo), used by the index/niche page heroes. */
@@ -230,5 +230,17 @@ export const TEMPLATES: TemplateEntry[] = [
       "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1600&auto=format&fit=crop",
     cover: "/templates/covers/ventsure-lev-testing.jpg",
     href: "/templates/ventsure-lev-testing",
+  },
+  {
+    slug: "fade-and-fury",
+    name: "Fade & Fury — Barbershop",
+    category: "Barbershop & Grooming",
+    niche: "barbershops",
+    tagline: "Real cuts. Real people.",
+    description:
+      "A premium barbershop website template: services and prices, the crew, a gallery, reviews and a booking flow — fades, tapers, beard work and hot towel shaves, built around real barbershop photography.",
+    image:
+      "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1600&auto=format&fit=crop",
+    href: "/templates/fade-and-fury",
   },
 ];

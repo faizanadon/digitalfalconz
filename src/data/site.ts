@@ -556,6 +556,19 @@ export const pageMeta = {
     "source_file": "templates-lev",
     "publication_priority": "Core"
   },
+  "/templates-barbershops": {
+    "page_type": "main",
+    "url_path": "/templates-barbershops",
+    "canonical": "https://www.digitalfalconz.com/templates-barbershops",
+    "seo_title": "Barbershop Website Templates | DigitalFalconz",
+    "title_chars": 45,
+    "meta_description": "Fade & Fury: a ready-made website template for barbershops — services and prices, the crew, gallery, reviews and a booking flow. Preview it live, then have it tailored to your shop.",
+    "description_chars": 181,
+    "h1": "Barbershop templates",
+    "words": 200,
+    "source_file": "templates-barbershops",
+    "publication_priority": "Core"
+  },
   "/templates/bali-retreat": {
     "page_type": "main",
     "url_path": "/templates/bali-retreat",
@@ -762,6 +775,19 @@ export const pageMeta = {
     "h1": "VentSure — LEV Testing & COSHH Compliance, Handled.",
     "words": 900,
     "source_file": "templates/ventsure-lev-testing",
+    "publication_priority": "Core"
+  },
+  "/templates/fade-and-fury": {
+    "page_type": "main",
+    "url_path": "/templates/fade-and-fury",
+    "canonical": "https://www.digitalfalconz.com/templates/fade-and-fury",
+    "seo_title": "Fade & Fury Barbershop — Website Template | DigitalFalconz",
+    "title_chars": 58,
+    "meta_description": "A premium barbershop website template: fades, tapers, beard work and hot towel shaves, with services, crew, gallery, reviews and booking — built around real barbershop photography.",
+    "description_chars": 180,
+    "h1": "Fade & Fury — a premium barbershop",
+    "words": 600,
+    "source_file": "templates/fade-and-fury",
     "publication_priority": "Core"
   }
 };
