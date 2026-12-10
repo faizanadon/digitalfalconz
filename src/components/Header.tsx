@@ -17,17 +17,62 @@ const NAV = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Template niches for the hover-only Templates mega menu. The nav item
+// itself is deliberately not a link (Faizan 2026-12-10) — the cards and
+// the "View all templates" footer row carry the navigation.
+const TEMPLATE_NICHES = [
+  {
+    name: "Retreats",
+    href: "/templates-retreats",
+    image: "/templates/covers/prana.jpg",
+    description:
+      "Retreat and wellness sites with booking and deposits.",
+  },
+  {
+    name: "LEV Testing & Compliance",
+    href: "/templates-lev",
+    image: "/templates/covers/ventsure-lev-testing.jpg",
+    description:
+      "Compliance-first sites for LEV testing and extraction firms.",
+  },
+  {
+    name: "Barbershops",
+    href: "/templates-barbershops",
+    image: "/templates/covers/fade-and-fury-cover.jpg",
+    description:
+      "Barbershop sites with services, barbers, galleries and booking.",
+  },
+  {
+    name: "Electrical",
+    href: "/templates-electrical",
+    image: "/templates/covers/arqvolt-cover.jpg",
+    description:
+      "Sites for electrical and power-infrastructure companies.",
+  },
+  {
+    name: "Plumbing",
+    href: "/templates-plumbing",
+    image: "/templates/covers/workline-cover.jpg",
+    description:
+      "Plumbing sites with upfront pricing and booking.",
+  },
+];
+
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const [templatesOpen, setTemplatesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileTemplatesOpen, setMobileTemplatesOpen] = useState(false);
   const pathname = usePathname();
   const megaRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLAnchorElement>(null);
+  const templatesRef = useRef<HTMLDivElement>(null);
+  const templatesTriggerRef = useRef<HTMLSpanElement>(null);
   const groups = servicesByCategory();
 
   // Close mega-menu on navigation, outside click, Escape.
-  useEffect(() => { setMegaOpen(false); setMobileOpen(false); }, [pathname]);
+  useEffect(() => { setMegaOpen(false); setTemplatesOpen(false); setMobileOpen(false); }, [pathname]);
   // While the mobile menu is open, stop Lenis so the page beneath it
   // cannot scroll. NOTE: do NOT set overflow:hidden on <body> here — that
   // makes the body the scroll container, which breaks the sticky header:
@@ -61,6 +106,18 @@ export default function Header() {
     document.addEventListener("mousedown", onClick);
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
   }, [megaOpen]);
+  useEffect(() => {
+    if (!templatesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setTemplatesOpen(false); templatesTriggerRef.current?.focus(); }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (templatesRef.current && !templatesRef.current.contains(e.target as Node)) setTemplatesOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
+  }, [templatesOpen]);
 
   return (
     <header className="site">
@@ -73,7 +130,7 @@ export default function Header() {
             <div
               className="mega-wrap"
               ref={megaRef}
-              onMouseEnter={() => setMegaOpen(true)}
+              onMouseEnter={() => { setMegaOpen(true); setTemplatesOpen(false); }}
               onMouseLeave={() => setMegaOpen(false)}
               onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setMegaOpen(false); }}
             >
@@ -138,6 +195,68 @@ export default function Header() {
                 )}
               </AnimatePresence>
             </div>
+            <div
+              className="mega-wrap"
+              ref={templatesRef}
+              onMouseEnter={() => { setTemplatesOpen(true); setMegaOpen(false); }}
+              onMouseLeave={() => setTemplatesOpen(false)}
+              onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setTemplatesOpen(false); }}
+            >
+              {/* Not a link by design (Faizan 2026-12-10): hover/focus
+                  opens the mega menu, clicking does nothing. */}
+              <span
+                ref={templatesTriggerRef}
+                className="mega-trigger mega-trigger-static"
+                role="button"
+                tabIndex={0}
+                aria-expanded={templatesOpen}
+                aria-haspopup="true"
+                aria-controls="templatesMegaMenu"
+                onFocus={() => { setTemplatesOpen(true); setMegaOpen(false); }}
+              >
+                Templates <ChevronDown size={15} className={`mega-chevron${templatesOpen ? " open" : ""}`} aria-hidden="true" />
+              </span>
+              <AnimatePresence>
+                {templatesOpen && (
+                  <motion.div
+                    id="templatesMegaMenu"
+                    className="mega-menu"
+                    role="menu"
+                    data-lenis-prevent
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.22, ease: [0.22, 0.61, 0.21, 1] }}
+                  >
+                    <div className="mega-inner">
+                      <div className="mega-top">
+                        <div>
+                          <span className="mono kicker">Template library</span>
+                          <strong>Five niches. Ready to make yours.</strong>
+                          <p>Premium website templates by industry — pick your niche, we customise it to your brand.</p>
+                        </div>
+                        <Link className="btn small" href="/templates">View all templates</Link>
+                      </div>
+                      <div className="mega-niche-grid">
+                        {TEMPLATE_NICHES.map((n) => (
+                          <Link key={n.href} href={n.href} className="mega-niche-card" role="menuitem">
+                            <span className="mega-niche-img">
+                              <Image src={n.image} alt={`${n.name} template`} width={600} height={375} loading="eager" />
+                            </span>
+                            <strong>{n.name}</strong>
+                            <p>{n.description}</p>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="mega-foot">
+                      <span>Every template is customised to your brand before launch.</span>
+                      <Link href="/templates">View all templates <span className="cta-arrow" aria-hidden="true"><ArrowRight size={15} /></span></Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
             {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
             <ThemeToggle />
             <Link className="btn small" href="/free-growth-audit">Free growth audit</Link>
@@ -185,6 +304,26 @@ export default function Header() {
                       </div>
                     ))}
                     <Link href="/services" onClick={() => setMobileOpen(false)}><strong>View all services <CtaArrow /></strong></Link>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+            <button type="button" className="mobile-services-btn" aria-expanded={mobileTemplatesOpen} onClick={() => setMobileTemplatesOpen((v) => !v)}>
+              Templates <ChevronDown size={15} className={`mega-chevron${mobileTemplatesOpen ? " open" : ""}`} aria-hidden="true" />
+            </button>
+            <AnimatePresence initial={false}>
+              {mobileTemplatesOpen && (
+                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: "hidden" }}>
+                  <div className="mobile-services mobile-templates">
+                    {TEMPLATE_NICHES.map((n) => (
+                      <Link key={n.href} href={n.href} onClick={() => setMobileOpen(false)}>
+                        <span className="mobile-niche-thumb" aria-hidden="true">
+                          <Image src={n.image} alt="" width={96} height={60} />
+                        </span>
+                        {n.name}
+                      </Link>
+                    ))}
+                    <Link href="/templates" onClick={() => setMobileOpen(false)}><strong>View all templates <CtaArrow /></strong></Link>
                   </div>
                 </motion.div>
               )}
