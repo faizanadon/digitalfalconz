@@ -582,6 +582,19 @@ export const pageMeta = {
     "source_file": "templates-electrical",
     "publication_priority": "Core"
   },
+  "/templates-plumbing": {
+    "page_type": "main",
+    "url_path": "/templates-plumbing",
+    "canonical": "https://www.digitalfalconz.com/templates-plumbing",
+    "seo_title": "Plumbing Website Templates | DigitalFalconz",
+    "title_chars": 43,
+    "meta_description": "Website templates for plumbing, heating and home-services companies — upfront pricing, booking flows and real photography built in.",
+    "description_chars": 131,
+    "h1": "Plumbing website templates",
+    "words": 400,
+    "source_file": "templates-plumbing",
+    "publication_priority": "Core"
+  },
   "/templates/bali-retreat": {
     "page_type": "main",
     "url_path": "/templates/bali-retreat",
@@ -879,6 +892,19 @@ export const pageMeta = {
     "h1": "Electrical — licensed master electricians",
     "words": 600,
     "source_file": "templates/electrical-austin",
+    "publication_priority": "Core"
+  },
+  "/templates/workline": {
+    "page_type": "main",
+    "url_path": "/templates/workline",
+    "canonical": "https://www.digitalfalconz.com/templates/workline",
+    "seo_title": "Workline — Plumbing Website Template | DigitalFalconz",
+    "title_chars": 53,
+    "meta_description": "A plumbing, heating and electrical website template: four trades under one number, upfront pricing, a price-range estimator, the team and reviews. Fixed properly, priced first.",
+    "description_chars": 176,
+    "h1": "Workline — fixed properly, priced first",
+    "words": 600,
+    "source_file": "templates/workline",
     "publication_priority": "Core"
   }
 };

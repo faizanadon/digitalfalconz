@@ -11,7 +11,7 @@ export interface TemplateEntry {
   name: string;
   category: string;
   /** Niche this template belongs to (used to group the index page). */
-  niche: "retreats" | "lev" | "barbershops" | "electrical";
+  niche: "retreats" | "lev" | "barbershops" | "electrical" | "plumbing";
   tagline: string;
   description: string;
   /** Hero image (Unsplash photo), used by the index/niche page heroes. */
@@ -321,5 +321,18 @@ export const TEMPLATES: TemplateEntry[] = [
       "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1600&auto=format&fit=crop",
     cover: "/templates/covers/electrical-austin-cover.jpg",
     href: "/templates/electrical-austin",
+  },
+  {
+    slug: "workline",
+    name: "Workline — Plumbing & Heating",
+    category: "Plumbing & Heating",
+    niche: "plumbing",
+    tagline: "Fixed properly. Priced first.",
+    description:
+      "A plumbing, heating and electrical website template: four trades under one number, upfront pricing, a price-range estimator, the team, before/after work and reviews.",
+    image:
+      "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?q=80&w=1600&auto=format&fit=crop",
+    cover: "/templates/covers/workline-cover.jpg",
+    href: "/templates/workline",
   },
 ];
