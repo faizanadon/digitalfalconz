@@ -569,6 +569,19 @@ export const pageMeta = {
     "source_file": "templates-barbershops",
     "publication_priority": "Core"
   },
+  "/templates-electrical": {
+    "page_type": "main",
+    "url_path": "/templates-electrical",
+    "canonical": "https://www.digitalfalconz.com/templates-electrical",
+    "seo_title": "Electrical Website Templates | DigitalFalconz",
+    "title_chars": 45,
+    "meta_description": "Website templates for electrical, energy-storage and power-infrastructure companies — engineered design, real photography, booking and enquiry flows built in.",
+    "description_chars": 158,
+    "h1": "Electrical website templates",
+    "words": 400,
+    "source_file": "templates-electrical",
+    "publication_priority": "Core"
+  },
   "/templates/bali-retreat": {
     "page_type": "main",
     "url_path": "/templates/bali-retreat",
@@ -840,6 +853,19 @@ export const pageMeta = {
     "h1": "Duckbutt — a Reykjavík barbershop",
     "words": 600,
     "source_file": "templates/duckbutt",
+    "publication_priority": "Core"
+  },
+  "/templates/arqvolt": {
+    "page_type": "main",
+    "url_path": "/templates/arqvolt",
+    "canonical": "https://www.digitalfalconz.com/templates/arqvolt",
+    "seo_title": "Arqvolt — Electrical Website Template | DigitalFalconz",
+    "title_chars": 54,
+    "meta_description": "An energy-storage and power-infrastructure website template: disciplines, sectors, storage systems, selected work and platform — engineered to be uneventful.",
+    "description_chars": 157,
+    "h1": "Arqvolt — engineering the next era of power",
+    "words": 600,
+    "source_file": "templates/arqvolt",
     "publication_priority": "Core"
   }
 };

@@ -11,7 +11,7 @@ export interface TemplateEntry {
   name: string;
   category: string;
   /** Niche this template belongs to (used to group the index page). */
-  niche: "retreats" | "lev" | "barbershops";
+  niche: "retreats" | "lev" | "barbershops" | "electrical";
   tagline: string;
   description: string;
   /** Hero image (Unsplash photo), used by the index/niche page heroes. */
@@ -295,5 +295,18 @@ export const TEMPLATES: TemplateEntry[] = [
       "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1600&auto=format&fit=crop",
     cover: "/templates/covers/duckbutt-cover.jpg",
     href: "/templates/duckbutt",
+  },
+  {
+    slug: "arqvolt",
+    name: "Arqvolt — Power Infrastructure",
+    category: "Electrical & Energy",
+    niche: "electrical",
+    tagline: "Engineering the next era of power.",
+    description:
+      "An energy-storage and power-infrastructure website template: disciplines, sectors, storage systems, selected work and platform — engineered for a world that cannot afford to stand still.",
+    image:
+      "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1600&auto=format&fit=crop",
+    cover: "/templates/covers/arqvolt-cover.jpg",
+    href: "/templates/arqvolt",
   },
 ];

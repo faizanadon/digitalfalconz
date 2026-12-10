@@ -15,6 +15,7 @@ export default function TemplatesPage() {
   const retreats = TEMPLATES.filter((t) => t.niche === "retreats");
   const lev = TEMPLATES.filter((t) => t.niche === "lev");
   const barbershops = TEMPLATES.filter((t) => t.niche === "barbershops");
+  const electrical = TEMPLATES.filter((t) => t.niche === "electrical");
   return (
     <>
       <TwoColumnHero
@@ -56,8 +57,8 @@ export default function TemplatesPage() {
           <Reveal>
             <h2>Available templates</h2>
             <p className="plain-p">
-              Three niches live today — Retreats, LEV Testing &amp; Compliance
-              and Barbershops — with more niches on the way. Each template is a
+              Four niches live today — Retreats, LEV Testing &amp; Compliance,
+              Barbershops and Electrical — with more niches on the way. Each template is a
               complete, working site you can walk through before you commit.
             </p>
           </Reveal>
@@ -116,6 +117,27 @@ export default function TemplatesPage() {
             <Reveal>
               <p className="plain-p" style={{ marginTop: 20 }}>
                 <Link href="/templates-barbershops">See the barbershop templates →</Link>
+              </p>
+            </Reveal>
+          </div>
+          <div className="cat-block">
+            <Reveal>
+              <h2>Electrical</h2>
+              <p className="plain-p">
+                One template for electrical and energy companies — Arqvolt,
+                an energy-storage and power-infrastructure site with
+                disciplines, sectors, storage systems, selected work and a
+                platform story.
+              </p>
+            </Reveal>
+            <Stagger className="card-grid">
+              {electrical.map((t) => (
+                <TemplateCard key={t.slug} t={t} />
+              ))}
+            </Stagger>
+            <Reveal>
+              <p className="plain-p" style={{ marginTop: 20 }}>
+                <Link href="/templates-electrical">See the electrical templates →</Link>
               </p>
             </Reveal>
           </div>
