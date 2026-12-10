@@ -562,8 +562,8 @@ export const pageMeta = {
     "canonical": "https://www.digitalfalconz.com/templates-barbershops",
     "seo_title": "Barbershop Website Templates | DigitalFalconz",
     "title_chars": 45,
-    "meta_description": "Four ready-made barbershop website templates — Fade & Fury, Taper Barbers, Street Barber and Stropwell: services and prices, the crew, gallery, reviews and booking. Preview live, then have one tailored to your shop.",
-    "description_chars": 215,
+    "meta_description": "Five ready-made barbershop website templates — Fade & Fury, Taper Barbers, Street Barber, Stropwell and Duckbutt: services and prices, the crew, gallery, reviews and booking. Preview live, then have one tailored to your shop.",
+    "description_chars": 225,
     "h1": "Barbershop templates",
     "words": 200,
     "source_file": "templates-barbershops",
@@ -827,6 +827,19 @@ export const pageMeta = {
     "h1": "Stropwell — a grooming house",
     "words": 600,
     "source_file": "templates/stropwell",
+    "publication_priority": "Core"
+  },
+  "/templates/duckbutt": {
+    "page_type": "main",
+    "url_path": "/templates/duckbutt",
+    "canonical": "https://www.digitalfalconz.com/templates/duckbutt",
+    "seo_title": "Duckbutt — Barbershop Website Template | DigitalFalconz",
+    "title_chars": 55,
+    "meta_description": "A characterful Reykjavík barbershop website template: services, the shop, barbers, lookbook and memberships — cuts, beards and hot towel shaves, built around real photography.",
+    "description_chars": 175,
+    "h1": "Duckbutt — a Reykjavík barbershop",
+    "words": 600,
+    "source_file": "templates/duckbutt",
     "publication_priority": "Core"
   }
 };

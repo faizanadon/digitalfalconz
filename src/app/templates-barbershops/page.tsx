@@ -41,7 +41,7 @@ export default function TemplatesBarbershopsPage() {
         }
       >
         <p className="lede">
-          <strong>Four barbershop templates with real shop energy.</strong>
+          <strong>Five barbershop templates with real shop energy.</strong>
         </p>
         <p className="plain-p">
           Fade &amp; Fury is a complete website for a premium barbershop in
@@ -54,7 +54,8 @@ export default function TemplatesBarbershopsPage() {
           no rush. Street Barber is the classic corner shop: six chairs,
           walk-ins welcome, sharp cuts and no nonsense. Stropwell is the
           refined Clerkenwell grooming house: precision in every cut,
-          character in every detail.
+          character in every detail. Duckbutt is the Reykjavík shop on
+          Laugavegur: four chairs, one sink and no rush.
         </p>
         <p>
           <Link className="btn" href="/contact">
@@ -71,8 +72,8 @@ export default function TemplatesBarbershopsPage() {
           <Reveal>
             <h2>The barbershop templates</h2>
             <p className="plain-p">
-              Four templates live in this niche today — Fade &amp; Fury,
-              Taper Barbers, Street Barber and Stropwell. Complete, working
+              Five templates live in this niche today — Fade &amp; Fury,
+              Taper Barbers, Street Barber, Stropwell and Duckbutt. Complete, working
               sites you can walk through before you commit.
             </p>
           </Reveal>

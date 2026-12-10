@@ -283,4 +283,17 @@ export const TEMPLATES: TemplateEntry[] = [
     cover: "/templates/covers/stropwell-cover.jpg",
     href: "/templates/stropwell",
   },
+  {
+    slug: "duckbutt",
+    name: "Duckbutt — Reykjavík Barbershop",
+    category: "Barbershop & Grooming",
+    niche: "barbershops",
+    tagline: "Four chairs, one sink and no rush.",
+    description:
+      "A characterful Reykjavík barbershop website template: services, the shop, barbers, lookbook, memberships and visiting info — cuts, beards and hot towel shaves, built around real photography.",
+    image:
+      "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1600&auto=format&fit=crop",
+    cover: "/templates/covers/duckbutt-cover.jpg",
+    href: "/templates/duckbutt",
+  },
 ];
