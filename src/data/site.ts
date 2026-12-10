@@ -562,8 +562,8 @@ export const pageMeta = {
     "canonical": "https://www.digitalfalconz.com/templates-barbershops",
     "seo_title": "Barbershop Website Templates | DigitalFalconz",
     "title_chars": 45,
-    "meta_description": "Three ready-made barbershop website templates — Fade & Fury, Taper Barbers and Street Barber: services and prices, the crew, gallery, reviews and booking. Preview live, then have one tailored to your shop.",
-    "description_chars": 205,
+    "meta_description": "Four ready-made barbershop website templates — Fade & Fury, Taper Barbers, Street Barber and Stropwell: services and prices, the crew, gallery, reviews and booking. Preview live, then have one tailored to your shop.",
+    "description_chars": 215,
     "h1": "Barbershop templates",
     "words": 200,
     "source_file": "templates-barbershops",
@@ -814,6 +814,19 @@ export const pageMeta = {
     "h1": "Street Barber — sharp cuts, no nonsense",
     "words": 600,
     "source_file": "templates/street-barber",
+    "publication_priority": "Core"
+  },
+  "/templates/stropwell": {
+    "page_type": "main",
+    "url_path": "/templates/stropwell",
+    "canonical": "https://www.digitalfalconz.com/templates/stropwell",
+    "seo_title": "Stropwell — Barbershop Website Template | DigitalFalconz",
+    "title_chars": 56,
+    "meta_description": "A refined grooming-house website template: services, specialists, the space and booking — precision in every cut, character in every detail, built around real photography.",
+    "description_chars": 171,
+    "h1": "Stropwell — a grooming house",
+    "words": 600,
+    "source_file": "templates/stropwell",
     "publication_priority": "Core"
   }
 };

@@ -270,4 +270,17 @@ export const TEMPLATES: TemplateEntry[] = [
     cover: "/templates/covers/street-barber-cover.jpg",
     href: "/templates/street-barber",
   },
+  {
+    slug: "stropwell",
+    name: "Stropwell — Grooming House",
+    category: "Barbershop & Grooming",
+    niche: "barbershops",
+    tagline: "Precision in every cut.",
+    description:
+      "A refined grooming-house website template: services, specialists, the space and booking — precision cuts and character in every detail, built around real barbershop photography.",
+    image:
+      "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1600&auto=format&fit=crop",
+    cover: "/templates/covers/stropwell-cover.jpg",
+    href: "/templates/stropwell",
+  },
 ];

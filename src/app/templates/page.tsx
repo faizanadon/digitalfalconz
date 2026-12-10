@@ -103,9 +103,9 @@ export default function TemplatesPage() {
             <Reveal>
               <h2>Barbershops</h2>
               <p className="plain-p">
-                Three templates for barbershops — Fade &amp; Fury, Taper
-                Barbers and Street Barber — with services and prices, the
-                crew, galleries, reviews and booking flows.
+                Four templates for barbershops — Fade &amp; Fury, Taper
+                Barbers, Street Barber and Stropwell — with services and
+                prices, the crew, galleries, reviews and booking flows.
               </p>
             </Reveal>
             <Stagger className="card-grid">
