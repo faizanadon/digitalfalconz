@@ -906,6 +906,32 @@ export const pageMeta = {
     "words": 600,
     "source_file": "templates/workline",
     "publication_priority": "Core"
+  },
+  "/templates/plumbinx": {
+    "page_type": "main",
+    "url_path": "/templates/plumbinx",
+    "canonical": "https://www.digitalfalconz.com/templates/plumbinx",
+    "seo_title": "Plumbinx — Plumbing Website Template | DigitalFalconz",
+    "title_chars": 53,
+    "meta_description": "A plumbing services and home-maintenance website template: services, how it works, flexible pricing, recent projects and reviews — reliable solutions, anytime you need them.",
+    "description_chars": 173,
+    "h1": "Plumbinx — reliable plumbing solutions",
+    "words": 600,
+    "source_file": "templates/plumbinx",
+    "publication_priority": "Core"
+  },
+  "/templates/fixwell-plumbing": {
+    "page_type": "main",
+    "url_path": "/templates/fixwell-plumbing",
+    "canonical": "https://www.digitalfalconz.com/templates/fixwell-plumbing",
+    "seo_title": "Fixwell Plumbing — Plumbing Website Template | DigitalFalconz",
+    "title_chars": 61,
+    "meta_description": "A 24/7 emergency-plumber website template: fixed prices before work starts, one-minute booking, recent local jobs and coverage — at your door within the hour.",
+    "description_chars": 158,
+    "h1": "Fixwell Plumbing — fixed-price, within the hour",
+    "words": 600,
+    "source_file": "templates/fixwell-plumbing",
+    "publication_priority": "Core"
   }
 };
 export const orgJsonLd = {

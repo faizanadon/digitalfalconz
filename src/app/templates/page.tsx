@@ -146,10 +146,11 @@ export default function TemplatesPage() {
             <Reveal>
               <h2>Plumbing</h2>
               <p className="plain-p">
-                One template for plumbing, heating and home-services
-                companies — Workline, with four trades under one number,
-                upfront pricing, a price-range estimator, the team and
-                reviews.
+                Three templates for plumbing, heating and home-services
+                companies — Workline, with four trades under one number;
+                Plumbinx, with flexible pricing plans and recent
+                projects; and Fixwell Plumbing, the 24/7 emergency
+                plumber with fixed prices before work starts.
               </p>
             </Reveal>
             <Stagger className="card-grid">

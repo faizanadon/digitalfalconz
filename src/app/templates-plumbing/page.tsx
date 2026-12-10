@@ -41,15 +41,16 @@ export default function TemplatesPlumbingPage() {
         }
       >
         <p className="lede">
-          <strong>One plumbing template live, with more on the way.</strong>
+          <strong>Three plumbing templates live, with more on the way.</strong>
         </p>
         <p className="plain-p">
           Workline is a complete website for a plumbing, heating and
-          electrical company: four trades under one number, upfront
-          pricing, a price-range estimator, the team, before-and-after
-          work and reviews. Fixed properly, priced first — the two things
-          every homeowner wants to hear. More plumbing templates are
-          coming to this niche.
+          electrical company — four trades under one number, fixed
+          properly and priced first. Plumbinx covers plumbing services
+          and home maintenance with flexible pricing plans and recent
+          projects. Fixwell Plumbing is the 24/7 emergency plumber:
+          fixed prices before work starts, at your door within the hour.
+          More plumbing templates are coming to this niche.
         </p>
         <p>
           <Link className="btn" href="/contact">
@@ -66,9 +67,10 @@ export default function TemplatesPlumbingPage() {
           <Reveal>
             <h2>The plumbing templates</h2>
             <p className="plain-p">
-              One template live in this niche today — Workline. A complete,
-              working site you can walk through before you commit, with
-              more plumbing templates on the way.
+              Three templates live in this niche today — Workline,
+              Plumbinx and Fixwell Plumbing. Complete, working sites you
+              can walk through before you commit, with more plumbing
+              templates on the way.
             </p>
           </Reveal>
           <Stagger className="card-grid">
@@ -78,7 +80,7 @@ export default function TemplatesPlumbingPage() {
           </Stagger>
 
           <Reveal>
-            <h2 style={{ marginTop: 56 }}>What&apos;s inside the Workline template</h2>
+            <h2 style={{ marginTop: 56 }}>What&apos;s inside these templates</h2>
             <p className="plain-p">
               Everything a plumbing or home-services company needs to turn
               a visit into a booked job — shown here through the Workline

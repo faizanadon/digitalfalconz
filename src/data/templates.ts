@@ -335,4 +335,30 @@ export const TEMPLATES: TemplateEntry[] = [
     cover: "/templates/covers/workline-cover.jpg",
     href: "/templates/workline",
   },
+  {
+    slug: "plumbinx",
+    name: "Plumbinx — Plumbing Services",
+    category: "Plumbing & Heating",
+    niche: "plumbing",
+    tagline: "Reliable plumbing solutions, anytime you need them.",
+    description:
+      "A plumbing services and home-maintenance website template: services, how it works, flexible pricing plans, recent projects, tips and reviews — 15+ years of experience up front.",
+    image:
+      "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?q=80&w=1600&auto=format&fit=crop",
+    cover: "/templates/covers/plumbinx-cover.jpg",
+    href: "/templates/plumbinx",
+  },
+  {
+    slug: "fixwell-plumbing",
+    name: "Fixwell Plumbing — Columbus",
+    category: "Plumbing & Heating",
+    niche: "plumbing",
+    tagline: "Fixed-price plumbing, within the hour.",
+    description:
+      "A 24/7 emergency-plumber website template: fixed prices before work starts, one-minute booking, recent local jobs, coverage area and FAQs — at your door within the hour.",
+    image:
+      "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?q=80&w=1600&auto=format&fit=crop",
+    cover: "/templates/covers/fixwell-plumbing-cover.jpg",
+    href: "/templates/fixwell-plumbing",
+  },
 ];
