@@ -41,16 +41,17 @@ export default function TemplatesElectricalPage() {
         }
       >
         <p className="lede">
-          <strong>One electrical template live, with more on the way.</strong>
+          <strong>Two electrical templates live, with more on the way.</strong>
         </p>
         <p className="plain-p">
           Arqvolt is a complete website for an energy-storage and
           power-infrastructure company: disciplines, sectors, storage
           systems, selected work and the platform that runs every asset.
-          Intelligent energy storage engineered for a world that cannot
-          afford to stand still — power that doesn&apos;t blink, presented
-          with the precision the sector runs on. More electrical templates
-          are coming to this niche.
+          Electrical is its counterpart for the trade itself — licensed
+          master electricians with services, reviews, process and a written
+          guarantee on every job. Power that doesn&apos;t blink at
+          infrastructure scale, and work done safely, done right, on the
+          tools. More electrical templates are coming to this niche.
         </p>
         <p>
           <Link className="btn" href="/contact">
@@ -67,9 +68,9 @@ export default function TemplatesElectricalPage() {
           <Reveal>
             <h2>The electrical templates</h2>
             <p className="plain-p">
-              One template live in this niche today — Arqvolt. A complete,
-              working site you can walk through before you commit, with more
-              electrical templates on the way.
+              Two templates live in this niche today — Arqvolt and
+              Electrical. Complete, working sites you can walk through
+              before you commit, with more electrical templates on the way.
             </p>
           </Reveal>
           <Stagger className="card-grid">
@@ -79,10 +80,11 @@ export default function TemplatesElectricalPage() {
           </Stagger>
 
           <Reveal>
-            <h2 style={{ marginTop: 56 }}>What&apos;s inside the Arqvolt template</h2>
+            <h2 style={{ marginTop: 56 }}>What&apos;s inside these templates</h2>
             <p className="plain-p">
-              Everything a power-infrastructure company needs to turn a visit
-              into an enquiry.
+              Everything an electrical or energy company needs to turn a
+              visit into an enquiry — shown here through the Arqvolt
+              template.
             </p>
           </Reveal>
           <Stagger className="card-grid">

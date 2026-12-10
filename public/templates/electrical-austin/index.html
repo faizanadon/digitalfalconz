@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Electrical — Licensed Master Electricians in Austin, TX</title>
+<meta name="description" content="Licensed master electricians serving Greater Austin since 1998. Code-compliant, permitted work with a written guarantee on every job.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+@font-face{font-family:Inter;src:url(/templates/electrical-austin/font-1.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --bg:#f5f2eb;--panel:#efe9dc;--panel2:#f8f4ea;--dark:#1e2110;--dark2:#262a14;
+  --ink:#1a1c11;--muted:#4f4d42;--amber:#f5a300;--amber-d:#d98e00;--amber-ink:#966200;--pale:#fbf0cd;
+  --line:#ddd5c4;--white:#fffdf7;--radius:20px;--max:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:550}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.04;font-weight:600}
+h2{font-size:clamp(34px,3.7vw,52px)}
+.hbr{display:block}
+@media(max-width:760px){.hbr{display:inline}}
+.amber{color:var(--amber)}
+.platforms .amber,.hazard .amber,.process .amber,.stat-card .amber,.haz-card .amber{color:var(--amber-ink)}
+.code-card .amber,.guarantee .amber{color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;
+  padding:15px 28px;font-weight:600;font-size:15.5px;min-height:50px;transition:transform .18s,background .18s,color .18s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn-amber{position:relative;overflow:hidden}
+.btn-amber::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
+.btn-amber:hover::after{transform:translateX(120%)}
+.btn-amber{background:var(--amber);color:#1c1a08}
+.btn-amber:hover{background:var(--amber-d)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:#333a1a}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-outline{border:1.5px solid #cfc8b4;color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink)}
+.btn-ghostlight{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.btn-ghostlight:hover{border-color:#fff}
+section{scroll-margin-top:96px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(245,242,235,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 10px 34px rgba(60,55,30,.12)}
+header::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--amber);transform:scaleX(var(--scroll,0));transform-origin:0 50%}
+.header-in{display:flex;align-items:center;gap:34px;height:86px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-size:25px;min-height:44px;padding:6px 0;font-weight:700;letter-spacing:-.045em}
+.logo svg{width:20px;height:28px;flex:none}
+nav.main{display:flex;gap:36px;margin-left:56px}
+nav.main a{font-size:15.5px;color:#3d3f33;padding:10px 2px;position:relative;display:inline-flex;align-items:center;min-height:44px}
+nav.main a::after{content:"";position:absolute;left:0;bottom:4px;height:2px;width:0;background:var(--amber);transition:width .22s}
+nav.main a:hover::after{width:100%}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:28px}
+.header-phone{font-size:15.5px;font-weight:550;padding:10px 2px;display:inline-flex;align-items:center;min-height:44px}
+.header-right .btn{padding:14px 26px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);transition:.25s}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:14px 24px 26px;background:var(--bg)}
+.mobile-menu.open{display:block;animation:menuIn .35s ease both}
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu a{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em;padding:13px 0;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{width:100%;margin-top:20px}
+
+/* ---------- hero ---------- */
+.hero{padding-top:26px}
+.hero-grid{display:grid;grid-template-columns:1.52fr 1fr;gap:20px}
+.hero-panel{background:var(--dark);border-radius:var(--radius);color:#fff;padding:64px 60px 56px;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:660px}
+.badge{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:9px 18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:550}
+.badge i{width:8px;height:8px;border-radius:50%;background:#3ddc74;box-shadow:0 0 0 4px rgba(61,220,116,.22);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(61,220,116,.25)}50%{box-shadow:0 0 0 7px rgba(61,220,116,.08)}}
+.hero-panel h1{font-size:clamp(44px,4.7vw,68px);margin-top:40px;max-width:660px;letter-spacing:-.045em}
+.hl{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hl>span{display:block}
+.hero-panel p{margin-top:30px;color:rgba(255,255,255,.84);font-size:17px;max-width:420px}
+.hero-cta{margin-top:auto;padding-top:56px;display:flex;align-items:center;gap:34px;flex-wrap:wrap;position:relative;z-index:2}
+.see-work{display:inline-flex;align-items:center;gap:11px;font-weight:600;font-size:15.5px;color:#fff;padding:12px 4px;min-height:48px}
+.see-work .play{width:0;height:0;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;transition:transform .2s}
+.see-work:hover .play{transform:scale(1.25)}
+.cable{position:absolute;right:-6px;bottom:-4px;width:190px;pointer-events:none}
+.hero-photo{border-radius:var(--radius);overflow:hidden;position:relative;min-height:660px}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.licensed-card{position:absolute;right:22px;bottom:22px;background:#fdf6dc;border-radius:14px;padding:24px 26px;width:min(300px,calc(100% - 44px))}
+.licensed-card .eyebrow{font-size:12px}
+.licensed-card .yr{font-size:27px;font-weight:650;letter-spacing:-.03em;margin-top:8px}
+.licensed-card .yr span{font-size:16px;color:#5c5a4e;font-weight:500;letter-spacing:0}
+.licensed-card p{color:#4f4d42;margin-top:10px;font-size:15px}
+
+/* trusted marquee */
+.trusted{display:flex;align-items:center;gap:44px;padding:54px 0 10px}
+.trusted .eyebrow{flex:none}
+.trusted .rule{width:1px;height:34px;background:var(--line);flex:none}
+.marquee{overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.marquee-track{display:flex;align-items:center;gap:76px;width:max-content;animation:scroll 34s linear infinite;padding-right:76px}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.wordmark{display:flex;align-items:center;gap:9px;color:#55534a;font-size:27px;font-weight:650;letter-spacing:-.035em;white-space:nowrap}
+.wordmark svg{width:26px;height:26px;fill:#55534a;flex:none}
+.wordmark.small{font-size:19px;font-weight:600}
+.wm-seoul{font-style:italic;font-weight:700}
+.wm-phoenix{font-weight:800;letter-spacing:-.05em}
+.wm-london{font-weight:550}
+.wm-tokyo{font-weight:700;letter-spacing:-.02em}
+.wm-vancouver{font-size:22px;font-weight:600}
+.wm-nexter{font-weight:800;letter-spacing:-.01em}
+.wm-oslo{font-weight:500;letter-spacing:-.02em}
+.wm-atlantic{font-weight:600;letter-spacing:-.01em}
+
+/* ---------- shape / stats ---------- */
+.shape{padding:110px 0 30px;text-align:center}
+.shape h2{margin-top:20px}
+.shape-grid{display:grid;grid-template-columns:1fr 1.52fr 1fr;gap:20px;margin-top:64px;text-align:left}
+.shape-left{display:grid;grid-template-rows:1fr 1fr;gap:20px}
+.stat-card{border-radius:var(--radius);padding:34px 34px 30px;position:relative;overflow:hidden}
+.stat-card .num{font-size:46px;font-weight:650;letter-spacing:-.04em;margin-top:12px}
+.stat-card p{color:var(--muted);margin-top:26px;font-size:15.5px;max-width:290px}
+.jobs-card{background:var(--panel)}
+.plans-card{background:var(--amber);display:flex;flex-direction:column}
+.plans-card .eyebrow{color:#4d3d05}
+.plans-card .num{margin-top:auto;text-align:right;position:relative;z-index:2}
+.plans-card svg{position:absolute;inset:auto -6% 0 -6%;width:112%;height:78%;animation:wave 7s ease-in-out infinite alternate}
+@keyframes wave{from{transform:translateX(-1.6%)}to{transform:translateX(1.6%)}}
+.shape-photo{border-radius:var(--radius);overflow:hidden;position:relative;min-height:560px}
+.shape-photo img{width:100%;height:100%;object-fit:cover;object-position:42% 50%;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.shape-photo:hover img{transform:scale(1.045)}
+.shape-photo::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,12,4,.82))}
+.guarantee{position:absolute;right:34px;bottom:28px;z-index:2;text-align:right;color:#fff}
+.guarantee .eyebrow{color:rgba(255,255,255,.96)}
+.guarantee .num{font-size:46px;font-weight:650;letter-spacing:-.04em}
+.code-card{background:var(--dark);color:#fff;text-align:center;display:flex;flex-direction:column}
+.code-card .eyebrow{color:rgba(255,255,255,.82)}
+.code-card .num{margin-top:10px}
+.orbit{position:relative;flex:1;min-height:290px;margin-top:16px}
+.orbit::before,.orbit::after{content:"";position:absolute;left:50%;border:1px solid rgba(255,255,255,.14);border-radius:50%;transform:translateX(-50%)}
+.orbit::before{width:430px;height:430px;top:34px}
+.orbit::after{width:300px;height:300px;top:96px;border-style:dashed;animation:spinRing 46s linear infinite}
+@keyframes spinRing{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
+.orbit img{position:absolute;width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.25);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.code-card>p{color:rgba(255,255,255,.86);font-size:15px;max-width:280px;margin:0 auto}
+
+/* ---------- values orbit ---------- */
+.values{position:relative;padding:100px 0 70px}
+.values-stage{position:relative;min-height:1220px}
+.values-stage::before,.values-stage::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:50%}
+.values-stage::before{width:min(1060px,96vw);height:min(1060px,96vw);border-style:dashed;animation:spinStage 90s linear infinite}
+.values-stage::after{width:min(760px,78vw);height:min(760px,78vw)}
+@keyframes spinStage{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.values-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(720px,90vw);z-index:2}
+.values-center h2{margin-top:22px;font-size:clamp(36px,4vw,56px)}
+.value-card{position:absolute;width:min(480px,42vw);background:var(--panel2);border:1px solid #e7dfcd;border-radius:18px;
+  padding:30px 34px;display:flex;gap:26px;align-items:flex-start;z-index:3;box-shadow:0 14px 34px rgba(60,55,30,.06);transition:box-shadow .3s}
+.value-card:hover{box-shadow:0 22px 44px rgba(60,55,30,.13)}
+.value-card .icon{width:52px;height:52px;flex:none;background:#fff;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.value-card .icon svg{width:26px;height:26px;stroke:var(--amber);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.value-card h3{font-size:21px;letter-spacing:-.025em}
+.value-card p{color:var(--muted);font-size:15px;margin-top:7px}
+.vc1{top:10px;left:9%}
+.vc2{top:235px;right:0}
+.vc3{bottom:235px;left:0}
+.vc4{bottom:10px;right:9%}
+
+/* ---------- services ---------- */
+.services{background:var(--panel);border-radius:24px;padding:72px 64px 34px;margin-top:40px}
+.services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:56px}
+.services-head p{text-align:right;color:#4f4d42;max-width:330px;font-size:16px}
+.service-row{display:grid;grid-template-columns:70px 1.15fr 1fr auto;align-items:center;gap:26px;width:100%;text-align:left;
+  padding:38px 14px;border-top:1px solid #ddd3bd;border-radius:12px;transition:background .18s,padding-left .25s;min-height:44px}
+.service-row:hover{background:rgba(255,255,255,.55);padding-left:28px}
+.service-row h3{transition:color .18s}
+.service-row:hover h3{color:var(--amber-ink)}
+.service-row .no{color:var(--muted);font-size:15px}
+.service-row h3{font-size:27px;letter-spacing:-.03em}
+.service-row p{color:#4f4d42;font-size:15.5px;max-width:360px}
+.tag{background:#fff;border-radius:999px;padding:8px 17px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.service-row .arrow{opacity:0;transform:translateX(-6px);transition:.2s;color:var(--amber-d);font-weight:700}
+.service-row:hover .arrow{opacity:1;transform:none}
+
+/* ---------- story / platforms ---------- */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:110px 0 30px}
+.story-card{background:var(--dark);color:#fff;border-radius:24px;padding:58px 56px;display:flex;flex-direction:column;min-height:640px}
+.story-card .eyebrow{color:rgba(255,255,255,.8)}
+.story-card h2{font-size:clamp(30px,2.9vw,40px);margin-top:24px}
+.story-card blockquote{margin-top:auto;padding-top:70px;font-size:21px;line-height:1.5;color:rgba(255,255,255,.93);font-style:italic;letter-spacing:-.01em}
+.story-person{display:flex;align-items:center;gap:16px;margin-top:36px}
+.story-person img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.story-person b{font-size:17px;display:block}
+.story-person span{color:rgba(255,255,255,.8);font-size:14.5px}
+.platforms{background:var(--pale);border-radius:24px;padding:58px 56px;display:flex;flex-direction:column}
+.platforms h2{font-size:clamp(30px,2.9vw,40px);margin-top:24px}
+.platform-rows{margin-top:auto;padding-top:60px}
+.platform-row{display:flex;align-items:center;gap:20px;padding:26px 0;border-top:1px solid #e3d5a8}
+.platform-row .reviews{margin-left:auto;color:#55523f;font-size:15px}
+.platform-row .score{font-size:26px;font-weight:650;letter-spacing:-.03em}
+.google{font-size:31px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.google small{display:block;font-size:12px;color:#55523f;letter-spacing:.04em;margin-top:4px;font-weight:600}
+.google small .gstars{color:var(--amber-ink);letter-spacing:2px}
+.trustpilot{font-weight:700;font-size:17px;display:flex;align-items:center;gap:7px}
+.tp-stars{display:flex;gap:3px;margin-top:5px}
+.tp-stars i{background:#007a52;color:#fff;font-style:normal;font-size:12px;width:21px;height:21px;display:flex;align-items:center;justify-content:center}
+.platforms .btn{align-self:flex-start;margin-top:36px}
+
+/* ---------- hazard ---------- */
+.hazard{padding:110px 0 40px;text-align:center}
+.hazard h2{margin:22px auto 0;max-width:920px}
+.hazard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:66px;text-align:left}
+.haz-col{display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;border:1px solid #e6ddc9;background:#fff}
+.haz-card{padding:38px 36px 34px;flex:1;position:relative;overflow:hidden;min-height:450px;display:flex;flex-direction:column}
+.haz-card .num{font-size:48px;font-weight:650;letter-spacing:-.04em}
+.haz-card h3{font-size:20.5px;letter-spacing:-.025em;margin-top:auto;padding-top:140px;max-width:300px}
+.haz-card p{color:var(--muted);font-size:15px;margin-top:12px}
+.haz-card .ghost{position:absolute;top:26px;right:22px;width:104px;height:104px;stroke:#e0d6ba;fill:none;stroke-width:2.4;opacity:.85}
+.haz-pale{background:var(--pale)}
+.haz-beige{background:var(--panel)}
+.haz-white{background:#fff}
+.haz-white h3{margin-top:0;padding-top:0}
+.haz-white .num{margin-top:auto;padding-top:60px}
+.haz-col>img{width:100%;height:440px;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.haz-col{overflow:hidden}
+.haz-col:hover>img{transform:scale(1.04)}
+.haz-col.in .ghost{animation:ghostIn 1.1s ease both}
+@keyframes ghostIn{from{opacity:0;transform:translateY(14px) rotate(-4deg)}to{opacity:.85;transform:none}}
+
+/* ---------- process ---------- */
+.process{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;padding:120px 0 50px}
+.process-left{position:sticky;top:130px;align-self:start}
+.process-left h2{margin-top:22px}
+.process-left p{color:var(--muted);margin-top:28px;max-width:430px;font-size:16.5px}
+.process-left .btn{margin-top:44px}
+.step{display:grid;grid-template-columns:76px 1fr;gap:22px;padding:38px 0;border-top:1px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.22,.61,.36,1) .15s}
+.step.in::before{transform:scaleX(1)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .n{width:46px;height:46px;border:1.5px solid #cfc7ae;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:550;transition:background .5s,border-color .5s}
+.step.in .n{background:var(--amber);border-color:var(--amber)}
+.step h3{font-size:26px;letter-spacing:-.03em}
+.step p{color:var(--muted);margin-top:9px;max-width:480px;font-size:15.5px}
+.step .lbl{margin-top:18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+
+/* ---------- reviews ---------- */
+.reviews{padding:100px 0 40px}
+.reviews-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.reviews-head h2{max-width:640px}
+.review-nav{display:flex;gap:10px}
+.review-nav button{width:52px;height:52px;border-radius:50%;border:1.5px solid #cfc7ae;display:flex;align-items:center;justify-content:center;font-size:19px;transition:.18s;background:transparent}
+.review-nav button:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.review-track{display:flex;gap:20px;margin-top:54px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none;cursor:grab}
+.review-track.dragging{cursor:grabbing;scroll-snap-type:none}
+.review-track::-webkit-scrollbar{display:none}
+.review-card{flex:0 0 392px;scroll-snap-align:start;background:var(--panel2);border:1px solid #e7dfcd;border-radius:var(--radius);
+  padding:38px 36px;display:flex;flex-direction:column;min-height:430px;transition:transform .3s,box-shadow .3s}
+.review-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(60,55,30,.12)}
+.review-card .stars{color:var(--amber-ink);font-size:19px;letter-spacing:4px}
+.review-card blockquote{font-size:18.5px;line-height:1.55;letter-spacing:-.012em;margin-top:26px}
+.review-card footer{margin-top:auto;padding-top:34px;border-top:1px solid var(--line)}
+.review-card footer b{display:block;font-size:16.5px}
+.review-card footer span{color:var(--muted);font-size:14.5px}
+.verified-card{flex:0 0 352px;background:var(--dark);color:#fff;border-radius:var(--radius);padding:42px 36px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;scroll-snap-align:start;min-height:430px}
+.verified-card .bolt{width:56px;height:56px;background:var(--dark2);border:1px solid rgba(255,255,255,.14);border-radius:14px;display:flex;align-items:center;justify-content:center}
+.verified-card .bolt svg{width:20px;height:28px}
+.verified-card h3{font-size:23px;margin-top:26px}
+.verified-card .rating{font-size:24px;font-weight:650;margin-top:18px;display:flex;gap:12px;align-items:center}
+.verified-card .rating .stars{color:var(--amber);font-size:18px;letter-spacing:3px}
+.verified-card p{color:rgba(255,255,255,.86);margin-top:18px;font-size:15.5px}
+.verified-card .btn{margin-top:auto}
+
+/* ---------- service area ---------- */
+.area{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;padding:90px 0 40px}
+.area-card{background:#fff;border:1px solid #e9e1cf;border-radius:24px;padding:56px}
+.area-card h2{font-size:clamp(34px,3.6vw,50px);margin-top:20px}
+.area-card>p{color:var(--muted);margin-top:22px;max-width:520px}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
+.cities span{background:var(--panel);border-radius:999px;padding:11px 19px;font-size:12.5px;letter-spacing:.14em;font-weight:600;transition:background .2s,color .2s}
+.cities span:hover{background:var(--amber)}
+.area-card.in .cities span{animation:pop .5s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
+.area-card .btn{margin-top:40px}
+.address-check{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows .4s ease,opacity .4s ease,margin-top .4s ease}
+.address-check.open{grid-template-rows:1fr;opacity:1;margin-top:26px}
+.address-check-in{overflow:hidden;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.address-check label{font-weight:600;font-size:14.5px;display:block;margin-bottom:10px}
+.address-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.address-row input{flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:999px;padding:13px 20px;font:inherit;background:#fff;height:54px}
+.address-result{margin-top:14px;font-size:15px;color:#4c4a3f}
+.address-result b{color:var(--ink)}
+.area-stats{background:var(--dark);border-radius:24px;color:#fff;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.area-stat{padding:48px 44px;border:0 solid rgba(255,255,255,.1)}
+.area-stat:nth-child(odd){border-right-width:1px}
+.area-stat:nth-child(-n+2){border-bottom-width:1px}
+.area-stat .eyebrow{color:rgba(255,255,255,.78)}
+.area-stat .num{font-size:52px;font-weight:650;letter-spacing:-.04em;margin-top:16px}
+.area-stat .num small{font-size:26px;color:var(--amber);font-weight:600}
+.area-stat p{color:rgba(255,255,255,.82);margin-top:10px;font-size:15px}
+
+/* ---------- faq ---------- */
+.faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:90px;padding:110px 0 60px}
+.faq-left h2{margin-top:20px}
+.faq-left p{color:var(--muted);margin-top:24px;max-width:380px}
+.phone-pill{display:inline-flex;align-items:center;gap:0;margin-top:42px;background:#fff;border:1px solid #e9e1cf;
+  border-radius:999px;padding:8px 28px 8px 8px;font-weight:650;font-size:17px;min-height:64px}
+.phone-pill img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.phone-pill .ph{width:40px;height:40px;border-radius:50%;background:var(--dark);display:flex;align-items:center;justify-content:center;margin-left:-14px;margin-right:16px;border:3px solid #fff;flex:none}
+.phone-pill .ph svg{width:17px;height:17px;fill:var(--amber)}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:26px;text-align:left;
+  padding:30px 4px;font-size:19px;font-weight:600;letter-spacing:-.02em;min-height:44px}
+.faq-q .qtext{flex:1;min-width:0;overflow-wrap:break-word}
+.faq-q .plus{flex:none;width:40px;height:40px;border-radius:50%;background:var(--amber);color:#1c1a08;
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;transition:transform .3s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{color:var(--muted);padding:0 64px 32px 4px;max-width:640px}
+
+/* ---------- cta + footer ---------- */
+.endblock{border-radius:26px;overflow:hidden;margin:50px 0 34px}
+.cta{position:relative;color:#fff;padding:76px 64px 70px;min-height:480px;display:flex;flex-direction:column}
+.cta-bg{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,16,6,.88) 0%,rgba(14,16,6,.62) 46%,rgba(14,16,6,.28) 100%)}
+.cta>*:not(.cta-bg){position:relative;z-index:2}
+.cta .eyebrow{color:rgba(255,255,255,.88)}
+.cta-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;margin-top:26px;align-items:end;flex:1}
+.cta h2{font-size:clamp(40px,4.4vw,60px)}
+.cta-copy p{color:rgba(255,255,255,.93);font-size:17px;max-width:480px}
+.cta-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+footer.site{background:var(--dark);color:#fff;padding:74px 64px 0;position:relative;overflow:hidden}
+.footer-grid{display:grid;grid-template-columns:1.5fr .6fr 1fr;gap:70px;position:relative;z-index:2}
+footer.site .logo{color:#fff}
+.footer-tag{color:rgba(255,255,255,.82);margin-top:26px;max-width:390px;font-size:15.5px}
+.socials{display:flex;gap:12px;margin-top:34px}
+.socials a{width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.18s}
+.socials a:hover{background:var(--amber);border-color:var(--amber)}
+.socials svg{width:18px;height:18px;fill:#fff}
+.socials a:hover svg{fill:#1c1a08}
+.footer-col h4{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.78);font-weight:600;margin-bottom:26px}
+.footer-col a{display:flex;align-items:center;padding:7px 0;color:rgba(255,255,255,.94);font-size:16px;min-height:44px}
+.footer-col a:hover{color:var(--amber)}
+.footer-col .strong{font-weight:650;color:#fff}
+.footer-col address{font-style:normal;color:rgba(255,255,255,.82);line-height:1.65;margin-top:8px}
+.footer-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);
+  margin-top:64px;padding:28px 0 32px;color:rgba(255,255,255,.8);font-size:14.5px;position:relative;z-index:2}
+.footer-bottom a{padding:12px 2px;display:inline-block}
+.footer-bottom button{padding:12px 2px;color:inherit;font:inherit}
+.footer-bottom button:hover{color:var(--amber)}
+.footer-bottom a:hover{color:var(--amber)}
+.footer-cable{position:absolute;right:-10px;bottom:44px;width:230px;opacity:.95;pointer-events:none}
+
+/* ---------- dialogs ---------- */
+dialog{margin:auto;border:0;border-radius:22px;padding:0;max-width:min(640px,calc(100vw - 32px));width:100%;
+  background:var(--panel2);color:var(--ink);box-shadow:0 34px 90px rgba(20,22,8,.35)}
+dialog::backdrop{background:rgba(22,24,12,.62);backdrop-filter:blur(4px)}
+dialog[open]{animation:dialogIn .38s cubic-bezier(.22,.61,.36,1) both}
+@keyframes dialogIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.dialog-in{padding:42px 42px 38px;max-height:calc(100dvh - 60px);overflow:auto}
+.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.dialog-head h3{font-size:32px}
+.dialog-head p{color:var(--muted);margin-top:10px;font-size:15px}
+.dialog-close{flex:none;width:44px;height:44px;border-radius:50%;background:var(--amber);font-size:20px;display:flex;align-items:center;justify-content:center;color:#1c1a08}
+.book-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.book-form .full{grid-column:1/-1}
+.book-form label{font-size:13.5px;font-weight:600;display:block}
+.book-form input,.book-form select,.book-form textarea{width:100%;margin-top:7px;border:1.5px solid var(--line);border-radius:13px;
+  padding:13px 16px;font:inherit;background:#fff;min-height:50px;color:var(--ink)}
+.book-form textarea{min-height:96px;resize:vertical}
+.book-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.book-summary{display:none;margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-size:14.5px;white-space:pre-wrap}
+.book-summary.show{display:block}
+.work-dialog{max-width:min(960px,calc(100vw - 32px))}
+.work-main{width:100%;height:min(52vh,480px);object-fit:cover;border-radius:16px;margin-top:26px;transition:opacity .3s ease}
+.work-main.fading{opacity:.15}
+.work-caption{margin-top:16px;font-weight:600;font-size:17px}
+.work-caption span{display:block;color:var(--muted);font-weight:400;font-size:14.5px;margin-top:3px}
+.work-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.work-thumbs button{border-radius:12px;overflow:hidden;padding:0;border:3px solid transparent;min-height:44px;transition:border-color .2s,transform .2s}
+.work-thumbs button:hover{transform:translateY(-3px)}
+.work-thumbs button.active{border-color:var(--amber)}
+.work-thumbs img{width:100%;height:86px;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);
+  background:var(--dark);color:#fff;padding:14px 24px;border-radius:999px;font-weight:600;font-size:14.5px;opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-bar{display:none}
+
+/* reveal motion — content is never hidden waiting for a trigger */
+.js .reveal.in{animation:rise .85s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:.3;transform:translateY(30px)}to{opacity:1;transform:none}}
+.js .hero-panel{animation:heroIn .8s cubic-bezier(.22,.61,.36,1) both}
+.js .hero-photo{animation:heroIn .8s cubic-bezier(.22,.61,.36,1) .12s both}
+@keyframes heroIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.js .hero-photo img{animation:heroZoom 7s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+.js .badge{animation:fadeUp .7s ease .15s both}
+.js .hl>span{animation:lineUp .85s cubic-bezier(.22,.61,.36,1) both}
+.js .hl:nth-child(2)>span{animation-delay:.18s}
+.js .hl:nth-child(3)>span{animation-delay:.3s}
+@keyframes lineUp{from{transform:translateY(112%)}to{transform:none}}
+.js .hero-panel>p{animation:fadeUp .7s ease .5s both}
+.js .hero-cta{animation:fadeUp .7s ease .62s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.js .licensed-card{animation:cardPop .7s cubic-bezier(.22,.61,.36,1) .7s both}
+@keyframes cardPop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.js .cable path{stroke-dasharray:320;stroke-dashoffset:320;animation:drawCable 1.5s ease .55s forwards}
+@keyframes drawCable{to{stroke-dashoffset:0}}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){
+  nav.main{display:none}
+  .burger{display:flex}
+  .header-phone{display:none}
+  .hero-grid{grid-template-columns:1.25fr 1fr}
+  .hero-panel{padding:52px 42px 48px;min-height:600px}
+  .hero-photo{min-height:600px}
+  .shape-grid{grid-template-columns:1fr 1.3fr}
+  .code-card{grid-column:1/-1}
+  .orbit{min-height:250px}
+  .values-stage{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:20px}
+  .values-stage::before,.values-stage::after{display:none}
+  .values-center{position:static;transform:none;grid-column:1/-1;margin:0 auto 26px}
+  .value-card{position:static;width:auto}
+  .services{padding:56px 38px 24px}
+  .hazard-grid{grid-template-columns:1fr 1fr}
+  .haz-col:last-child{grid-column:1/-1;flex-direction:row}
+  .haz-col:last-child>img{height:auto;width:46%}
+  .process{gap:50px}
+  .faq{gap:50px}
+  .footer-grid{gap:44px}
+}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  .header-in{height:72px;gap:16px}
+  .logo{font-size:22px}
+  .header-right .btn{display:none}
+  .hero{padding-top:12px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{min-height:0;padding:42px 24px 44px}
+  .hero-panel h1{font-size:35px}
+  .hero-panel h1{margin-top:32px}
+  .hero-cta{padding-top:42px;gap:18px}
+  .cable{width:120px}
+  .hero-photo{min-height:460px}
+  .trusted{gap:20px;padding-top:40px}
+  .trusted .rule{display:none}
+  .wordmark{font-size:22px}
+  .shape{padding-top:78px}
+  .shape-grid{grid-template-columns:1fr;margin-top:44px}
+  .shape-photo{min-height:440px}
+  .values{padding-top:56px}
+  .values-stage{grid-template-columns:1fr}
+  .value-card{padding:26px 24px;gap:18px}
+  .services{padding:44px 24px 14px}
+  .services-head{flex-direction:column;align-items:flex-start;padding-bottom:38px;gap:18px}
+  .services-head p{text-align:left}
+  .service-row{grid-template-columns:38px 1fr auto;padding:28px 4px;gap:14px}
+  .service-row p{grid-column:2/3}
+  .service-row h3{font-size:22px}
+  .tag{display:none}
+  .story{grid-template-columns:1fr;padding-top:76px}
+  .story-card,.platforms{padding:40px 28px;min-height:0}
+  .hazard{padding-top:76px}
+  .hazard-grid{grid-template-columns:1fr;margin-top:44px}
+  .haz-col:last-child{flex-direction:column}
+  .haz-col:last-child>img{width:100%;height:340px}
+  .haz-card{min-height:330px}
+  .haz-col>img{height:320px}
+  .process{grid-template-columns:1fr;padding-top:80px;gap:36px}
+  .process-left{position:static}
+  .reviews{padding-top:72px}
+  .review-nav{display:none}
+  .review-track{flex-direction:column;overflow:visible}
+  .review-card,.verified-card{flex:none;min-height:0}
+  .area{grid-template-columns:1fr;padding-top:64px}
+  .area-card{padding:40px 28px}
+  .area-stat{padding:34px 26px}
+  .area-stat .num{font-size:40px}
+  .faq{grid-template-columns:1fr;padding-top:76px;gap:40px}
+  .faq-a p{padding-right:8px}
+  .cta{padding:48px 28px}
+  .cta-grid{grid-template-columns:1fr;gap:34px}
+  footer.site{padding:54px 28px 0}
+  .footer-grid{grid-template-columns:1fr;gap:42px}
+  .footer-cable{display:none}
+  .dialog-in{padding:32px 24px}
+  .book-form{grid-template-columns:1fr}
+  .work-thumbs{grid-template-columns:repeat(2,1fr)}
+  body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mobile-bar{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(245,242,235,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mobile-bar .btn{min-height:52px;padding:13px 16px}
+}
+@media(max-height:520px){.header-in{height:60px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="Electrical — home">
+      <svg viewBox="0 0 20 28" aria-hidden="true"><path d="M12.5 0 2 16.2h6.2L6.4 28 18 10.6h-6.4L12.5 0Z" fill="#f5a300"/></svg>
+      Electrical
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <a class="header-phone" href="tel:+15125550182">(512) 555-0182</a>
+      <button class="btn btn-dark" data-book>Book an electrician</button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <button class="btn btn-dark" data-book>Book an electrician</button>
+    <a class="btn btn-outline" href="tel:+15125550182" style="border-bottom:1.5px solid #cfc8b4;font-size:15.5px">(512) 555-0182</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero wrap" aria-label="Introduction">
+  <div class="hero-grid">
+    <div class="hero-panel">
+      <span class="badge"><i></i>Available now · Austin, TX</span>
+      <h1><span class="hl"><span>Electrical work</span></span><span class="hl"><span>done <span class="amber">safely,</span> done</span></span><span class="hl"><span>right. Expertly.</span></span></h1>
+      <p>Licensed master electricians. Code-compliant, permitted work. A written guarantee on every job we touch.</p>
+      <div class="hero-cta">
+        <button class="btn btn-amber" data-book>Book an electrician</button>
+        <button class="see-work" id="seeWork"><span class="play"></span>See our work</button>
+      </div>
+      <svg class="cable" viewBox="0 0 200 150" aria-hidden="true">
+        <path d="M196 150 C150 108 118 84 104 44" stroke="#f3efe2" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <path d="M104 44 C100 30 96 20 90 10" stroke="#2b4c9b" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M108 46 C108 32 108 20 106 8" stroke="#3a3a32" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M100 42 C92 30 84 22 76 16" stroke="#b5762a" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <path d="M90 10 l-3 -7 M106 8 l0 -7 M76 16 l-6 -5" stroke="#d99a4e" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="hero-photo">
+      <img src="/templates/electrical-austin/img-01.jpg" alt="Electrician in a yellow hard hat and blue overalls testing wall wiring with a multimeter" fetchpriority="high">
+      <div class="licensed-card">
+        <div class="eyebrow">Licensed since</div>
+        <div class="yr">1998 <span>- 28yrs</span></div>
+        <p>Master electrician · Fully insured</p>
+      </div>
+    </div>
+  </div>
+  <div class="trusted" aria-label="Trusted by">
+    <span class="eyebrow">Trusted by</span>
+    <span class="rule"></span>
+    <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+  </div>
+</section>
+
+<!-- SHAPE / STATS -->
+<section class="shape wrap" id="about">
+  <div class="reveal">
+    <div class="eyebrow">Built on Safety &amp; Trust</div>
+    <h2>Shape your electrical future</h2>
+  </div>
+  <div class="shape-grid">
+    <div class="shape-left reveal">
+      <div class="stat-card jobs-card">
+        <div class="eyebrow">Jobs on record</div>
+        <div class="num"><span data-count="3600">3,600</span><span class="amber">+</span></div>
+        <p>Completed installs, repairs and panel upgrades across Greater Austin.</p>
+      </div>
+      <div class="stat-card plans-card">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 200 V150 C90 96 150 168 215 96 C262 44 320 30 400 44 V200 Z" fill="rgba(255,255,255,.22)"/>
+          <path d="M0 200 V178 C110 132 190 188 268 118 C318 74 362 66 400 76 V200 Z" fill="rgba(255,255,255,.16)"/>
+        </svg>
+        <div class="eyebrow">Active annual plans</div>
+        <div class="num"><span data-count="100">100</span>+</div>
+      </div>
+    </div>
+    <div class="shape-photo reveal">
+      <img src="/templates/electrical-austin/img-02.jpg" alt="Electrician in a white hard hat and glasses fitting a wall outlet in profile" loading="lazy">
+      <div class="guarantee">
+        <div class="eyebrow">Workmanship guarantee</div>
+        <div class="num">12 <span class="amber">mo</span></div>
+      </div>
+    </div>
+    <div class="stat-card code-card reveal">
+      <div class="eyebrow">Code pass rate</div>
+      <div class="num"><span data-count="99">99</span><span class="amber">%</span></div>
+      <div class="orbit" aria-hidden="true">
+        <img src="/templates/electrical-austin/img-03.jpg" alt="" style="left:16%;top:6%" loading="lazy">
+        <img src="/templates/electrical-austin/img-04.jpg" alt="" style="right:8%;top:16%;animation-delay:.8s" loading="lazy">
+        <img src="/templates/electrical-austin/img-05.jpg" alt="" style="left:42%;top:38%;animation-delay:1.6s" loading="lazy">
+        <img src="/templates/electrical-austin/img-06.jpg" alt="" style="left:0;bottom:16%;animation-delay:2.2s" loading="lazy">
+        <img src="/templates/electrical-austin/img-07.jpg" alt="" style="right:0;bottom:22%;animation-delay:3s" loading="lazy">
+      </div>
+      <p>Every job submitted to inspection passes on the very first review.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values wrap" aria-label="What we stand for">
+  <div class="values-stage">
+    <div class="values-center reveal">
+      <div class="eyebrow">What we stand for</div>
+      <h2><span class="hbr">Electrical work built on</span> <span class="hbr">trust, not shortcuts.</span></h2>
+    </div>
+    <article class="value-card vc1 reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg></div>
+      <div><h3>Licensed master electricians</h3>
+      <p>Full state license every tech is certified and verified before entering your home.</p></div>
+    </article>
+    <article class="value-card vc2 reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 3.5h12V21l-6-4.2L6 21Z"/></svg></div>
+      <div><h3>Written flat-rate quotes</h3>
+      <p>Your quote is your price. No scope creep, no overtime surcharges, no surprises.</p></div>
+    </article>
+    <article class="value-card vc3 reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12Z"/></svg></div>
+      <div><h3>Same-day availability</h3>
+      <p>Most requests are serviced the same day. Emergency calls answered in under 60 minutes.</p></div>
+    </article>
+    <article class="value-card vc4 reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 5 5.6v5.2c0 4.6 3 8 7 9.7 4-1.7 7-5.1 7-9.7V5.6Z"/><path d="m9 11.6 2.2 2.2 4-4.3"/></svg></div>
+      <div><h3>12-month guarantee</h3>
+      <p>Labor and materials. If our work fails within a year, we fix it at no charge.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="wrap" id="services" aria-label="Services">
+  <div class="services reveal">
+    <div class="services-head">
+      <h2>What we take care of</h2>
+      <p>Every service by licensed professionals. No subcontractors, ever.</p>
+    </div>
+    <div id="serviceList"></div>
+  </div>
+</section>
+
+<!-- STORY / PLATFORMS -->
+<section class="story wrap" aria-label="Customer story and ratings">
+  <article class="story-card reveal">
+    <div class="eyebrow">Customer story</div>
+    <h2><span class="hbr">A panel fault found and fixed</span> <span class="hbr">before it <span class="amber">became a fire.</span></span></h2>
+    <blockquote>&ldquo;The tech spotted a double-tapped breaker and a melted neutral our home inspector had completely missed. Genuinely dangerous fixed same day, inspected, permitted. Couldn&rsquo;t be more relieved.&rdquo;</blockquote>
+    <div class="story-person">
+      <img src="/templates/electrical-austin/img-08.jpg" alt="Portrait of James Wizad" loading="lazy">
+      <div><b>James Wizad</b><span>Homeowner · Cedar Park, TX</span></div>
+    </div>
+  </article>
+  <article class="platforms reveal">
+    <div class="eyebrow">What people say across platforms</div>
+    <h2><span class="hbr">Rated 5 stars across</span> <span class="hbr">every <span class="amber">platform.</span></span></h2>
+    <div class="platform-rows">
+      <div class="platform-row">
+        <div class="google" aria-label="Google Reviews"><span style="color:#1a56c4">G</span><span style="color:#c5221f">o</span><span style="color:#b06000">o</span><span style="color:#1a56c4">g</span><span style="color:#137333">l</span><span style="color:#c5221f">e</span><small>Reviews <span class="gstars">★★★★★</span></small></div>
+        <span class="reviews">847 reviews</span><span class="score">5.0</span>
+      </div>
+      <div class="platform-row">
+        <div>
+          <div class="trustpilot"><span style="color:#007a52;font-size:21px">★</span>Trustpilot</div>
+          <div class="tp-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+        </div>
+        <span class="reviews">312 reviews</span><span class="score">4.9</span>
+      </div>
+    </div>
+    <button class="btn btn-outline" data-book>Request a quote</button>
+  </article>
+</section>
+
+<!-- HAZARD -->
+<section class="hazard wrap" aria-label="Why licensed electrical work matters">
+  <div class="reveal">
+    <div class="eyebrow">Why licensed electrical work matters</div>
+    <h2><span class="hbr">Bad wiring isn&rsquo;t an</span> <span class="hbr">inconvenience it&rsquo;s a <span class="amber">hazard.</span></span></h2>
+  </div>
+  <div class="hazard-grid">
+    <article class="haz-col reveal">
+      <div class="haz-card haz-pale">
+        <svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><path d="M38 30v14M62 30v14M32 44h36v8a18 18 0 0 1-36 0ZM50 70v12"/></svg>
+        <div class="num"><span data-count="51000">51,000</span><span class="amber">+</span></div>
+        <h3>Home electrical fires per year in the US</h3>
+        <p>The NFPA reports over 51,000 home electrical fires annually, many caused by unlicensed work, improper wiring, or deferred maintenance.</p>
+      </div>
+      <img src="/templates/electrical-austin/img-09.jpg" alt="Wall outlet engulfed in flames from faulty wiring" loading="lazy">
+    </article>
+    <article class="haz-col reveal">
+      <img src="/templates/electrical-austin/img-10.jpg" alt="Electrician in a black cap and ear protection servicing an open breaker panel" loading="lazy">
+      <div class="haz-card haz-white">
+        <svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 12h34l14 14v62H28Z"/><path d="M62 12v14h14M38 44h28M38 58h28"/><circle cx="68" cy="76" r="11"/><path d="m63 76 3.5 3.5L74 72"/></svg>
+        <h3>Insurance won&rsquo;t pay for unlicensed work</h3>
+        <p>Most homeowners&rsquo; insurance policies exclude damage from unpermitted electrical work. Every job we complete is fully permitted and insurable.</p>
+        <div class="num">$0 <span class="amber">Covered</span></div>
+      </div>
+    </article>
+    <article class="haz-col reveal">
+      <div class="haz-card haz-beige">
+        <svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="30"/><path d="m30 42 8.5 8.5L56 33M64 64l22 22"/></svg>
+        <div class="num"><span data-count="100">100</span><span class="amber">%</span></div>
+        <h3>First-pass inspection rate on every permit we pull</h3>
+        <p>We&rsquo;ve never had a job fail inspection, giving you confidence when you sell, refinance, or make an insurance claim.</p>
+      </div>
+      <img src="/templates/electrical-austin/img-11.jpg" alt="Electrician in a white hard hat checking breakers in a distribution panel" loading="lazy">
+    </article>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process wrap" aria-label="How every job gets done">
+  <div class="process-left reveal">
+    <div class="eyebrow">How every job gets done</div>
+    <h2>Four steps. <span class="amber">No surprises.</span> Guaranteed.</h2>
+    <p>From the moment you call to the moment we close the permit, you know exactly what&rsquo;s happening and what it costs.</p>
+    <button class="btn btn-amber" data-book>Book in under 2 minutes</button>
+  </div>
+  <div id="stepList"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews wrap" id="reviews" aria-label="Customer reviews">
+  <div class="reviews-head reveal">
+    <h2>What homeowners say after the job is done</h2>
+    <div class="review-nav">
+      <button id="revPrev" aria-label="Previous reviews">←</button>
+      <button id="revNext" aria-label="Next reviews">→</button>
+    </div>
+  </div>
+  <div class="review-track" id="reviewTrack">
+    <article class="verified-card">
+      <div class="bolt"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M12.5 0 2 16.2h6.2L6.4 28 18 10.6h-6.4L12.5 0Z" fill="#f5a300"/></svg></div>
+      <h3>Verified reviews</h3>
+      <div class="rating">5.0 <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+      <p>Average star rating across 1,451 verified reviews on Google, Angi, and HomeAdvisor</p>
+      <button class="btn btn-ghostlight" data-book>Request a free quote</button>
+    </article>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="area wrap" aria-label="Service area">
+  <div class="area-card reveal">
+    <div class="eyebrow">Service area</div>
+    <h2>Greater Austin and surrounding cities</h2>
+    <p>Our ten-van fleet covers most of the metro within 60 minutes. Next-day appointments in outlying areas.</p>
+    <div class="cities" id="cityPills"></div>
+    <button class="btn btn-dark" id="checkAddressBtn" aria-expanded="false">Check your address</button>
+    <div class="address-check" id="addressCheck"><div class="address-check-in">
+      <label for="addressInput">Enter your city or ZIP code</label>
+      <div class="address-row">
+        <input id="addressInput" type="text" placeholder="e.g. Cedar Park or 78613" autocomplete="postal-code">
+        <button class="btn btn-amber" id="addressGo">Check</button>
+      </div>
+      <p class="address-result" id="addressResult" role="status"></p>
+    </div></div>
+  </div>
+  <div class="area-stats reveal">
+    <div class="area-stat"><div class="eyebrow">Fleet size</div><div class="num" data-count="10">10</div><p>Vans across the metro</p></div>
+    <div class="area-stat"><div class="eyebrow">Response</div><div class="num"><span data-count="60">60</span> <small>min</small></div><p>Average emergency arrival</p></div>
+    <div class="area-stat"><div class="eyebrow">Years in Austin</div><div class="num"><span data-count="26">26</span> <small>yr</small></div><p>Family-owned since 1998</p></div>
+    <div class="area-stat"><div class="eyebrow">Cities covered</div><div class="num"><span data-count="10">10</span><small>+</small></div><p>Greater Austin metro</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq wrap" aria-label="Common questions">
+  <div class="faq-left reveal">
+    <div class="eyebrow">Common questions</div>
+    <h2>You ask, we answer.</h2>
+    <p>Can&rsquo;t find what you need? Call us; a real person answers, no hold music.</p>
+    <a class="phone-pill" href="tel:+15125550182">
+      <img src="/templates/electrical-austin/img-12.jpg" alt="" loading="lazy">
+      <span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></span>
+      (512) 555-0182
+    </a>
+  </div>
+  <div id="faqList"></div>
+</section>
+
+<!-- CTA + FOOTER -->
+<div class="wrap" id="contact">
+  <div class="endblock">
+    <section class="cta" aria-label="Work with us">
+      <img class="cta-bg" src="/templates/electrical-austin/img-13.jpg" alt="" loading="lazy">
+      <div class="eyebrow">Work with us</div>
+      <div class="cta-grid">
+        <h2>Ready to meet<br>the team?</h2>
+        <div class="cta-copy">
+          <p>Book a job, and you&rsquo;ll see exactly what 26 years of doing things right looks like on time, on quote, fully permitted, and cleaned up before we leave.</p>
+          <div class="cta-btns">
+            <button class="btn btn-white" data-book>Book an electrician today</button>
+            <a class="btn btn-amber" href="tel:+15125550182">(512) 555-0182</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site">
+      <svg class="footer-cable" viewBox="0 0 200 150" aria-hidden="true">
+        <path d="M196 150 C150 108 118 84 104 44" stroke="#f3efe2" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <path d="M104 44 C100 30 96 20 90 10" stroke="#7fae4c" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M108 46 C108 32 108 20 106 8" stroke="#3a3a32" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M100 42 C92 30 84 22 76 16" stroke="#b5762a" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="#top" aria-label="Electrical — back to top">
+            <svg viewBox="0 0 20 28" aria-hidden="true"><path d="M12.5 0 2 16.2h6.2L6.4 28 18 10.6h-6.4L12.5 0Z" fill="#f5a300"/></svg>
+            Electrical
+          </a>
+          <p class="footer-tag">Licensed master electricians serving Greater Austin since 1998. Family-owned, fully insured, always permitted.</p>
+        </div>
+        <nav class="footer-col" aria-label="Company">
+          <h4>Company</h4>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a class="strong" href="tel:+15125550182">(512) 555-0182</a>
+          <a class="strong" href="mailto:hello@electricalaustin.com">hello@electricalaustin.com</a>
+          <address>Serving Greater Austin, TX<br>Licensed · Insured · Permitted</address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Designed by <a href="https://www.webestica.com" target="_blank" rel="noopener">Webestica</a>, Powered by <a href="https://framer.com" target="_blank" rel="noopener">Framer</a></span>
+        <span><button type="button" data-legal="privacy">Privacy</button> &nbsp;•&nbsp; <button type="button" data-legal="terms">Terms</button></span>
+      </div>
+    </footer>
+  </div>
+</div>
+</main>
+
+<!-- BOOKING DIALOG -->
+<dialog id="bookDialog" aria-labelledby="bookTitle">
+  <div class="dialog-in">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow">Request a quote</div>
+        <h3 id="bookTitle">Tell us what&rsquo;s going on</h3>
+        <p>Written flat-rate quote, no obligation, no overtime surprises.</p>
+      </div>
+      <button class="dialog-close" data-close aria-label="Close booking form">×</button>
+    </div>
+    <form class="book-form" id="bookForm">
+      <label>First name*<input name="first" aria-label="First name" required autocomplete="given-name"></label>
+      <label>Last name*<input name="last" aria-label="Last name" required autocomplete="family-name"></label>
+      <label>Phone*<input name="phone" aria-label="Phone" type="tel" required autocomplete="tel" placeholder="(512) 555-0100"></label>
+      <label>Email address*<input name="email" aria-label="Email address" type="email" required autocomplete="email"></label>
+      <label class="full">Service address*<input name="address" aria-label="Service address" required autocomplete="street-address" placeholder="Street, city, ZIP"></label>
+      <label class="full">What do you need done?*
+        <select name="service" id="serviceSelect" aria-label="What do you need done?" required>
+          <option value="">Select a service</option>
+          <option>Emergency electrical</option>
+          <option>Panel upgrade</option>
+          <option>Wiring &amp; rewiring</option>
+          <option>EV charger installation</option>
+          <option>Lighting &amp; fixtures</option>
+          <option>Safety inspection</option>
+        </select>
+      </label>
+      <label class="full">Message<textarea name="message" aria-label="Message" placeholder="Anything we should know before we call?"></textarea></label>
+      <div class="book-actions full">
+        <button class="btn btn-amber" type="submit">Get my free quote</button>
+        <button class="btn btn-outline" type="button" id="copyRequest" hidden>Copy request</button>
+        <a class="btn btn-outline" id="emailRequest" href="#" hidden>Send by email</a>
+      </div>
+      <div class="book-summary full" id="bookSummary" role="status"></div>
+    </form>
+  </div>
+</dialog>
+
+<!-- WORK GALLERY DIALOG -->
+<dialog id="workDialog" class="work-dialog" aria-labelledby="workTitle">
+  <div class="dialog-in">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow">See our work</div>
+        <h3 id="workTitle">Recent jobs, done right</h3>
+      </div>
+      <button class="dialog-close" data-close aria-label="Close work gallery">×</button>
+    </div>
+    <img class="work-main" id="workMain" src="/templates/electrical-austin/img-14.jpg" alt="Gloved hands testing circuit breakers with a multimeter">
+    <div class="work-caption" id="workCaption"></div>
+    <div class="work-thumbs" id="workThumbs"></div>
+  </div>
+</dialog>
+
+<dialog id="legalDialog" aria-labelledby="legalTitle">
+  <div class="dialog-in">
+    <div class="dialog-head">
+      <div><div class="eyebrow">Electrical</div><h3 id="legalTitle">Privacy</h3></div>
+      <button class="dialog-close" data-close aria-label="Close">×</button>
+    </div>
+    <div id="legalBody" style="margin-top:22px;color:#4f4d42;display:grid;gap:14px"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="mobile-bar">
+  <button class="btn btn-amber" data-book>Book an electrician</button>
+  <a class="btn btn-dark" href="tel:+15125550182">Call now</a>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- trusted-by wordmarks ---- */
+var marks = [
+  ["Atlantic","M3 18c3-6 6-9 9-13 3 4 6 7 9 13h-5c-1.4-2.6-2.7-4.6-4-6.4C10.7 13.4 9.4 15.4 8 18Z","wm-atlantic"],
+  ["Hudson","M2 18a10 10 0 0 1 20 0h-4.4a5.6 5.6 0 0 0-11.2 0Z","small"],
+  ["Seoul","M12 2.5 21 12l-9 9.5L3 12Z","wm-seoul"],
+  ["phoenix","M5 3h4.4L12 8.6 14.6 3H19l-4.8 9L19 21h-4.4L12 15.4 9.4 21H5l4.8-9Z","wm-phoenix"],
+  ["London","M14.5 2 4.5 13.5h6L8.5 22l10-11.5h-6Z","wm-london"],
+  ["Tokyo","M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Z","wm-tokyo"],
+  ["Vancouver","M12 2 22 8.5 12 15 2 8.5Z M12 11.5 22 18l-10 4-10-4Z","wm-vancouver"],
+  ["Nexter","M4 21V3l7 9 7-9v18h-4.6v-9.4L8.6 21Z","wm-nexter"],
+  ["oslo.","M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z","wm-oslo"]
+];
+var track = document.getElementById("marqueeTrack");
+var html = "";
+for (var r=0;r<2;r++){
+  marks.forEach(function(m){
+    html += '<span class="wordmark '+m[2]+'"'+(r?' aria-hidden="true"':"")+
+      '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+m[1]+'"/></svg>'+m[0]+"</span>";
+  });
+}
+track.innerHTML = html;
+
+/* ---- services ---- */
+var services = [
+  ["01","Emergency electrical","Power outages, sparking panels, hazardous faults any time, any day.","24 / 7","Emergency electrical"],
+  ["02","Panel upgrades","100A to 200A or 400A service upgrades, subpanels, and breaker replacement.","Same-day","Panel upgrade"],
+  ["03","Wiring and rewiring","New construction wiring, full rewires, outlet and switch additions all permitted.","Permitted","Wiring & rewiring"],
+  ["04","EV Charger installation","Level 2 home charging stations for all EV brands, with load balancing where needed.","All brands","EV charger installation"],
+  ["05","Lighting and fixtures","Recessed lighting, ceiling fans, smart dimmers, and outdoor landscape lighting.","Smart-ready","Lighting & fixtures"],
+  ["06","Safety inspections","Pre-purchase inspections, annual audits, GFCI and AFCI upgrades with certified report.","Certified report","Safety inspection"]
+];
+document.getElementById("serviceList").innerHTML = services.map(function(s){
+  return '<button class="service-row reveal" data-book data-service="'+s[4]+'" aria-label="Book: '+s[1]+'">'+
+    '<span class="no">'+s[0]+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p>'+
+    '<span class="tag">'+s[3]+'</span></button>';
+}).join("");
+
+/* ---- process steps ---- */
+var steps = [
+  ["01","Book in under 2 minutes","Call, text, or book online. Same-day availability in most areas.","Instant confirmation"],
+  ["02","Assess, then quote in writing","Flat price handed to you before we touch a single wire. No obligation to proceed.","Upfront pricing"],
+  ["03","Work done to code","NEC-compliant work, quality materials, full cleanup, and we pull all required permits.","Permitted and inspected"],
+  ["04","Backed for 12 months","If our work fails within a year, we return and fix it at no charge, no questions.","1-year guarantee"]
+];
+document.getElementById("stepList").innerHTML = steps.map(function(s){
+  return '<article class="step reveal"><div class="n">'+s[0]+'</div><div><h3>'+s[1]+'</h3><p>'+s[2]+
+    '</p><div class="lbl">'+s[3]+'</div></div></article>';
+}).join("");
+
+/* ---- reviews ---- */
+var reviews = [
+  ["James Wizad","Homeowner · Cedar Park, TX","Called at 6 am on a Saturday with no power to half the house. Tech was there by 7:30, found a failed main breaker, and replaced it by 9. No overtime fee; price matched the quote exactly. Fastest, fairest trade I\u2019ve ever dealt with."],
+  ["David Reed","Round Rock, TX","Three electricians quoted a full rewire. Electrical found two bad junction boxes and fixed them for a fraction of the cost. Honest work."],
+  ["Lisa Michel","Cedar Park, TX","Walked me through every finding before quoting. Total transparency. Clean, professional, on time. This is how a trade should operate."],
+  ["Michael Turner","Homeowner","Excellent service from start to finish. The team arrived on time, explained everything clearly, and completed the work neatly. The pricing was fair, and they left the area spotless. I wouldn\u2019t hesitate to recommend them for any electrical project."]
+];
+var rt = document.getElementById("reviewTrack");
+reviews.forEach(function(rv){
+  var el = document.createElement("article");
+  el.className = "review-card reveal";
+  el.innerHTML = '<div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>\u201C'+rv[2]+
+    '\u201D</blockquote><footer><b>'+rv[0]+'</b><span>'+rv[1]+'</span></footer>';
+  rt.appendChild(el);
+});
+function scrollReviews(dir){ rt.scrollBy({left: dir*424, behavior: reduced ? "auto" : "smooth"}); }
+document.getElementById("revPrev").addEventListener("click", function(){ scrollReviews(-1); });
+(function(){
+  var down=false,startX=0,startL=0;
+  rt.addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="mouse"||e.target.closest("button"))return;
+    down=true;startX=e.clientX;startL=rt.scrollLeft;rt.classList.add("dragging");
+  });
+  window.addEventListener("pointermove",function(e){
+    if(down)rt.scrollLeft=startL-(e.clientX-startX);
+  });
+  window.addEventListener("pointerup",function(){down=false;rt.classList.remove("dragging");});
+})();
+document.getElementById("revNext").addEventListener("click", function(){ scrollReviews(1); });
+
+/* ---- cities + address check ---- */
+var cities = ["Austin","Round Rock","Cedar Park","Georgetown","Kyle","Buda","Pflugerville","Leander","Hutto","Manor"];
+document.getElementById("cityPills").innerHTML = cities.map(function(c,i){ return '<span style="--i:'+i+'">'+c.toUpperCase()+"</span>"; }).join("");
+var zipPrefixes = ["787","786","733","737"];
+var checkBtn = document.getElementById("checkAddressBtn");
+var checkBox = document.getElementById("addressCheck");
+checkBtn.addEventListener("click", function(){
+  var open = checkBox.classList.toggle("open");
+  checkBtn.setAttribute("aria-expanded", open);
+  if (open) document.getElementById("addressInput").focus();
+});
+function runAddressCheck(){
+  var v = document.getElementById("addressInput").value.trim();
+  var out = document.getElementById("addressResult");
+  if (!v){ out.textContent = "Enter a city or ZIP code to check coverage."; return; }
+  var city = cities.filter(function(c){ return v.toLowerCase().indexOf(c.toLowerCase()) > -1; })[0];
+  var zip = v.replace(/\D/g,"");
+  var zipOk = zip.length >= 3 && zipPrefixes.indexOf(zip.slice(0,3)) > -1;
+  if (city || zipOk){
+    out.innerHTML = "<b>Good news — we cover "+(city || "your area")+".</b> Same-day availability in most areas; book in under 2 minutes.";
+  } else {
+    out.innerHTML = "<b>That\u2019s just outside our usual area.</b> Call <a href='tel:+15125550182' style='text-decoration:underline'>(512) 555-0182</a> and we\u2019ll tell you honestly if we can get to you.";
+  }
+}
+document.getElementById("addressGo").addEventListener("click", runAddressCheck);
+document.getElementById("addressInput").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); runAddressCheck(); }
+});
+
+/* ---- faq ---- */
+var faqs = [
+  ["Do you charge extra for nights and weekends?","Scheduled appointments are flat-rate regardless of day. Emergency calls outside normal hours carry a small dispatch fee, always disclosed before we send anyone out."],
+  ["Do you pull permits for every job?","Yes. We obtain all required permits for work that legally requires them and ensure every project meets local building and electrical codes."],
+  ["Are your electricians licensed and background checked?","Yes. Every electrician on our team is fully licensed, insured, and background checked to ensure safe, reliable service."],
+  ["What does the 12-month guarantee cover?","Our 12-month workmanship guarantee covers installation-related defects and issues caused by our work. It does not include normal wear, misuse, or manufacturer defects."],
+  ["Can I get an estimate without a site visit?","Yes. Many projects can be quoted from photos and project details. For larger or more complex jobs, we may recommend a site visit to provide the most accurate estimate."]
+];
+document.getElementById("faqList").innerHTML = faqs.map(function(f,i){
+  return '<div class="faq-item'+(i===0?" open":"")+'"><button class="faq-q" aria-expanded="'+(i===0)+'"><span class="qtext">'+f[0]+"</span>"+
+    '<span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><div><p>'+f[1]+"</p></div></div></div>";
+}).join("");
+document.querySelectorAll(".faq-q").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var item = btn.parentElement;
+    var open = item.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+});
+
+/* ---- mobile menu ---- */
+var burger = document.getElementById("burger");
+var menu = document.getElementById("mobileMenu");
+burger.addEventListener("click", function(){
+  var open = menu.classList.toggle("open");
+  burger.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open);
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+menu.querySelectorAll("a").forEach(function(a){
+  a.addEventListener("click", function(){ menu.classList.remove("open"); burger.classList.remove("open"); burger.setAttribute("aria-expanded","false"); });
+});
+
+/* ---- dialogs ---- */
+var bookDialog = document.getElementById("bookDialog");
+var workDialog = document.getElementById("workDialog");
+var legalDialog = document.getElementById("legalDialog");
+function openDialog(d){ if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open",""); }
+function closeDialog(d){ if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); }
+document.querySelectorAll("[data-close]").forEach(function(b){
+  b.addEventListener("click", function(){ closeDialog(b.closest("dialog")); });
+});
+[bookDialog, workDialog, legalDialog].forEach(function(d){
+  d.addEventListener("click", function(e){ if (e.target === d) closeDialog(d); });
+});
+document.querySelectorAll("[data-book]").forEach(function(b){
+  b.addEventListener("click", function(){
+    menu.classList.remove("open"); burger.classList.remove("open");
+    var svc = b.getAttribute("data-service");
+    if (svc) document.getElementById("serviceSelect").value = svc;
+    openDialog(bookDialog);
+  });
+});
+
+var legalText = {
+  privacy: ["Privacy", "<p>When you request a quote we use the details you send — name, phone, email and service address — only to respond to your request and carry out the work you book.</p><p>We do not sell your information. Call (512) 555-0182 if you want your details removed from our records.</p>"],
+  terms: ["Terms", "<p>Every job is quoted in writing before work begins, and the quoted price is the price you pay for the agreed scope.</p><p>Work is permitted and inspected where required, and covered by our 12-month workmanship guarantee on labor and materials we supply.</p>"]
+};
+document.querySelectorAll("[data-legal]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var t = legalText[b.getAttribute("data-legal")];
+    document.getElementById("legalTitle").textContent = t[0];
+    document.getElementById("legalBody").innerHTML = t[1];
+    openDialog(legalDialog);
+  });
+});
+
+/* ---- booking form ---- */
+var toast = document.getElementById("toast");
+var toastTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+}
+var lastRequest = "";
+document.getElementById("bookForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = new FormData(e.target);
+  lastRequest =
+    "Quote request — Electrical\n" +
+    "Name: " + f.get("first") + " " + f.get("last") + "\n" +
+    "Phone: " + f.get("phone") + "\n" +
+    "Email: " + f.get("email") + "\n" +
+    "Service address: " + f.get("address") + "\n" +
+    "Service: " + f.get("service") +
+    (f.get("message") ? "\nMessage: " + f.get("message") : "");
+  var summary = document.getElementById("bookSummary");
+  summary.textContent = "Thanks, " + f.get("first") + " — here\u2019s your request. Send it by email or copy it, and a licensed electrician gets back to you within the hour, most weekdays.\n\n" + lastRequest;
+  summary.classList.add("show");
+  document.getElementById("copyRequest").hidden = false;
+  var email = document.getElementById("emailRequest");
+  email.hidden = false;
+  email.href = "mailto:hello@electricalaustin.com?subject=" +
+    encodeURIComponent("Quote request: " + f.get("service")) +
+    "&body=" + encodeURIComponent(lastRequest);
+  summary.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "nearest"});
+});
+document.getElementById("copyRequest").addEventListener("click", function(){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastRequest).then(
+      function(){ showToast("Request copied"); },
+      function(){ showToast("Copy failed — select the text above"); });
+  } else {
+    showToast("Copy not available — select the text above");
+  }
+});
+
+/* ---- work gallery ---- */
+var work = [
+  ["/templates/electrical-austin/img-15.jpg","Panel upgrade","200A service upgrade, permitted and inspected.","Electrician beside an outdoor electrical panel"],
+  ["/templates/electrical-austin/img-16.jpg","Wiring & outlets","New outlet and switch additions, all permitted.","Electrician fitting a wall outlet"],
+  ["/templates/electrical-austin/img-17.jpg","EV charger installation","Level 2 home charging with load balancing.","Electrician installing a home EV charger"],
+  ["/templates/electrical-austin/img-18.jpg","Lighting & fixtures","Ceiling fixtures and smart-ready lighting.","Electrician installing a ceiling light fixture"]
+];
+var workMain = document.getElementById("workMain");
+var workCaption = document.getElementById("workCaption");
+var workThumbs = document.getElementById("workThumbs");
+function showWork(i){
+  workMain.classList.add("fading");
+  setTimeout(function(){
+    workMain.src = work[i][0];
+    workMain.alt = work[i][3];
+    workMain.onload = function(){ workMain.classList.remove("fading"); };
+    setTimeout(function(){ workMain.classList.remove("fading"); }, 350);
+  }, reduced ? 0 : 160);
+  workCaption.innerHTML = work[i][1] + "<span>" + work[i][2] + "</span>";
+  workThumbs.querySelectorAll("button").forEach(function(b,j){
+    b.classList.toggle("active", j === i);
+    b.setAttribute("aria-pressed", j === i);
+  });
+}
+workThumbs.innerHTML = work.map(function(w,i){
+  return '<button type="button" aria-label="Show: '+w[1]+'"><img src="'+w[0]+'" alt="" loading="lazy"></button>';
+}).join("");
+workThumbs.querySelectorAll("button").forEach(function(b,i){
+  b.addEventListener("click", function(){ showWork(i); });
+});
+workCaption.innerHTML = "Safety testing<span>Breaker-by-breaker testing with a certified report.</span>";
+document.getElementById("seeWork").addEventListener("click", function(){ openDialog(workDialog); });
+
+/* ---- reveal + counters ---- */
+function animateCount(el){
+  var target = parseInt(el.getAttribute("data-count"), 10);
+  if (reduced || !target){ el.textContent = target.toLocaleString("en-US"); return; }
+  var start = null, dur = 1600;
+  function tick(t){
+    if (!start) start = t;
+    var p = Math.min((t - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased).toLocaleString("en-US");
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+document.querySelectorAll(".reveal").forEach(function(el){
+  var sibs = Array.prototype.filter.call(el.parentElement.children, function(c){ return c.classList && c.classList.contains("reveal"); });
+  el.style.setProperty("--d", Math.min(sibs.indexOf(el) * 0.09, 0.36) + "s");
+});
+var headerEl = document.querySelector("header");
+var ctaBg = document.querySelector(".cta-bg");
+var ticking = false;
+function onScroll(){
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  headerEl.style.setProperty("--scroll", max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+  headerEl.classList.toggle("scrolled", window.scrollY > 24);
+  if (!reduced && ctaBg){
+    var r = ctaBg.parentElement.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < window.innerHeight){
+      var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      ctaBg.style.transform = "translateY(" + Math.max(-26, Math.min(26, p * -34)) + "px)";
+    }
+  }
+  ticking = false;
+}
+window.addEventListener("scroll", function(){
+  if (!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+}, {passive:true});
+onScroll();
+if ("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(animateCount);
+      if (en.target.hasAttribute("data-count")) animateCount(en.target);
+      io.unobserve(en.target);
+    });
+  }, {threshold: 0.04, rootMargin: "0px 0px 60px 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    if (!el.closest(".reveal")) io.observe(el);
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+}
+})();
+</script>
+</body>
+</html>

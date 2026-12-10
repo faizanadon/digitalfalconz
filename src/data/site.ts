@@ -867,6 +867,19 @@ export const pageMeta = {
     "words": 600,
     "source_file": "templates/arqvolt",
     "publication_priority": "Core"
+  },
+  "/templates/electrical-austin": {
+    "page_type": "main",
+    "url_path": "/templates/electrical-austin",
+    "canonical": "https://www.digitalfalconz.com/templates/electrical-austin",
+    "seo_title": "Electrical — Electrician Website Template | DigitalFalconz",
+    "title_chars": 58,
+    "meta_description": "A licensed master electrician website template: services, case study, reviews, process, service area and FAQ — code-compliant work with a written guarantee on every job.",
+    "description_chars": 169,
+    "h1": "Electrical — licensed master electricians",
+    "words": 600,
+    "source_file": "templates/electrical-austin",
+    "publication_priority": "Core"
   }
 };
 export const orgJsonLd = {

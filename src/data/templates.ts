@@ -309,4 +309,17 @@ export const TEMPLATES: TemplateEntry[] = [
     cover: "/templates/covers/arqvolt-cover.jpg",
     href: "/templates/arqvolt",
   },
+  {
+    slug: "electrical-austin",
+    name: "Electrical — Austin Master Electricians",
+    category: "Electrical & Energy",
+    niche: "electrical",
+    tagline: "Done safely, done right. Expertly.",
+    description:
+      "A licensed-electrician website template: services, case study, reviews, process, service area and FAQ — code-compliant, permitted work with a written guarantee on every job.",
+    image:
+      "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1600&auto=format&fit=crop",
+    cover: "/templates/covers/electrical-austin-cover.jpg",
+    href: "/templates/electrical-austin",
+  },
 ];

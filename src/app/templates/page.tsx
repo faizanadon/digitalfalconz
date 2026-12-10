@@ -124,10 +124,10 @@ export default function TemplatesPage() {
             <Reveal>
               <h2>Electrical</h2>
               <p className="plain-p">
-                One template for electrical and energy companies — Arqvolt,
-                an energy-storage and power-infrastructure site with
-                disciplines, sectors, storage systems, selected work and a
-                platform story.
+                Two templates for electrical and energy companies — Arqvolt,
+                an energy-storage and power-infrastructure site, and
+                Electrical, a licensed master electrician site with
+                services, reviews, process and a written guarantee.
               </p>
             </Reveal>
             <Stagger className="card-grid">
