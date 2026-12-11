@@ -421,4 +421,16 @@ export const TEMPLATES: TemplateEntry[] = [
     cover: "/templates/covers/halden-electric-cover.jpg",
     href: "/templates/halden-electric",
   },
+  {
+    slug: "roofora",
+    name: "Roofora — Home Repairs",
+    category: "Roofing & Home Services",
+    niche: "roofing",
+    tagline: "Trusted experts for home repairs.",
+    description:
+      "A friendly home-repairs website template led by roofing — roof maintenance, replacement and emergency repair alongside plumbing and electrical services, project stories, client feedback, FAQs, a journal and a free-estimate flow.",
+    image: "/templates/roofora/img-07.jpg",
+    cover: "/templates/covers/roofora-cover.jpg",
+    href: "/templates/roofora",
+  },
 ];

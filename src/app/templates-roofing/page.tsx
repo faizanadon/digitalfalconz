@@ -41,7 +41,7 @@ export default function TemplatesRoofingPage() {
         }
       >
         <p className="lede">
-          <strong>Three roofing templates live, with more on the way.</strong>
+          <strong>Four roofing templates live, with more on the way.</strong>
         </p>
         <p className="plain-p">
           GreyForge is a complete website for a documented build practice —
@@ -53,6 +53,9 @@ export default function TemplatesRoofingPage() {
           financing and maintenance plans. Crest Roofing is roofing only:
           installation, repairs, replacement, leak detection, gutters
           and inspections, backed by a 25-year workmanship warranty.
+          Roofora is the friendly home-repairs option — roof maintenance,
+          replacement and emergency repair alongside plumbing and
+          electrical, with project stories, a journal and free estimates.
         </p>
         <p>
           <Link className="btn" href="/contact">
@@ -69,10 +72,10 @@ export default function TemplatesRoofingPage() {
           <Reveal>
             <h2>The roofing templates</h2>
             <p className="plain-p">
-              Three templates live in this niche today — GreyForge,
-              Northbeam and Crest Roofing. Complete, working sites you can
-              walk through before you commit, with more roofing templates
-              on the way.
+              Four templates live in this niche today — GreyForge,
+              Northbeam, Crest Roofing and Roofora. Complete, working sites
+              you can walk through before you commit, with more roofing
+              templates on the way.
             </p>
           </Reveal>
           <Stagger className="card-grid">

@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Roofora — Trusted Experts for Home Repairs</title>
+<meta name="description" content="Reliable roofing solutions built to last — safeguarding your home with expert craftsmanship and lasting quality.">
+<style>
+@font-face{font-family:'Urbanist';src:url(/templates/roofora/font-1.woff2) format('woff2');font-weight:400 800;font-display:swap}
+:root{
+  --dark:#121903; --dark2:#1a2406; --lime:#c9f45c; --lime2:#aede3a;
+  --ink:#10130a; --mut:#4c5147; --grey:#ededed; --line:#dcdcdc; --white:#fff;
+  --wrap:1188px; --rad:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'Urbanist',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+h2{font-size:clamp(34px,3.7vw,52px);line-height:1.12;font-weight:600;letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:14px 28px;font-weight:600;font-size:16px;transition:transform .25s,background .25s,color .25s}
+.btn-lime{background:var(--lime);color:var(--dark)}
+.btn-lime:hover{background:var(--lime2);transform:translateY(-2px)}
+.btn-outline{border:1px solid #b9b9b9;color:var(--ink);background:#fff}
+.btn-outline:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff;background:rgba(20,27,4,.25);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+section{padding:110px 0}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(0);z-index:80}
+header{transition:box-shadow .3s}
+header.scrolled{box-shadow:0 10px 34px rgba(10,14,2,.35)}
+/* header */
+header{position:fixed;top:0;left:0;right:0;width:100%;z-index:60;background:var(--dark);color:#fff}
+.header-in{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px;height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:8px;font-size:25px;font-weight:700;letter-spacing:-.02em;min-height:44px}
+.logo svg{width:30px;height:26px;flex:none}
+nav.main{display:flex;gap:34px}
+nav.main a{font-size:16px;font-weight:500;padding:10px 2px;position:relative}
+nav.main a::after{content:"";position:absolute;left:0;bottom:4px;height:2px;width:0;background:var(--lime);transition:width .3s}
+nav.main a:hover::after,nav.main a.active::after{width:100%}
+nav.main a.active{color:var(--lime)}
+.header-cta{min-height:54px;padding:14px 30px}
+.burger{display:none;width:46px;height:46px;border:1px solid rgba(255,255,255,.35);align-items:center;justify-content:center}
+.burger svg{width:22px;height:22px}
+.mobile-menu{display:none;background:var(--dark2);padding:10px 24px 22px}
+.mobile-menu.open{display:block}
+.mobile-menu a,.mobile-menu button{display:flex;width:100%;padding:13px 2px;color:#fff;font-size:17px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;min-height:48px;align-items:center}
+/* hero */
+.hero{position:relative;color:#fff;padding:0;overflow:hidden;background:var(--dark)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:116%;object-fit:cover;object-position:center 18%;will-change:transform}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,2,.5) 0%,rgba(10,14,2,.28) 55%,rgba(10,14,2,.14) 100%),linear-gradient(0deg,rgba(10,14,2,.42),transparent 45%)}
+.hero-in{position:relative;z-index:2;padding-top:196px;padding-bottom:52px}
+.hero h1{font-size:clamp(48px,6vw,88px);line-height:1.06;font-weight:500;letter-spacing:-.02em;max-width:820px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.14s}
+@keyframes rise{to{transform:none}}
+.hero p{margin-top:26px;font-size:18px;line-height:1.55;max-width:560px;color:#f2f4ea}
+.hero-btns{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.hero-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:92px}
+.hero-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.3);border-radius:var(--rad);padding:28px;backdrop-filter:blur(10px);min-height:212px;display:flex;flex-direction:column;animation:cardIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-card:nth-child(2){animation-delay:.14s}.hero-card:nth-child(3){animation-delay:.28s}
+@keyframes cardIn{from{opacity:0;transform:translateY(34px)}}
+.hero-card .ic{width:52px;height:52px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;margin-bottom:auto}
+.hero-card .ic svg{width:24px;height:24px;stroke:#fff}
+.hero-card h3{font-size:18.5px;font-weight:600;margin:34px 0 8px;white-space:nowrap}
+.hero-card p{font-size:14px;line-height:1.55;color:rgba(255,255,255,.8);margin:0}
+/* reveal */
+.reveal{transform:translateY(28px);transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{transform:none}
+.reveal[data-d="1"]{transition-delay:.1s}.reveal[data-d="2"]{transition-delay:.2s}.reveal[data-d="3"]{transition-delay:.3s}
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 2.7fr;gap:40px}
+.about-grid h2{font-size:clamp(32px,3.4vw,44px);max-width:835px}
+.about-grid .lead{margin-top:26px;font-size:17px;line-height:1.65;color:#262a20;max-width:820px}
+.checks{display:flex;gap:36px;flex-wrap:wrap;margin:30px 0 36px}
+.checks li{list-style:none;display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.checks svg{width:21px;height:21px;stroke:var(--ink)}
+.about-imgs{display:grid;grid-template-columns:400px 1fr;gap:18px;margin-top:70px;align-items:start}
+.about-imgs img{width:100%;object-fit:cover;border-radius:var(--rad)}
+.about-imgs .a1{height:348px}
+.about-imgs .a2{height:438px;object-position:50% 14%}
+/* service */
+.service-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:start}
+.service-left{position:sticky;top:130px}
+.service-left h2{margin:18px 0 36px;max-width:545px;font-size:clamp(34px,3.4vw,48px)}
+.svc-stack{display:flex;flex-direction:column;gap:22px}
+.svc{position:sticky;border-radius:var(--rad);padding:36px;min-height:272px;display:flex;flex-direction:column;text-align:left;width:100%;transition:transform .3s}
+.svc:nth-child(1){top:110px}.svc:nth-child(2){top:132px}.svc:nth-child(3){top:154px}
+.svc.grey{background:var(--grey)}
+.svc.lime{background:var(--lime)}
+.svc .ic{width:62px;height:62px;border-radius:50%;background:var(--dark);display:grid;place-items:center;margin-bottom:auto}
+.svc .ic svg{width:27px;height:27px;stroke:var(--lime)}
+.svc h3{font-size:29px;font-weight:600;margin:52px 0 10px}
+.svc p{font-size:16px;line-height:1.55;color:#3d4238;max-width:400px}
+.svc .row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.svc .arrow{flex:none;width:60px;height:60px;border-radius:50%;border:1px solid #a9a9a9;display:grid;place-items:center;transition:background .3s,transform .3s}
+.svc.lime .arrow{background:var(--dark);border-color:var(--dark)}
+.svc .arrow svg{width:22px;height:22px;stroke:var(--ink)}
+.svc.lime .arrow svg{stroke:var(--lime)}
+.svc:hover .arrow{transform:rotate(45deg)}
+/* industries */
+.industries{background:var(--dark);color:#fff}
+.industries .eyebrow{color:var(--lime)}
+.industries h2{margin:18px 0 60px;max-width:640px}
+.ind-row{display:grid;grid-template-columns:270px 1fr 1fr 1fr;gap:40px;align-items:center}
+.ind-row img{width:270px;height:240px;object-fit:cover;object-position:center;border-radius:var(--rad)}
+.stat .num{font-size:60px;font-weight:600;color:var(--lime);letter-spacing:-.02em;line-height:1}
+.stat .num sup{font-size:34px}
+.stat .lab{margin-top:12px;color:#c9cec0;font-size:16px}
+.logo-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border:1px solid rgba(255,255,255,.14);border-radius:var(--rad);overflow:hidden}
+.logo-cell{height:162px;display:flex;align-items:center;justify-content:center;gap:11px;color:rgba(255,255,255,.46);font-size:30px;font-weight:500;border-right:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);transition:color .3s,background .3s}
+.logo-cell:nth-child(4n){border-right:0}
+.logo-cell:nth-child(n+5){border-bottom:0}
+.logo-cell:hover{color:#fff;background:rgba(255,255,255,.04)}
+.logo-cell svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:2;flex:none}
+.logo-cell svg.fill{fill:currentColor;stroke:none}
+.logo-cell b{font-weight:750}
+.logo-cell.small{font-size:20px;letter-spacing:.24em;font-weight:600}
+/* projects */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:56px}
+.sec-head h2{margin-top:18px;max-width:680px}
+.proj-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:44px 18px}
+.proj-grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.proj{text-align:left;width:100%;padding:0}
+.proj .ph{position:relative;overflow:hidden;border-radius:var(--rad)}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.proj:hover img{transform:scale(1.05)}
+.proj.big .ph{height:438px}.proj-grid2 .ph{height:268px}
+.proj img.pos-hillside{object-position:38% center}
+.proj img.pos-summit{object-position:46% center}
+.proj .go{position:absolute;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:var(--lime);display:grid;place-items:center;opacity:0;transform:translateY(10px);transition:.35s}
+.proj:hover .go,.proj:focus-visible .go{opacity:1;transform:none}
+.proj .go svg{width:22px;height:22px;stroke:var(--dark)}
+.proj .loc{display:flex;align-items:center;gap:8px;margin:20px 0 8px;color:var(--mut);font-size:16px}
+.proj .loc svg{width:20px;height:20px;stroke:var(--mut)}
+.proj h3{font-size:25px;font-weight:600}
+/* how */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.how-card{border-radius:var(--rad);padding:30px;min-height:356px;display:flex;flex-direction:column}
+.how-card.lime{background:#d9f79b}
+.how-card.grey{background:var(--grey)}
+.how-card.dark{background:var(--dark);color:#fff}
+.how-card .ic{width:62px;height:62px;border-radius:50%;background:#565b4f;display:grid;place-items:center;margin-bottom:auto}
+.how-card.grey .ic{background:#fff}
+.how-card .ic svg{width:27px;height:27px;stroke:#fff}
+.how-card.grey .ic svg{stroke:var(--ink)}
+.how-card h3{font-size:24px;font-weight:600;margin:auto 0 10px;padding-top:90px}
+.how-card p{font-size:16px;line-height:1.55;color:#3d4238}
+.how-card.dark p{color:#cfd4c4}
+.how-card .call{margin-top:20px;align-self:flex-start}
+.how-img{grid-column:2/4;border-radius:var(--rad);overflow:hidden;height:356px}
+.how-img img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.how-img:hover img{transform:scale(1.04)}
+/* feedback */
+.feedback-head{text-align:center;margin-bottom:56px}
+.feedback-head h2{margin:18px auto 0;max-width:565px}
+.review-card{display:grid;grid-template-columns:1fr 1.45fr;background:var(--grey);border-radius:var(--rad);overflow:hidden}
+.review-card .ph img{width:100%;height:100%;object-fit:cover;object-position:40% center;min-height:492px}
+.review-body{padding:48px 52px;display:flex;flex-direction:column}
+.review-body .lab{color:var(--mut);font-size:16px;margin-bottom:20px}
+.review-body blockquote{font-size:clamp(26px,2.8vw,36px);line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.review-body .txt{margin-top:26px;font-size:17px;line-height:1.65;color:#3d4238}
+.review-who{margin-top:34px}
+.review-who b{font-size:20px;display:block}
+.review-who span{color:var(--mut);font-size:16px}
+.review-nav{display:flex;gap:14px;margin-top:auto;padding-top:40px}
+.review-nav button{width:58px;height:58px;border-radius:50%;border:1px solid #a9a9a9;display:grid;place-items:center;transition:.3s}
+.review-nav button:hover{background:var(--dark)}
+.review-nav button:disabled{opacity:.42;cursor:default}
+.review-nav button:disabled:hover{background:none}
+.review-nav button:disabled:hover svg{stroke:var(--ink)}
+.review-nav svg{width:22px;height:22px;stroke:var(--ink)}
+.review-nav button:hover svg{stroke:var(--lime)}
+.fade-swap{transition:opacity .35s,transform .35s}
+.fade-swap.out{opacity:0;transform:translateY(8px)}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:1fr 1.42fr;gap:50px;align-items:start}
+.faq-grid h2{margin-top:18px;max-width:460px}
+.faq-item{background:var(--grey);border-radius:var(--rad);margin-bottom:18px;overflow:hidden}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;padding:24px 26px;font-size:20px;font-weight:600;min-height:64px}
+.faq-q .pm{flex:none;width:32px;height:32px;transition:transform .35s,background .35s,color .35s;border:1.6px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:500;line-height:1}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+.faq-a p{padding:0 28px 28px;font-size:16.5px;line-height:1.65;color:#3d4238;max-width:600px}
+/* journal */
+.journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.post{text-align:left;width:100%;padding:0}
+.post .ph{border-radius:var(--rad);overflow:hidden;height:250px}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.post:hover img{transform:scale(1.05)}
+.post .meta{margin:20px 0 10px;color:var(--mut);font-size:15.5px}
+.post .meta b{color:var(--ink);font-weight:600}
+.post h3{font-size:22px;font-weight:600;line-height:1.35}
+.post .more{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+/* cta */
+.cta{background:var(--dark);color:#fff;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr}
+.cta-body{padding:70px 64px}
+.cta .eyebrow{color:var(--lime)}
+.cta h2{margin:20px 0 36px;max-width:520px}
+.cta .ph img{width:100%;height:100%;object-fit:cover;min-height:380px}
+/* footer */
+footer{background:var(--dark);color:#e8ebdd;padding:90px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.4fr;gap:44px;padding-bottom:70px}
+.foot-grid .logo{color:#fff}
+.foot-tag{margin-top:22px;line-height:1.65;color:#b9bfa9;max-width:300px;font-size:16px}
+footer h4{color:#fff;font-size:18px;margin-bottom:22px;font-weight:600}
+.foot-grid li{list-style:none;margin-bottom:13px;color:#c4c9b6;font-size:16px;line-height:1.5}
+.foot-grid a,.foot-grid button{color:#c4c9b6;font-size:16px;padding:9px 0;min-height:44px;display:inline-flex;align-items:center;text-align:left}
+.foot-grid a:hover,.foot-grid button:hover{color:var(--lime)}
+.news{display:flex;margin-top:6px}
+.news input{flex:1;min-width:0;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;padding:14px 16px;font:inherit;font-size:15px;outline:none;min-height:52px}
+.news input::placeholder{color:#9aa18c}
+.news button{background:var(--lime);color:var(--dark);font-weight:700;padding:0 14px;min-height:52px}
+.news-msg{font-size:14.5px;margin-top:12px;color:var(--lime);min-height:20px}
+.foot-bar{border-top:1px solid rgba(255,255,255,.14);padding:26px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#9aa18c;font-size:15px}
+/* dialog */
+dialog{border:0;padding:0;border-radius:16px;max-width:560px;width:calc(100% - 32px);margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(12,16,3,.62);backdrop-filter:blur(4px)}
+.dlg{padding:38px}
+.dlg h3{font-size:30px;font-weight:600;line-height:1.2;margin-bottom:12px;padding-right:40px}
+.dlg p{color:#3d4238;line-height:1.65;font-size:16px}
+.dlg .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;background:#fff}
+.dlg form{margin-top:24px;display:grid;gap:14px}
+.dlg label{font-weight:600;font-size:14.5px;display:grid;gap:7px}
+.dlg input,.dlg select,.dlg textarea{font:inherit;font-size:16px;padding:13px 14px;border:1px solid #c9c9c9;border-radius:8px;outline:none;min-height:50px;width:100%;background:#fff}
+.dlg input:focus,.dlg select:focus,.dlg textarea:focus{border-color:var(--dark)}
+.dlg .err{color:#b3261e;font-size:14.5px;min-height:18px}
+.dlg .summary{background:var(--grey);border-radius:10px;padding:18px;white-space:pre-wrap;font-size:15px;line-height:1.6;margin-top:18px;display:none}
+.dlg .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.dlg .actions .btn{min-height:50px}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.toast{visibility:hidden;opacity:0;position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--dark);color:#fff;padding:15px 24px;border-radius:99px;font-weight:600;z-index:90;transition:transform .4s;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast.show{transform:translate(-50%,0);visibility:visible;opacity:1}
+@media(max-width:1020px){
+  nav.main{display:none}.header-cta{display:none}.burger{display:flex}
+  .hero-cards{grid-template-columns:1fr;margin-top:64px}
+  .hero-card{min-height:0}.hero-card h3{margin-top:26px}
+  .about-grid,.service-grid,.faq-grid{grid-template-columns:1fr}
+  .service-left{position:static}
+  .ind-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ind-row img{width:100%}
+  .logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logo-cell{border-bottom:1px solid rgba(255,255,255,.14);font-size:24px;gap:8px}
+  .logo-cell svg{width:28px;height:28px}
+  .logo-cell.small{font-size:16px;letter-spacing:.16em}
+  .logo-cell:nth-child(2n){border-right:0}
+  .proj-grid,.proj-grid2,.journal-grid,.how-grid{grid-template-columns:1fr}
+  .how-img{grid-column:auto;height:300px}
+  .how-grid>div[aria-hidden]{display:none}
+  .hero-card h3{white-space:normal}
+  .review-card{grid-template-columns:1fr}
+  .review-card .ph img{min-height:300px;height:320px}
+  .review-body{padding:34px 26px}
+  .cta{grid-template-columns:1fr}.cta-body{padding:46px 28px}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding:74px 0}
+  .hero-in{padding-top:150px}
+  .about-imgs{grid-template-columns:1fr}
+  .about-imgs .a1,.about-imgs .a2{height:300px}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .proj.big .ph{height:320px}
+  .dlg{padding:30px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{transform:none}
+  .hero-card{animation:none}
+  .hero h1 .line span{transform:none}
+}
+</style>
+<noscript><style>.reveal{transform:none}.hero h1 .line span{transform:none}</style></noscript>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header id="siteHeader">
+  <div class="header-in">
+    <a class="logo" href="#top" aria-label="Roofora home">
+      <svg viewBox="0 0 28 24" aria-hidden="true"><circle cx="14" cy="4.6" r="3.1" fill="#c9f45c"/><path d="M12.8 13.2C8.6 8.4 3.8 7.6 1 9.4c1.2 4.9 6 7.3 11.8 5.6z" fill="#c9f45c"/><path d="M15.2 13.2c4.2-4.8 9-5.6 11.8-3.8-1.2 4.9-6 7.3-11.8 5.6z" fill="#c9f45c"/><path d="M14 22.5v-7.5" stroke="#c9f45c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+      Roofora
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#top" class="active">Home</a>
+      <button type="button" data-open-pricing style="color:#fff;font-size:16px;font-weight:500;padding:10px 2px;min-height:44px">Pricing</button>
+      <a href="#about">About Us</a>
+      <a href="#service">Service</a>
+      <a href="#projects">Projects</a>
+      <a href="#journal">Blog</a>
+    </nav>
+    <button class="btn btn-lime header-cta" type="button" data-open-estimate>Get In Touch</button>
+    <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#top">Home</a>
+    <button type="button" data-open-pricing>Pricing</button>
+    <a href="#about">About Us</a>
+    <a href="#service">Service</a>
+    <a href="#projects">Projects</a>
+    <a href="#journal">Blog</a>
+    <button type="button" data-open-estimate>Get In Touch</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="/templates/roofora/img-01.jpg" alt="Clean-shaven electrician in a yellow hard hat and safety glasses reaching into an electrical panel with red breakers"></div>
+  <div class="wrap hero-in">
+    <h1><span class="line"><span>Trusted Experts</span></span><span class="line"><span>for Home Repairs</span></span></h1>
+    <p>Reliable roofing solutions built to last — safeguarding your home with expert craftsmanship and lasting quality.</p>
+    <div class="hero-btns">
+      <button class="btn btn-lime" type="button" data-open-estimate>Get a Free Estimate</button>
+      <a class="btn btn-ghost" href="tel:+11234567890">Call Us Today</a>
+    </div>
+    <div class="hero-cards">
+      <article class="hero-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Certified &amp; Experienced Roofers</h3>
+        <p>Skilled professionals with years of proven experience and industry certifications.</p>
+      </article>
+      <article class="hero-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 21V8l6-4v17M10 21V11l7-3v13M3 21h18"/><path d="M7 9h.01M7 13h.01M7 17h.01M13.5 13h.01M13.5 17h.01"/></svg></div>
+        <h3>Residential &amp; Commercial Solutions</h3>
+        <p>Skilled professionals with years of proven experience and industry certifications.</p>
+      </article>
+      <article class="hero-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.5 2"/></svg></div>
+        <h3>Quick Turnaround Time</h3>
+        <p>Skilled professionals with years of proven experience and industry certifications.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <p class="eyebrow reveal">About Us</p>
+      <div>
+        <h2>Built on trust backed experience driven by quality committed to protection powered precision for your better future.</h2>
+        <p class="lead">We are a team of certified roofing professionals committed to protecting homes and businesses with durable, high-quality roofing systems. With years of industry experience, we bring precision, reliability, and peace of mind to every project Whether it’s a minor repair.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg>Built on Trust &amp; Reliability</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg>Skilled in Every Fix</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg>Fast Response, Every Time</li>
+        </ul>
+        <button class="btn btn-outline" type="button" data-open-about>Read More</button>
+      </div>
+    </div>
+    <div class="about-imgs">
+      <img class="a1 reveal" src="/templates/roofora/img-02.jpg" alt="Bearded electrician in yellow safety glasses working on wiring with pliers">
+      <img class="a2 reveal" data-d="1" src="/templates/roofora/img-03.jpg" alt="Two roofers on a dark standing-seam metal roof, one in a white hard hat fitting a snow guard, the second in red pants at the ridge">
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section id="service" style="padding-top:40px">
+  <div class="wrap service-grid">
+    <div class="service-left">
+      <p class="eyebrow">Service</p>
+      <h2>Complete home service solutions you can trust</h2>
+      <button class="btn btn-outline" type="button" data-open-services>Explore More Service</button>
+    </div>
+    <div class="svc-stack">
+      <button class="svc grey" type="button" data-service="FlowFix Plumbing">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg></span>
+        <span class="row"><span><h3>FlowFix Plumbing</h3><p>Reliable and affordable plumbing—leaks, repairs, or replacements, we fix it right the first time.</p></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 18L18 6M9 6h9v9"/></svg></span></span>
+      </button>
+      <button class="svc lime" type="button" data-service="Roof Maintenance">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></span>
+        <span class="row"><span><h3>Roof Maintenance</h3><p>Fixing leaks, damage, or wear before they become costly issues.</p></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 18L18 6M9 6h9v9"/></svg></span></span>
+      </button>
+      <button class="svc grey" type="button" data-service="BrightSpark Solutions">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.7l-3 3 1.4 2.8 3-1A4 4 0 0 1 17.5 12L8 21.5a2.1 2.1 0 0 1-3-3l9.5-9.5a4 4 0 0 1 0-2.5z" transform="scale(.92) translate(1 1)"/></svg></span>
+        <span class="row"><span><h3>BrightSpark Solutions</h3><p>Expert electrical services, reliable solutions, bright results every time.</p></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 18L18 6M9 6h9v9"/></svg></span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries">
+  <div class="wrap">
+    <p class="eyebrow reveal">Industries</p>
+    <h2 class="reveal" data-d="1">Delivering excellence across all key industries</h2>
+    <div class="ind-row">
+      <img class="reveal" src="/templates/roofora/img-04.jpg" alt="Two roofers in overalls by a ladder, one carrying a toolbox, the other holding plans">
+      <div class="stat reveal"><div class="num"><span data-count="1250">1250</span><sup>+</sup></div><div class="lab">Refreshed in 2025</div></div>
+      <div class="stat reveal" data-d="1"><div class="num"><span data-count="500">500</span>+<sup>+</sup></div><div class="lab">Project Completed</div></div>
+      <div class="stat reveal" data-d="2"><div class="num"><span data-count="10">10</span><sup>+</sup></div><div class="lab">Years of Experience</div></div>
+    </div>
+    <div class="logo-grid">
+      <div class="logo-cell"><svg viewBox="0 0 36 36" stroke-width="2.4"><path d="M13 5c-3.4 0-5 2-5 5v4.5c0 2-1.4 3.5-3.5 3.5C6.6 18 8 19.5 8 21.5V26c0 3 1.6 5 5 5M23 5c3.4 0 5 2 5 5v4.5c0 2 1.4 3.5 3.5 3.5-2.1 0-3.5 1.5-3.5 3.5V26c0 3-1.6 5-5 5"/><circle cx="15" cy="13" r="1.3" fill="currentColor" stroke="none"/><circle cx="21" cy="13" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="19" r="1.3" fill="currentColor" stroke="none"/><circle cx="21" cy="19" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="25" r="1.3" fill="currentColor" stroke="none"/></svg><span><b>Code</b>Lab</span></div>
+      <div class="logo-cell"><svg viewBox="0 0 36 36" stroke-width="3.4"><path d="M29.5 11.5A13 13 0 1 0 31 19"/></svg>circle</div>
+      <div class="logo-cell"><svg class="fill" viewBox="0 0 36 36"><path d="M8 31V15l7-6v22h-3.4V17.6L11 20v11H8zm10.5 0V9l8 5.4V31h-3.4V16.8l-1.2-.8V31h-3.4z"/></svg>nirast</div>
+      <div class="logo-cell"><svg class="fill" viewBox="0 0 36 36"><path d="M17 17V4c4.5 1.6 7.6 4.7 9.2 9.2C22.4 15 19.3 16.4 17 17zm2 2v13c-4.5-1.6-7.6-4.7-9.2-9.2C13.6 21 16.7 19.6 19 19zM17 19H4c1.6-4.5 4.7-7.6 9.2-9.2C15 13.6 16.4 16.7 17 19zm2-2h13c-1.6 4.5-4.7 7.6-9.2 9.2C21 22.4 19.6 19.3 19 17z"/></svg>Radiyal</div>
+      <div class="logo-cell small"><svg viewBox="0 0 36 36" stroke-width="2.6"><path d="M6 30V17M11.5 30V9M17 30V14M22.5 30V6M28 30V19"/></svg>ASGARDIA</div>
+      <div class="logo-cell"><svg class="fill" viewBox="0 0 36 36"><path d="M8 31V15l7-6v22h-3.4V17.6L11 20v11H8zm10.5 0V9l8 5.4V31h-3.4V16.8l-1.2-.8V31h-3.4z"/></svg>nirast</div>
+      <div class="logo-cell"><svg viewBox="0 0 36 36" stroke-width="2.6"><circle cx="18" cy="18" r="13.5"/><circle cx="18" cy="18" r="6.5"/><path d="M24.5 12v8.5a3.5 3.5 0 0 0 7 0V18"/></svg>amara</div>
+      <div class="logo-cell"><svg class="fill" viewBox="0 0 36 36"><path d="M4 6c5.5 4.6 9.4 7 14 7s8.5-2.4 14-7c-4.6 5.5-7 9.4-7 14s2.4 8.5 7 14c-5.5-4.6-9.4-7-14-7s-8.5 2.4-14 7c4.6-5.5 7-9.4 7-14S8.6 11.5 4 6z" transform="scale(.86) translate(3 1)"/></svg>stari</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Projects</p><h2>Delivering excellence through projects with proven results</h2></div>
+      <button class="btn btn-outline" type="button" data-open-projects>View all Work</button>
+    </div>
+    <div class="proj-grid">
+      <button class="proj big reveal" type="button" data-project="Hillside Ridge Roof Upgrade|Greystone Valley">
+        <span class="ph" style="display:block"><img class="pos-hillside" src="/templates/roofora/img-05.jpg" alt="Roofer in red and black with yellow gloves drilling beside a brown tiled roof and gutter">
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M6 18L18 6M9 6h9v9"/></svg></span></span>
+        <span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Greystone Valley</span>
+        <h3>Hillside Ridge Roof Upgrade</h3>
+      </button>
+      <button class="proj big reveal" data-d="1" type="button" data-project="Summit View Roofing|Maplewood Estate">
+        <span class="ph" style="display:block"><img class="pos-summit" src="/templates/roofora/img-06.jpg" alt="Roofer in red work pants and a white hard hat fitting a metal roof panel">
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M6 18L18 6M9 6h9v9"/></svg></span></span>
+        <span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Maplewood Estate</span>
+        <h3>Summit View Roofing</h3>
+      </button>
+    </div>
+    <div class="proj-grid2">
+      <button class="proj reveal" type="button" data-project="Cedar Pines Roof Replacement|Cedar Pines Hillside Community">
+        <span class="ph" style="display:block"><img src="/templates/roofora/img-07.jpg" alt="Roofer carrying a bundle of shingles across a roof">
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M6 18L18 6M9 6h9v9"/></svg></span></span>
+        <span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Cedar Pines Hillside Community</span>
+        <h3>Cedar Pines Roof Replacement</h3>
+      </button>
+      <button class="proj reveal" data-d="1" type="button" data-project="Willow Creek Emergency|Willow Creek Subdivision">
+        <span class="ph" style="display:block"><img src="/templates/roofora/img-08.jpg" alt="Orange-gloved hand lifting a damaged roof tile">
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M6 18L18 6M9 6h9v9"/></svg></span></span>
+        <span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Willow Creek Subdivision</span>
+        <h3>Willow Creek Emergency</h3>
+      </button>
+      <button class="proj reveal" data-d="2" type="button" data-project="Oaklane Estate Roofing|Oaklane Gated Community">
+        <span class="ph" style="display:block"><img src="/templates/roofora/img-09.jpg" alt="Roofer's feet walking across wooden battens above new dark roof tiles">
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M6 18L18 6M9 6h9v9"/></svg></span></span>
+        <span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Oaklane Gated Community</span>
+        <h3>Oaklane Estate Roofing</h3>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">How It Works</p><h2>How We Serve Your Home with Care and Expertise</h2></div>
+      <button class="btn btn-outline" type="button" data-open-estimate>Get In Touch</button>
+    </div>
+    <div class="how-grid">
+      <article class="how-card lime reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#dcf99d" stroke-width="1.7"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 3h16l-2-3zM10 21a2.2 2.2 0 0 0 4 0"/></svg></div>
+        <h3>Book Your Service</h3>
+        <p>Reach out to us, pick a service, and schedule a visit that suits your time.</p>
+      </article>
+      <article class="how-card grey reveal" data-d="1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></div>
+        <h3>Get a Free Assessment</h3>
+        <p>Contact us, choose a service, and schedule your convenient visit.</p>
+      </article>
+      <div aria-hidden="true"></div>
+      <article class="how-card grey reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.7l-3 3 1.4 2.8 3-1A4 4 0 0 1 17.5 12L8 21.5a2.1 2.1 0 0 1-3-3l9.5-9.5a4 4 0 0 1 0-2.5z" transform="scale(.92) translate(1 1)"/></svg></div>
+        <h3>We Get to Work</h3>
+        <p>Message us, choose your service, and arrange a visit at your convenience.</p>
+      </article>
+      <div class="how-img reveal" data-d="1"><img src="/templates/roofora/img-10.jpg" alt="Grey-haired Roofora technician in a navy uniform holding a clipboard, shaking hands with a customer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT FEEDBACK -->
+<section style="padding-top:30px">
+  <div class="wrap">
+    <div class="feedback-head reveal">
+      <p class="eyebrow">Client Feedback</p>
+      <h2>Client stories that inspire trust and confidence</h2>
+    </div>
+    <div class="review-card">
+      <div class="ph"><img src="/templates/roofora/img-11.jpg" alt="Client gesturing while talking at a desk with a laptop and microphone by a bright window"></div>
+      <div class="review-body">
+        <p class="lab">Reviews</p>
+        <div class="fade-swap" id="reviewSwap">
+          <blockquote id="reviewQuote">"Quick response proven reliability trusted roofing excellence"</blockquote>
+          <p class="txt" id="reviewText">"Professional service from start to finish, with clear advance connected flawless with execution, attention detail commitment to complete customer satisfaction for your delivered commitment to complete customer satisfaction."</p>
+          <div class="review-who"><b id="reviewName">Sandra T.</b><span id="reviewRole">Property Manager</span></div>
+        </div>
+        <div class="review-nav">
+          <button type="button" id="reviewPrev" aria-label="Previous review" disabled><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M18 6L6 18M15 18H6V9"/></svg></button>
+          <button type="button" id="reviewNext" aria-label="Next review" disabled><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 18L18 6M9 6h9v9"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:30px">
+  <div class="wrap faq-grid">
+    <div class="reveal"><p class="eyebrow">FAQs</p><h2>Everything you need to know now</h2></div>
+    <div id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">How do I know my roof needs repair or replacement?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Reach out to us, pick a service, and schedule a visit that suits your time — get a free assessment and we will look at the leaks, damage, or wear before they become costly issues.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="true">How long does a typical roofing project take?<span class="pm">−</span></button>
+        <div class="faq-a"><p>We offer a range of durable, high-quality roofing materials tailored to your home's needs and style.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">What types of roofing materials do you offer?<span class="pm">+</span></button>
+        <div class="faq-a"><p>We offer a range of durable, high-quality roofing materials tailored to your home's needs and style.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Are your roofing services covered by warranty?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Our certified &amp; experienced roofers are skilled professionals with years of proven experience and industry certifications. Call us today on (123) 456-7890 to talk through cover for your project.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Do you offer free estimates or inspections?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Yes — get a free estimate. Reach out to us, pick a service, and schedule a visit that suits your time.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section id="journal" style="padding-top:30px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Our Journal</p><h2>Helpful tips for a safer stronger home</h2></div>
+      <button class="btn btn-outline" type="button" data-open-journal>View all Blogs</button>
+    </div>
+    <div class="journal-grid">
+      <button class="post reveal" type="button" data-post="0">
+        <span class="ph" style="display:block"><img src="/templates/roofora/img-12.jpg" alt="Plumber tightening a leaking pipe under a kitchen sink"></span>
+        <p class="meta"><b>Plumbing</b> — Jul 16, 2025</p>
+        <h3>How to spot and stop plumbing leaks before they cause major damage</h3>
+        <span class="more">Read More</span>
+      </button>
+      <button class="post reveal" data-d="1" type="button" data-post="1">
+        <span class="ph" style="display:block"><img src="/templates/roofora/img-13.jpg" alt="Storm-damaged roof covered with a blue emergency tarp"></span>
+        <p class="meta"><b>Remodeling</b> — Jul 16, 2025</p>
+        <h3>Signs your roof needs emergency repair (before it's too late)</h3>
+        <span class="more">Read More</span>
+      </button>
+      <button class="post reveal" data-d="2" type="button" data-post="2">
+        <span class="ph" style="display:block"><img src="/templates/roofora/img-14.jpg" alt="Plumber inspecting an outdoor drain in the rain while the homeowner watches"></span>
+        <p class="meta"><b>Maintenance</b> — Jul 14, 2025</p>
+        <h3>How to prepare your home's plumbing for the rainy season</h3>
+        <span class="more">Read More</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta">
+      <div class="cta-body">
+        <p class="eyebrow">Get In Touch</p>
+        <h2>Helpful tips for a safer stronger home</h2>
+        <button class="btn btn-lime" type="button" data-open-estimate>Start Your Project</button>
+      </div>
+      <div class="ph"><img src="/templates/roofora/img-15.jpg" alt="Workers installing solar panels on a dark metal roof"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 28 24" aria-hidden="true"><circle cx="14" cy="4.6" r="3.1" fill="#c9f45c"/><path d="M12.8 13.2C8.6 8.4 3.8 7.6 1 9.4c1.2 4.9 6 7.3 11.8 5.6z" fill="#c9f45c"/><path d="M15.2 13.2c4.2-4.8 9-5.6 11.8-3.8-1.2 4.9-6 7.3-11.8 5.6z" fill="#c9f45c"/><path d="M14 22.5v-7.5" stroke="#c9f45c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+          Roofora
+        </a>
+        <p class="foot-tag">Reliable roofing solutions built to safeguarding your home expert craftsmanship.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li>123 Roofline Ave City<br>State ZIP</li>
+          <li><a href="tel:+11234567890">(123) 456-7890</a></li>
+          <li><a href="mailto:contact@roofora.com">contact@roofora.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <ul>
+          <li><button type="button" data-social="Facebook">Facebook</button></li>
+          <li><button type="button" data-social="Instagram">Instagram</button></li>
+          <li><button type="button" data-social="Linkedin">Linkedin</button></li>
+          <li><button type="button" data-social="Hotstar">Hotstar</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#service">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#journal">Blog</a></li>
+          <li><button type="button" data-open-estimate>Contact</button></li>
+          <li><button type="button" data-open-info="404">404</button></li>
+          <li><button type="button" data-open-info="Privacy Policy">Privacy Policy</button></li>
+          <li><button type="button" data-open-info="Changelog">Changelog</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Subscribe Our Newsletter</h4>
+        <form class="news" id="newsForm" novalidate>
+          <input type="email" id="newsEmail" placeholder="Email address" aria-label="Email address" autocomplete="email">
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="news-msg" id="newsMsg" role="status"></p>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© 2026 Roofora</span>
+      <span>Trusted Experts for Home Repairs</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ESTIMATE DIALOG -->
+<dialog id="estimateDlg" aria-labelledby="estimateTitle">
+  <div class="dlg" style="position:relative">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <h3 id="estimateTitle">Get a Free Estimate</h3>
+    <p>Tell us what's going on and we'll arrange a free assessment at a time that suits you. Or call <a href="tel:+11234567890" style="text-decoration:underline">(123) 456-7890</a>.</p>
+    <form id="estimateForm" novalidate>
+      <label>Your name<input name="name" autocomplete="name" placeholder="Full name"></label>
+      <label>Phone or email<input name="contact" autocomplete="email" placeholder="(123) 456-7890 or you@email.com"></label>
+      <label>Service
+        <select name="service" id="serviceSelect">
+          <option>Roof Maintenance</option>
+          <option>FlowFix Plumbing</option>
+          <option>BrightSpark Solutions</option>
+          <option>Roof Replacement</option>
+          <option>Emergency Repair</option>
+          <option>Solar</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label>What needs doing?<textarea name="message" rows="3" placeholder="Leak over the kitchen, missing shingles after the storm…"></textarea></label>
+      <p class="err" id="estimateErr" role="alert"></p>
+      <button class="btn btn-lime" type="submit" style="width:100%">Request my free estimate</button>
+    </form>
+    <div class="summary" id="estimateSummary"></div>
+    <div class="actions" id="estimateActions" style="display:none">
+      <button class="btn btn-outline" type="button" id="copySummary">Copy summary</button>
+      <a class="btn btn-lime" id="emailSummary" href="mailto:contact@roofora.com">Email to Roofora</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- INFO DIALOG -->
+<dialog id="infoDlg" aria-labelledby="infoTitle">
+  <div class="dlg" style="position:relative">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <h3 id="infoTitle"></h3>
+    <div id="infoBody"></div>
+    <div class="actions" id="infoActions"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var toast = document.getElementById("toast"), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  }
+
+  /* scroll progress, header shadow, hero parallax */
+  var progress = document.getElementById("progress"),
+      header = document.getElementById("siteHeader"),
+      heroImg = document.querySelector(".hero-bg img"), ticking = false;
+  function onScroll(){
+    var y = window.scrollY || 0,
+        max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+    header.classList.toggle("scrolled", y > 24);
+    if (!reduced && heroImg && y < window.innerHeight * 1.2) {
+      heroImg.style.transform = "translateY(" + (y * 0.14) + "px)";
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  /* mobile menu */
+  var burger = document.getElementById("burger"), menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.addEventListener("click", function(e){
+    if (e.target.closest("a,button")) { menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
+  });
+
+  /* reveals + counters */
+  function countUp(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (reduced) { el.textContent = target; return; }
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1600, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(countUp);
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0, rootMargin: "0px 0px 65% 0px" });
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* dialogs */
+  var estimateDlg = document.getElementById("estimateDlg");
+  var infoDlg = document.getElementById("infoDlg");
+  var serviceSelect = document.getElementById("serviceSelect");
+  function openEstimate(service){
+    if (service) {
+      var opts = Array.prototype.map.call(serviceSelect.options, function(o){ return o.value; });
+      serviceSelect.value = opts.indexOf(service) > -1 ? service : "Not sure yet";
+    }
+    if (!estimateDlg.open) estimateDlg.showModal();
+  }
+  function openInfo(title, bodyHtml, actions){
+    document.getElementById("infoTitle").textContent = title;
+    document.getElementById("infoBody").innerHTML = bodyHtml;
+    var box = document.getElementById("infoActions");
+    box.innerHTML = "";
+    (actions || []).forEach(function(a){
+      var b = document.createElement(a.href ? "a" : "button");
+      if (a.href) b.href = a.href; else b.type = "button";
+      b.className = "btn " + (a.primary ? "btn-lime" : "btn-outline");
+      b.textContent = a.label;
+      b.addEventListener("click", function(){ infoDlg.close(); if (a.fn) a.fn(); });
+      box.appendChild(b);
+    });
+    if (!infoDlg.open) infoDlg.showModal();
+  }
+  document.querySelectorAll("[data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ b.closest("dialog").close(); });
+  });
+  [estimateDlg, infoDlg].forEach(function(d){
+    d.addEventListener("click", function(e){
+      var r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
+  });
+  document.querySelectorAll("[data-open-estimate]").forEach(function(b){
+    b.addEventListener("click", function(){ openEstimate(); });
+  });
+
+  var serviceInfo = {
+    "FlowFix Plumbing": "Reliable and affordable plumbing—leaks, repairs, or replacements, we fix it right the first time. Book your service and get a free assessment — contact us, choose a service, and schedule your convenient visit.",
+    "Roof Maintenance": "Fixing leaks, damage, or wear before they become costly issues. We inspect shingles, tiles, flashing and gutters, then repair what's worn so a small fix never turns into a replacement.",
+    "BrightSpark Solutions": "Expert electrical services, reliable solutions, bright results every time. Skilled professionals with years of proven experience and industry certifications."
+  };
+  document.querySelectorAll("[data-service]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var name = b.getAttribute("data-service");
+      openInfo(name, "<p>" + serviceInfo[name] + "</p>", [
+        { label: "Get a Free Estimate", primary: true, fn: function(){ openEstimate(name); } },
+        { label: "Call (123) 456-7890", href: "tel:+11234567890" }
+      ]);
+    });
+  });
+  document.querySelectorAll("[data-open-services]").forEach(function(b){
+    b.addEventListener("click", function(){
+      openInfo("Complete home service solutions you can trust",
+        "<p><strong>FlowFix Plumbing</strong> — leaks, repairs, or replacements, fixed right the first time.</p>" +
+        "<p style='margin-top:12px'><strong>Roof Maintenance</strong> — fixing leaks, damage, or wear before they become costly issues.</p>" +
+        "<p style='margin-top:12px'><strong>BrightSpark Solutions</strong> — expert electrical services with bright results every time.</p>",
+        [{ label: "Get a Free Estimate", primary: true, fn: function(){ openEstimate(); } }]);
+    });
+  });
+  document.querySelectorAll("[data-open-pricing]").forEach(function(b){
+    b.addEventListener("click", function(){
+      openInfo("Pricing",
+        "<p>Start with a <strong>free estimate</strong> — reach out to us, pick a service, and schedule a visit that suits your time.</p>" +
+        "<p style='margin-top:12px'>We offer a range of durable, high-quality roofing materials tailored to your home's needs and style.</p>",
+        [{ label: "Get a Free Estimate", primary: true, fn: function(){ openEstimate(); } }]);
+    });
+  });
+  document.querySelectorAll("[data-open-about]").forEach(function(b){
+    b.addEventListener("click", function(){
+      openInfo("About Roofora",
+        "<p>We are a team of certified roofing professionals committed to protecting homes and businesses with durable, high-quality roofing systems.</p>" +
+        "<p style='margin-top:12px'>With years of industry experience, we bring precision, reliability, and peace of mind to every project — whether it's a minor repair or a full replacement. 500+ projects completed, 10+ years of experience, and a quick turnaround on every job.</p>",
+        [{ label: "Start Your Project", primary: true, fn: function(){ openEstimate(); } }]);
+    });
+  });
+
+  var projectInfo = {
+    "Hillside Ridge Roof Upgrade": "A full upgrade of the tiled roof and guttering on a hillside ridge home in Greystone Valley — worn tiles replaced, drainage renewed, and the whole roof checked end to end.",
+    "Summit View Roofing": "Standing-seam metal roofing fitted panel by panel at Maplewood Estate, giving the Summit View home a clean, durable roof built to last.",
+    "Cedar Pines Roof Replacement": "Complete roof replacement for a Cedar Pines hillside home — old covering stripped, new shingles carried up and laid with precision.",
+    "Willow Creek Emergency": "Emergency call-out in Willow Creek: damaged tiles lifted and replaced fast, stopping the leak before it became a costly issue.",
+    "Oaklane Estate Roofing": "New dark tiles laid over fresh battens at Oaklane Estate, row by row, for a roof that's as strong as it looks."
+  };
+  function projectDialog(name, loc){
+    openInfo(name, "<p style='margin-bottom:12px'><strong>" + loc + "</strong></p><p>" + (projectInfo[name] || "") + "</p>",
+      [{ label: "Start a project like this", primary: true, fn: function(){ openEstimate("Roof Maintenance"); } }]);
+  }
+  document.querySelectorAll("[data-project]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var parts = b.getAttribute("data-project").split("|");
+      projectDialog(parts[0], parts[1]);
+    });
+  });
+  document.querySelectorAll("[data-open-projects]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var names = Object.keys(projectInfo);
+      var html = names.map(function(n){ return "<p style='margin-bottom:10px'><strong>" + n + "</strong></p>"; }).join("");
+      openInfo("Projects with proven results", html,
+        [{ label: "Start Your Project", primary: true, fn: function(){ openEstimate(); } }]);
+    });
+  });
+
+  /* reviews */
+  var reviews = [
+    { q: "\"Quick response proven reliability trusted roofing excellence\"",
+      t: "\"Professional service from start to finish, with clear advance connected flawless with execution, attention detail commitment to complete customer satisfaction for your delivered commitment to complete customer satisfaction.\"",
+      n: "Sandra T.", r: "Property Manager" }
+  ];
+  var ri = 0, swap = document.getElementById("reviewSwap");
+  function showReview(dir){
+    ri = (ri + dir + reviews.length) % reviews.length;
+    swap.classList.add("out");
+    setTimeout(function(){
+      document.getElementById("reviewQuote").textContent = reviews[ri].q;
+      document.getElementById("reviewText").textContent = reviews[ri].t;
+      document.getElementById("reviewName").textContent = reviews[ri].n;
+      document.getElementById("reviewRole").textContent = reviews[ri].r;
+      swap.classList.remove("out");
+    }, reduced ? 0 : 320);
+  }
+  document.getElementById("reviewPrev").addEventListener("click", function(){ showReview(-1); });
+  document.getElementById("reviewNext").addEventListener("click", function(){ showReview(1); });
+
+  /* faq */
+  var faqItems = document.querySelectorAll(".faq-item");
+  function setFaq(item, open){
+    var a = item.querySelector(".faq-a"), q = item.querySelector(".faq-q");
+    a.style.maxHeight = open ? a.scrollHeight + "px" : "0px";
+    q.setAttribute("aria-expanded", open ? "true" : "false");
+    q.querySelector(".pm").textContent = open ? "−" : "+";
+  }
+  faqItems.forEach(function(item, i){
+    if (i === 1) setFaq(item, true);
+    item.querySelector(".faq-q").addEventListener("click", function(){
+      var isOpen = item.querySelector(".faq-q").getAttribute("aria-expanded") === "true";
+      faqItems.forEach(function(it){ setFaq(it, false); });
+      if (!isOpen) setFaq(item, true);
+    });
+  });
+
+  /* journal */
+  var posts = [
+    { title: "How to spot and stop plumbing leaks before they cause major damage", meta: "Plumbing — Jul 16, 2025",
+      body: "A small drip rarely stays small. Check under sinks for damp, watch for water stains and listen for running water when everything is off. Shut the water off at the valve, dry the joint, and call FlowFix Plumbing — we fix it right the first time, before a leak becomes major damage." },
+    { title: "Signs your roof needs emergency repair (before it's too late)", meta: "Remodeling — Jul 16, 2025",
+      body: "Missing tiles, a sagging ridge, daylight in the attic or water marks on the ceiling after a storm all mean act now. A fast emergency repair — tarping, replacing damaged tiles, sealing flashing — protects the whole home while a permanent fix is planned." },
+    { title: "How to prepare your home's plumbing for the rainy season", meta: "Maintenance — Jul 14, 2025",
+      body: "Clear gutters and drains, check outdoor taps and cleanouts, and make sure downpipes carry water away from the foundations. A pre-season inspection catches worn joints and slow drains while they're still cheap to fix." }
+  ];
+  document.querySelectorAll("[data-post]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var p = posts[parseInt(b.getAttribute("data-post"), 10)];
+      openInfo(p.title, "<p style='margin-bottom:12px'><strong>" + p.meta + "</strong></p><p>" + p.body + "</p>",
+        [{ label: "Book a free assessment", primary: true, fn: function(){ openEstimate(); } }]);
+    });
+  });
+  document.querySelectorAll("[data-open-journal]").forEach(function(b){
+    b.addEventListener("click", function(){
+      openInfo("Our Journal",
+        posts.map(function(p){ return "<p style='margin-bottom:12px'><strong>" + p.title + "</strong><br>" + p.meta + "</p>"; }).join(""),
+        [{ label: "Get a Free Estimate", primary: true, fn: function(){ openEstimate(); } }]);
+    });
+  });
+
+  /* footer info + social */
+  var infoPages = {
+    "404": "That page wandered off the roof. Head back home, or tell us what you need and we'll point you the right way.",
+    "Privacy Policy": "We only use the details you send us to arrange your estimate and carry out your project. We never sell your information, and you can ask us to delete it at any time via contact@roofora.com.",
+    "Changelog": "Roofora — Trusted Experts for Home Repairs. Roofing, FlowFix Plumbing and BrightSpark Solutions, with free assessments and a quick turnaround on every job."
+  };
+  document.querySelectorAll("[data-open-info]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = b.getAttribute("data-open-info");
+      openInfo(t, "<p>" + infoPages[t] + "</p>",
+        [{ label: "Get In Touch", primary: true, fn: function(){ openEstimate(); } }]);
+    });
+  });
+  document.querySelectorAll("[data-social]").forEach(function(b){
+    b.addEventListener("click", function(){
+      showToast("Find Roofora on " + b.getAttribute("data-social") + ".");
+    });
+  });
+
+  /* estimate form */
+  var form = document.getElementById("estimateForm");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = form.name.value.trim(), contact = form.contact.value.trim(),
+        service = form.service.value, message = form.message.value.trim();
+    var err = document.getElementById("estimateErr");
+    if (!name) { err.textContent = "Please add your name."; form.name.focus(); return; }
+    var okContact = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact) || contact.replace(/\D/g, "").length >= 7;
+    if (!okContact) { err.textContent = "Please add a valid phone number or email."; form.contact.focus(); return; }
+    err.textContent = "";
+    var summary = "Free estimate request — Roofora\nName: " + name + "\nContact: " + contact +
+      "\nService: " + service + (message ? "\nJob: " + message : "");
+    var box = document.getElementById("estimateSummary");
+    box.textContent = summary; box.style.display = "block";
+    document.getElementById("estimateActions").style.display = "flex";
+    document.getElementById("emailSummary").href =
+      "mailto:contact@roofora.com?subject=" + encodeURIComponent("Free estimate — " + service) +
+      "&body=" + encodeURIComponent(summary);
+    showToast("Thanks " + name.split(" ")[0] + " — your estimate request is ready to send.");
+    box.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+  });
+  document.getElementById("copySummary").addEventListener("click", function(){
+    var text = document.getElementById("estimateSummary").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ showToast("Summary copied."); },
+        function(){ showToast("Copy failed — select the summary text instead."); });
+    } else { showToast("Select the summary text to copy it."); }
+  });
+
+  /* newsletter */
+  document.getElementById("newsForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = document.getElementById("newsEmail").value.trim();
+    var msg = document.getElementById("newsMsg");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      msg.textContent = "Please enter a valid email address."; return;
+    }
+    msg.textContent = "You're subscribed — helpful tips for a safer, stronger home, coming your way.";
+    document.getElementById("newsEmail").value = "";
+    showToast("Subscribed to the Roofora newsletter.");
+  });
+})();
+</script>
+</body>
+</html>

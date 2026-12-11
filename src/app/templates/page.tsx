@@ -193,11 +193,12 @@ export default function TemplatesPage() {
             <Reveal>
               <h2>Roofing</h2>
               <p className="plain-p">
-                Three roofing templates — GreyForge, a documented build
+                Four roofing templates — GreyForge, a documented build
                 practice with a site archive and planning estimator;
                 Northbeam, roofing-led home services with financing and
-                maintenance plans; and Crest Roofing, roofing only, with
-                a 25-year workmanship warranty.
+                maintenance plans; Crest Roofing, roofing only, with
+                a 25-year workmanship warranty; and Roofora, friendly
+                home repairs led by roofing, with projects and a journal.
               </p>
             </Reveal>
             <Stagger className="card-grid">

@@ -1023,6 +1023,19 @@ export const pageMeta = {
     "words": 600,
     "source_file": "templates/halden-electric",
     "publication_priority": "Core"
+  },
+  "/templates/roofora": {
+    "page_type": "main",
+    "url_path": "/templates/roofora",
+    "canonical": "https://www.digitalfalconz.com/templates/roofora",
+    "seo_title": "Roofora — Roofing & Home Repairs Template | DigitalFalconz",
+    "title_chars": 58,
+    "meta_description": "A friendly home-repairs website template led by roofing: maintenance, replacement and emergency repair plus plumbing and electrical, projects, reviews, journal and free estimates.",
+    "description_chars": 179,
+    "h1": "Roofora — trusted experts for home repairs",
+    "words": 600,
+    "source_file": "templates/roofora",
+    "publication_priority": "Core"
   }
 };
 export const orgJsonLd = {
