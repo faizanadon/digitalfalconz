@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>GreyForge — Built With Proof</title>
+<style>
+@font-face{font-family:'Plex Condensed';src:url(/templates/greyforge/font-1.ttf) format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Plex Condensed';src:url(/templates/greyforge/font-2.ttf) format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Plex Condensed';src:url(/templates/greyforge/font-3.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Plex Sans';src:url(/templates/greyforge/font-4.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex Sans';src:url(/templates/greyforge/font-5.ttf) format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Plex Sans';src:url(/templates/greyforge/font-6.ttf) format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url(/templates/greyforge/font-7.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url(/templates/greyforge/font-8.ttf) format('truetype');font-weight:500;font-display:swap}
+*{box-sizing:border-box}
+:root{
+ --bg:#100f0d;--panel:#171512;--panel2:#1e1b16;--cream:#f3eee2;--muted:#c6bda9;--dim:#a89d88;
+ --orange:#f06428;--orange2:#ff8a4d;--line:#322d25;--pad:clamp(20px,4vw,56px);
+ --cond:'Plex Condensed',Arial Narrow,sans-serif;--sans:'Plex Sans',system-ui,sans-serif;--mono:'Plex Mono',ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+::selection{background:var(--orange);color:#140f0a}
+:focus-visible{outline:2px solid var(--orange2);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.label{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.label.orange{color:var(--orange2)}
+h1,h2,h3{font-family:var(--cond);text-transform:uppercase;margin:0;line-height:.94;font-weight:600}
+.lede{font-size:clamp(19px,2.1vw,28px);line-height:1.5;color:var(--muted);max-width:760px;margin:0}
+section{padding:clamp(72px,10vw,150px) var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:13px 22px;background:var(--orange);color:#171008;border:0;
+ font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--orange2)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid #5a5344}
+.btn.ghost:hover{border-color:var(--cream);background:rgba(243,238,226,.06)}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:28px;
+ padding:14px var(--pad);background:rgba(16,15,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.logo .gf{letter-spacing:0;width:34px;height:34px;background:var(--panel2);display:grid;place-items:center;font-family:var(--cond);font-weight:700;font-size:15px}
+.logo b{font-family:var(--cond);font-size:21px;letter-spacing:.06em;display:block;line-height:1}
+.logo span{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--muted)}
+nav.main{display:flex;gap:6px;margin:0 auto}
+nav.main a{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-decoration:none;color:var(--muted);padding:14px 12px;min-height:44px;display:flex;align-items:center}
+nav.main a:hover{color:var(--cream)}
+header .btn{min-height:48px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--cream);width:48px;height:48px;font-size:20px}
+.mobilemenu{display:none;position:fixed;inset:74px 0 auto 0;z-index:59;background:#14120f;border-bottom:1px solid var(--line);padding:10px var(--pad) 22px}
+.mobilemenu.open{display:block}
+.mobilemenu a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--cond);font-size:30px;text-transform:uppercase}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--orange);z-index:70;width:0}
+/* hero */
+.hero{height:230vh;padding:0;position:relative}
+.hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:#0d0c0a}
+.hero-photo{position:absolute;inset:0;opacity:calc(var(--p,0)*1);transform:scale(calc(1.12 - var(--p,0)*.12))}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:68% 50%;filter:brightness(.82) saturate(.92)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,10,.35),transparent 35%,transparent 55%,rgba(13,12,10,.78))}
+.hero-copy{position:absolute;left:clamp(20px,2vw,34px);bottom:clamp(34px,6vh,58px);z-index:3;transform-origin:0 100%;
+ transform:scale(calc(1 - var(--p,0)*.66))}
+.hero-copy .label{color:var(--orange2);margin-bottom:14px;font-size:12px;opacity:calc(1 - var(--p,0)*2.4)}
+.hero h1{font-size:clamp(50px,4.4vw,84px);letter-spacing:.005em;line-height:.98}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 .line>span{display:block;transform:translateY(112%);animation:rise .95s cubic-bezier(.2,.75,.2,1) forwards}
+.hero h1 .line:nth-child(2)>span{animation-delay:.14s}
+@keyframes rise{to{transform:none}}
+.hero-sub{font-size:15.5px;line-height:1.55;color:#e8e1d2;max-width:300px;margin:18px 0 22px;opacity:calc(1 - var(--p,0)*2.4)}
+.hero .btn{min-height:44px;padding:10px 16px;font-size:12px;opacity:calc(1 - var(--p,0)*2.4)}
+.hero-copy.gone{pointer-events:none}
+.hero-meta{position:absolute;top:104px;right:var(--pad);z-index:3;text-align:right;background:rgba(16,15,13,.55);backdrop-filter:blur(6px);
+ padding:18px 20px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;line-height:2;opacity:var(--p,0);transform:translateY(calc((1 - var(--p,0))*16px))}
+.hero-meta b{color:var(--orange2);font-weight:500}
+/* projects */
+.proof{padding-left:clamp(20px,17vw,330px)}
+.proof h2{font-size:clamp(46px,4.8vw,88px)}
+.proof .lede{margin-top:26px;font-size:16.5px;max-width:540px;line-height:1.65}
+.proof .label{margin-top:64px}
+.proj-list{margin-top:18px;border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:70px 1.3fr 1fr .7fr .7fr .8fr 60px;gap:18px;align-items:center;width:100%;text-align:left;
+ background:none;border:0;border-bottom:1px solid var(--line);color:var(--cream);padding:17px 6px;min-height:66px;transition:background .2s,padding .25s}
+.proj:hover{background:var(--panel);padding-left:18px}
+.proj .no{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.proj .name{font-family:var(--cond);font-size:clamp(22px,1.7vw,28px);font-weight:600;line-height:1}
+.proj .type{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.proj .meta{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.proj .year{font-family:var(--mono);color:var(--orange2);text-align:right}
+/* archive */
+.archive{padding-inline:0;padding-bottom:0}
+.archive .intro{padding:0 clamp(20px,2vw,34px)}
+.archive h2{font-size:clamp(46px,4.8vw,88px);margin:16px 0 22px}
+.archive .lede{font-size:16.5px;max-width:540px;line-height:1.65}
+.stack{margin-top:56px}
+.frame{position:sticky;top:0;height:100svh;overflow:hidden;background:#0d0c0a;clip-path:inset(17% 11% 17% 11%);transition:clip-path 1.15s cubic-bezier(.25,.7,.2,1)}
+.frame.in{clip-path:inset(0 0 0 0)}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.13);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.frame.in img{transform:scale(1.02)}
+.frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:90px clamp(20px,2vw,34px) max(28px,env(safe-area-inset-bottom,0px));
+ background:linear-gradient(transparent,rgba(10,9,8,.78));opacity:0;transform:translateY(14px);transition:opacity .7s ease .35s,transform .7s ease .35s}
+.frame.in figcaption{opacity:1;transform:none}
+.frame figcaption .label{font-size:12px;color:#f0e7d6}
+.frame figcaption .cap{font-family:var(--cond);font-size:23px;font-weight:600;text-transform:uppercase;line-height:1.1;margin-top:4px}
+figure{margin:0}
+/* site record */
+.record{background:var(--panel);border-block:1px solid var(--line)}
+.record-head{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+.record h2{font-size:clamp(48px,7vw,100px)}
+.record-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,72px);margin-top:54px;align-items:start}
+.drawing{border:1px solid var(--line);background:#12110e;padding:clamp(16px,3vw,36px)}
+.drawing svg{width:100%;height:auto;display:block}
+.stage-g{opacity:.12;transition:opacity .5s}
+.stage-g.on{opacity:1}
+.step-info .stepno{font-family:var(--mono);letter-spacing:.18em;color:var(--muted);font-size:13px}
+.step-info h3{font-size:clamp(44px,5vw,72px);margin:14px 0 16px}
+.step-info h3 em{font-style:normal;color:var(--orange2)}
+.step-info p{color:var(--muted);font-size:18px;line-height:1.6;min-height:86px}
+.step-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.step-btns button{min-height:56px;background:none;border:1px solid var(--line);color:var(--muted);font-family:var(--mono);
+ font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 6px;text-align:left}
+.step-btns button b{display:block;color:var(--cream);font-size:15px;margin-bottom:3px}
+.step-btns button[aria-pressed="true"]{border-color:var(--orange);color:var(--cream);background:rgba(232,90,36,.1)}
+.step-btns button[aria-pressed="true"] b{color:var(--orange2)}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;background:#0d0c0a}
+.marquee-track{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite}
+.marquee span{font-family:var(--cond);font-size:clamp(30px,4vw,52px);text-transform:uppercase;white-space:nowrap;padding-right:34px;color:var(--cream)}
+.marquee span i{font-style:normal;color:var(--orange)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* services */
+.services h2{font-size:clamp(64px,11vw,168px);letter-spacing:.04em}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px}
+.svc{background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.svc .ph{height:320px;overflow:hidden}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .ph img{transform:scale(1.05)}
+.svc-body{padding:28px;display:flex;flex-direction:column;gap:18px;flex:1}
+.svc-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.svc h3{font-size:clamp(36px,4vw,54px)}
+.svc .no{font-family:var(--mono);color:var(--orange2)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:9px 12px;color:var(--muted)}
+.svc .btn{align-self:flex-start;margin-top:auto}
+/* method */
+.method{background:var(--panel);border-block:1px solid var(--line)}
+.method h2{font-size:clamp(56px,8.5vw,128px);margin:18px 0 30px}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.gate{background:var(--panel);padding:32px 28px;min-height:230px}
+.gate .no{font-family:var(--mono);color:var(--orange2);font-size:13px;letter-spacing:.16em}
+.gate h3{font-size:38px;margin:44px 0 12px}
+.gate p{color:var(--muted);line-height:1.6;margin:0;font-size:16.5px}
+/* band */
+.band{background:var(--orange);color:#1a1108;padding:clamp(52px,7vw,90px) var(--pad);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.band h2{font-size:clamp(36px,5.4vw,76px);max-width:900px}
+.band .btn{background:#171008;color:var(--cream)}
+.band .btn:hover{background:#2a1c0e}
+/* estimator */
+.est-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,6vw,96px);align-items:start}
+.estimator h2{font-size:clamp(46px,6vw,88px);margin:18px 0 22px}
+.field{margin-top:34px}
+.field>.label{display:block;margin-bottom:14px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills button{min-height:50px;padding:12px 18px;background:none;border:1px solid #4a4436;color:var(--muted);
+ font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.pills button[aria-pressed="true"]{background:var(--cream);color:#171410;border-color:var(--cream)}
+input[type=range]{width:100%;accent-color:var(--orange);height:48px}
+.area-val{font-family:var(--cond);font-size:34px}
+.ticket{background:var(--panel);border:1px solid var(--line);padding:clamp(26px,4vw,44px);position:sticky;top:110px}
+.ticket .range{font-family:var(--cond);font-size:clamp(44px,5.6vw,80px);line-height:1.05;margin:18px 0 8px}
+.ticket .range small{font-size:.42em;color:var(--orange2);letter-spacing:.1em}
+.ticket-rows{border-top:1px solid var(--line);margin:26px 0}
+.ticket-rows div{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);
+ font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ticket-rows b{color:var(--cream);font-weight:500;text-align:right}
+.ticket p{color:var(--muted);line-height:1.65}
+.ticket .btn{width:100%;justify-content:center;margin-top:10px}
+/* materials */
+.materials{background:var(--panel);border-block:1px solid var(--line)}
+.mat-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,5vw,72px);margin-top:20px;align-items:start}
+.mat-feature{position:relative;height:min(72svh,680px);overflow:hidden;background:#0d0c0a}
+.mat-feature img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.mat-feature.zoom img{transform:scale(1.14)}
+.mat-overlay{position:absolute;left:0;right:0;bottom:0;padding:80px 28px 26px;background:linear-gradient(transparent,rgba(10,9,8,.86))}
+.mat-overlay h3{font-size:clamp(46px,6vw,84px)}
+.mat-overlay h3 em{font-style:normal;color:var(--orange2)}
+.mat-spec{display:flex;gap:44px;margin-top:16px;flex-wrap:wrap}
+.mat-spec div span{display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;color:var(--muted);margin-bottom:5px}
+.mat-spec div b{font-weight:500;font-size:17px}
+.materials h2{font-size:clamp(52px,7.5vw,110px);margin:16px 0 36px}
+.mat-row{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;width:100%;text-align:left;background:none;
+ border:0;border-top:1px solid var(--line);color:var(--cream);padding:22px 6px;min-height:78px}
+.mat-row:last-child{border-bottom:1px solid var(--line)}
+.mat-row .no{font-family:var(--mono);color:var(--muted)}
+.mat-row .nm{font-family:var(--cond);font-size:34px;text-transform:uppercase;line-height:1}
+.mat-row .sp{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--muted);text-align:right;text-transform:uppercase;line-height:1.8}
+.mat-row[aria-pressed="true"] .nm{color:var(--orange2)}
+.mat-row[aria-pressed="true"]{background:rgba(232,90,36,.07)}
+.mat-note{color:var(--muted);margin-top:20px;line-height:1.6}
+/* studio */
+.studio-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,90px);align-items:start}
+.studio h2{font-size:clamp(46px,6vw,88px);margin:18px 0 26px}
+.studio .ph{height:520px;overflow:hidden}
+.studio .ph img{width:100%;height:100%;object-fit:cover}
+.cms-list{margin-top:40px;border-top:1px solid var(--line)}
+.cms-list div{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:17px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cms-list span{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--orange2)}
+.cms-list b{font-weight:500;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
+.stat{background:var(--bg);padding:28px 24px}
+.stat .v{font-family:var(--cond);font-size:clamp(40px,4.6vw,64px);line-height:1}
+.stat .k{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:10px;line-height:1.7}
+.areas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.areas span{border:1px solid var(--line);padding:14px 18px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.areas b{color:var(--cream);font-weight:500}
+/* quotes + manifesto */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:50px}
+.quote{border:1px solid var(--line);background:var(--panel);padding:38px 34px}
+.quote p{font-family:var(--cond);font-size:clamp(30px,3.4vw,44px);line-height:1.15;text-transform:uppercase;margin:0 0 30px}
+.quote .who{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;color:var(--orange2);text-transform:uppercase}
+.manifesto{padding-block:clamp(90px,13vw,190px);text-align:left}
+.manifesto h2{font-size:clamp(54px,9.6vw,150px)}
+.manifesto h2 .alt{color:transparent;-webkit-text-stroke:2px var(--cream)}
+.manifesto h2 .org{color:var(--orange2)}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,6vw,90px);align-items:start}
+.faq h2{font-size:clamp(52px,7vw,104px)}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-item button{width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;color:var(--cream);
+ text-align:left;padding:26px 4px;min-height:76px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);text-transform:uppercase}
+.faq-item button span{color:var(--orange2);font-size:30px;transition:transform .3s;flex:none}
+.faq-item.open button span{transform:rotate(45deg)}
+.faq-a{display:none;color:var(--muted);line-height:1.7;font-size:17px;padding:0 4px 28px;max-width:640px}
+.faq-item.open .faq-a{display:block}
+/* cta + footer */
+.cta{text-align:left;border-top:1px solid var(--line)}
+.cta h2{font-size:clamp(64px,11vw,172px)}
+.cta .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+footer{border-top:1px solid var(--line);background:#0d0c0a;padding:64px var(--pad) 40px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+footer h3{font-size:30px;margin-bottom:18px}
+.foot-links a{display:flex;align-items:center;padding:6px 0;color:var(--muted);text-decoration:none;min-height:48px}
+.foot-links a:hover{color:var(--cream)}
+.foot-contact{font-family:var(--mono);font-size:13px;letter-spacing:.1em;line-height:2.2;color:var(--muted);text-transform:uppercase}
+.foot-contact a{color:var(--cream);text-decoration:none}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;border-top:1px solid var(--line);margin-top:52px;padding-top:24px;
+ font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.foot-bottom .live{color:var(--orange2)}
+/* dialog */
+dialog{background:var(--panel);color:var(--cream);border:1px solid #4a4436;padding:0;width:min(680px,calc(100vw - 32px));max-height:calc(100svh - 40px)}
+dialog::backdrop{background:rgba(5,5,4,.78);backdrop-filter:blur(4px)}
+.dlg-in{padding:clamp(24px,4vw,40px);overflow:auto;max-height:calc(100svh - 42px)}
+.dlg-in .ph{height:280px;overflow:hidden;margin:-8px -8px 24px}
+.dlg-in .ph img{width:100%;height:100%;object-fit:cover}
+.dlg-in h3{font-size:clamp(38px,5vw,56px);margin:12px 0 14px}
+.dlg-in p{color:var(--muted);line-height:1.65}
+.dlg-close{float:right;background:none;border:1px solid var(--line);color:var(--cream);width:48px;height:48px;font-size:20px}
+form label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+form input,form select,form textarea{width:100%;background:#100f0d;border:1px solid #4a4436;color:var(--cream);padding:14px;font:inherit;min-height:50px}
+form textarea{min-height:96px;resize:vertical}
+.form-err{color:#ff9a70;min-height:24px;margin-top:14px;line-height:1.5}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.summary{background:#100f0d;border:1px solid var(--line);padding:20px;white-space:pre-wrap;font-family:var(--mono);font-size:13.5px;line-height:1.8;color:var(--muted)}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);filter:blur(7px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1),filter .85s ease}
+.rv.in{opacity:1;transform:none;filter:none}
+.gate{transition:background .35s}
+.gate:hover{background:var(--panel2)}
+.gate:hover h3{color:var(--orange2)}
+.gate h3{transition:color .35s}
+.faq-item.open .faq-a{animation:faqIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (max-width:1020px){
+ nav.main{display:none}.burger{display:block}header .btn{display:none}
+ .proj{grid-template-columns:52px 1fr 64px;grid-template-rows:auto auto}
+ .proj .type{grid-column:2}.proj .meta{display:none}.proj .year{grid-row:1;grid-column:3}
+ .record-grid,.est-grid,.mat-grid,.studio-grid,.faq-grid{grid-template-columns:1fr}
+ .gates{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
+ .ticket{position:static}.foot-grid{grid-template-columns:1fr 1fr}
+ .hero-meta{top:92px;font-size:12.5px;padding:12px 14px;line-height:1.9}
+}
+@media (max-width:640px){
+ .svc-grid,.quotes,.gates{grid-template-columns:1fr}
+ .hero-photo{opacity:calc(.34 + var(--p,0)*.66)}
+ .hero h1{font-size:11.4vw}.hero-sub{font-size:15px;max-width:290px}
+ .proof{padding-left:var(--pad)}
+ .frame{height:100svh;clip-path:inset(12% 6% 12% 6%)}.svc .ph{height:240px}.studio .ph{height:360px}
+ .mat-feature{height:58svh}.step-btns{grid-template-columns:1fr 1fr}
+ .mat-row{grid-template-columns:42px 1fr}.mat-row .sp{display:none}
+ .foot-grid{grid-template-columns:1fr}
+ .gate{min-height:0}.gate h3{margin-top:26px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}
+ .marquee-track{animation:none}.hero{height:100svh}.hero-photo{opacity:.6;transform:none}
+ .hero-copy{transform:none}.hero-meta{opacity:1;transform:none}
+ .hero h1 .line>span{transform:none;animation:none}.hero-sub,.hero .btn,.hero-copy .label{opacity:1}
+ .frame{clip-path:none}.frame img{transform:none}.frame figcaption{opacity:1;transform:none}
+ .rv{filter:none}
+ *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header>
+ <a class="logo" href="#top" aria-label="GreyForge home"><span class="gf">GF</span><span><b>GREYFORGE</b><span>BUILD SYSTEM</span></span></a>
+ <nav class="main" aria-label="Main">
+  <a href="#projects">PROJECTS</a><a href="#services">SERVICES</a><a href="#process">PROCESS</a><a href="#areas">AREAS</a><a href="#studio">STUDIO</a>
+ </nav>
+ <button class="btn" data-estimate>Request estimate <span aria-hidden="true">→</span></button>
+ <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+</header>
+<div class="mobilemenu" id="mobilemenu">
+ <a href="#projects">Projects <span>→</span></a><a href="#services">Services <span>→</span></a>
+ <a href="#process">Process <span>→</span></a><a href="#areas">Areas <span>→</span></a><a href="#studio">Studio <span>→</span></a>
+ <a href="tel:+38670377466">Call <span>→</span></a>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" id="hero" aria-label="GreyForge introduction">
+ <div class="hero-sticky">
+  <div class="hero-photo"><img src="/templates/greyforge/img-01.jpg" alt="Woman in a hard hat holding a tablet in profile among scaffold poles, backlit by low sun"></div>
+  <div class="hero-meta">PROJECT / <b>017</b><br>STRUCTURE / TIMBER + STEEL<br>SITE / LJUBLJANA<br>STATUS / <b>ACTIVE</b></div>
+  <div class="hero-copy">
+   <div class="label">GreyForge</div>
+   <h1><span class="line"><span>We build what</span></span><span class="line"><span>lasts.</span></span></h1>
+   <p class="hero-sub">Construction, renovation and design-build from first drawing to handover.</p>
+   <button class="btn" data-estimate>Start estimate <span aria-hidden="true">→</span></button>
+  </div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="proof" id="projects">
+ <h2 class="rv">Proof is in<br>the build.</h2>
+ <p class="lede rv">GreyForge is a documented build practice. Drawings, materials, structure and handover stay visible, so a custom home, renovation or commercial fit-out can be priced, sequenced and inspected without theatre.</p>
+ <div class="label rv">Projects</div>
+ <div class="proj-list" id="projList"></div>
+</section>
+
+<!-- ARCHIVE -->
+<section class="archive" id="archive">
+ <div class="intro">
+  <div class="label rv">Site archive</div>
+  <h2 class="rv">Frame by frame.</h2>
+  <p class="lede rv">A build is a sequence, not a moodboard. Scaffold, timber, crane windows, envelope and interior light are logged as they happened, so the archive can be inspected, not decorated.</p>
+ </div>
+ <div class="stack" id="stack"></div>
+</section>
+
+<!-- SITE RECORD -->
+<section class="record" id="record">
+ <div class="record-head">
+  <div><div class="label rv">Site record</div><h2 class="rv" style="margin-top:16px">Site. Structure.<br>Handover.</h2></div>
+  <p class="lede rv" style="max-width:440px;font-size:19px">Scroll or tap a frame: the image advances and the record stays readable. Structure first, finish last.</p>
+ </div>
+ <div class="record-grid">
+  <div class="drawing" aria-hidden="true">
+   <svg viewBox="0 0 720 460" fill="none" stroke="#c6bda9" stroke-width="2">
+    <g class="stage-g" data-stage="0" stroke="#5a5344">
+     <path d="M60 420H660M60 340H660M60 260H660M60 180H660M60 100H660"/>
+     <path d="M120 440V60M240 440V60M360 440V60M480 440V60M600 440V60"/>
+     <circle cx="360" cy="260" r="90" stroke="#e85a24"/><path d="M60 420L660 100" stroke="#e85a24" stroke-dasharray="6 8"/>
+    </g>
+    <g class="stage-g" data-stage="1"><path d="M140 420H580M170 420V380H550V420M170 400H550" stroke="#f3eee2" stroke-width="4"/><path d="M210 380V420M310 380V420M410 380V420M510 380V420"/></g>
+    <g class="stage-g" data-stage="2" stroke="#f3eee2">
+     <path d="M180 380V190L360 100L540 190V380" stroke-width="4"/>
+     <path d="M180 280H540M270 380V145M360 380V100M450 380V145M180 190L540 380M540 190L180 380" stroke="#a89d88"/>
+    </g>
+    <g class="stage-g" data-stage="3">
+     <path d="M160 190L360 88L560 190" stroke="#e85a24" stroke-width="6"/>
+     <path d="M180 190H540V380H180Z" fill="rgba(232,90,36,.08)" stroke="#f3eee2" stroke-width="3"/>
+     <path d="M215 230H320V330H215ZM400 230H505V330H400Z" stroke="#f3eee2"/>
+    </g>
+    <g class="stage-g" data-stage="4" stroke="#c6bda9">
+     <path d="M215 230H320V330H215ZM400 230H505V330H400Z"/>
+     <path d="M215 280H320M267 230V330M400 280H505M452 230V330"/>
+     <path d="M180 355H540M200 380V355M260 380V355M320 380V355M380 380V355M440 380V355M500 380V355"/>
+    </g>
+    <g class="stage-g" data-stage="5">
+     <path d="M160 190L360 88L560 190" stroke="#f3eee2" stroke-width="6"/>
+     <path d="M180 190H540V380H180Z" fill="rgba(243,238,226,.06)" stroke="#f3eee2" stroke-width="3"/>
+     <rect x="330" y="285" width="60" height="95" fill="#e85a24" stroke="none"/>
+     <circle cx="592" cy="92" r="26" stroke="#ff7a3c" stroke-width="3"/>
+     <path d="M100 420H640" stroke="#f3eee2" stroke-width="3"/>
+    </g>
+   </svg>
+  </div>
+  <div class="step-info">
+   <div class="stepno" id="stepNo">STEP 01 / 06</div>
+   <h3 id="stepName">Grid<em>_</em></h3>
+   <p id="stepDesc"></p>
+   <div class="step-btns" id="stepBtns"></div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+ <div class="label rv">What we build</div>
+ <h2 class="rv">Services</h2>
+ <div class="svc-grid" id="svcGrid"></div>
+</section>
+
+<!-- PROCESS -->
+<section class="method" id="process">
+ <div class="label rv">Process</div>
+ <h2 class="rv">The method</h2>
+ <p class="lede rv">Six gates from first drawing to handover. Each one has a record: what was decided, what was built, and what still needs a signature.</p>
+ <div class="gates" id="gates"></div>
+</section>
+
+<div class="band">
+ <h2 class="rv">Planning range ready. Start a project with a drawing, not a guess.</h2>
+ <a class="btn" href="#estimator">Plan your build <span aria-hidden="true">→</span></a>
+</div>
+
+<!-- ESTIMATOR -->
+<section class="estimator" id="estimator">
+ <div class="est-grid">
+  <div>
+   <div class="label rv">Planning range</div>
+   <h2 class="rv">Not a quote.<br>A first number.</h2>
+   <p class="lede rv" style="font-size:19px">Set the project type, area and finish. The range moves with your inputs — final pricing still requires drawings, site access and a written estimate.</p>
+   <div class="field rv"><span class="label" id="typeLabel">Project type</span>
+    <div class="pills" id="typePills" role="group" aria-labelledby="typeLabel"></div></div>
+   <div class="field rv"><span class="label">Area / <span class="area-val" id="areaVal">180</span> m²</span>
+    <input type="range" id="area" min="30" max="600" step="10" value="180" aria-label="Project area in square metres"></div>
+   <div class="field rv"><span class="label" id="finishLabel">Finish</span>
+    <div class="pills" id="finishPills" role="group" aria-labelledby="finishLabel"></div></div>
+  </div>
+  <div class="ticket" aria-live="polite">
+   <div class="label">Planning range <span style="color:var(--orange2)">EUR</span></div>
+   <div class="range" id="rangeOut"></div>
+   <div class="ticket-rows">
+    <div><span>Project</span><b id="tType"></b></div>
+    <div><span>Area</span><b id="tArea"></b></div>
+    <div><span>Finish</span><b id="tFinish"></b></div>
+    <div><span>Per m²</span><b id="tRate"></b></div>
+   </div>
+   <p>Final pricing requires drawings, site access and a written estimate. Send the brief to <a href="mailto:info@ramictech.dev">info@ramictech.dev</a>.</p>
+   <button class="btn" data-estimate>Request estimate <span aria-hidden="true">→</span></button>
+  </div>
+ </div>
+</section>
+
+<!-- MATERIALS -->
+<section class="materials" id="materials">
+ <div class="mat-grid">
+  <div class="mat-feature rv" id="matFeature">
+   <img id="matImg" src="/templates/greyforge/img-02.jpg" alt="White oak joinery and beams in a finished interior">
+   <div class="mat-overlay">
+    <div class="label" id="matCount">MAT 03 / 05</div>
+    <h3 id="matName">White Oak<em>_</em></h3>
+    <div class="mat-spec">
+     <div><span>APPLICATION</span><b id="matApp">Interior Joinery</b></div>
+     <div><span>FINISH</span><b id="matFin">Natural Oil</b></div>
+    </div>
+   </div>
+  </div>
+  <div>
+   <div class="label rv">Specified, not substituted</div>
+   <h2 class="rv">Material<br>index</h2>
+   <div id="matList"></div>
+   <p class="mat-note">Tap a material to inspect it. Image crop tightens as the bay becomes active.</p>
+  </div>
+ </div>
+</section>
+
+<div class="band">
+ <h2 class="rv">Questions after the method. Talk to GreyForge before the site opens.</h2>
+ <button class="btn" data-estimate>Talk to GreyForge <span aria-hidden="true">→</span></button>
+</div>
+
+<!-- STUDIO -->
+<section class="studio" id="studio">
+ <div class="studio-grid">
+  <div>
+   <div class="label rv">GreyForge</div>
+   <h2 class="rv">A lead-generation template, not a brochure.</h2>
+   <p class="lede rv" style="font-size:19px">Projects, services, service-area SEO pages, case studies, team, testimonials, journal, FAQ, financing and a planning estimator ship with the template. The homepage is the film. The rest of the site is the contracting system.</p>
+   <div class="cms-list rv" id="cmsList"></div>
+   <div class="areas rv" id="areas">
+    <span><b>Ljubljana</b> — Ridge House · Span Hall</span>
+    <span><b>Bled</b> — Stone renovation</span>
+    <span>Service-area pages included</span>
+   </div>
+  </div>
+  <div class="ph rv"><img src="/templates/greyforge/img-03.jpg" alt="Build team reviewing drawings together on site" loading="lazy"></div>
+ </div>
+ <div class="stats rv">
+  <div class="stat"><div class="v" data-count="18">18</div><div class="k">Proof — sample years</div></div>
+  <div class="stat"><div class="v" data-count="3" data-pad="2">03</div><div class="k">Sample projects</div></div>
+  <div class="stat"><div class="v">CMS</div><div class="k">Fields included</div></div>
+  <div class="stat"><div class="v">DEMO</div><div class="k">Replace in CMS</div></div>
+ </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="voices" style="padding-top:0">
+ <div class="label rv">From the build</div>
+ <div class="quotes">
+  <div class="quote rv"><p>“From estimate through handover, we always knew what happened next.”</p><div class="who">Ridge House / Ljubljana</div></div>
+  <div class="quote rv"><p>“The renovation sequence was visible. Structure, interior, complete. No surprises.”</p><div class="who">Stone / 04 / Bled</div></div>
+ </div>
+</section>
+
+<section class="manifesto">
+ <h2 class="rv">Good buildings<br><span class="alt">don’t happen</span><br>by accident.<br><span class="org">They’re engineered.</span></h2>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" style="padding-top:0">
+ <div class="faq-grid">
+  <div><div class="label rv">Questions</div><h2 class="rv" style="margin-top:16px">Before<br>the site<br>opens</h2></div>
+  <div id="faqList"></div>
+ </div>
+</section>
+
+<section class="cta">
+ <h2 class="rv">Ready to<br>build it right?</h2>
+ <div class="row">
+  <button class="btn" data-estimate>Request estimate <span aria-hidden="true">→</span></button>
+  <a class="btn ghost" href="#projects">View projects <span aria-hidden="true">→</span></a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="foot-grid">
+  <div>
+   <a class="logo" href="#top"><span class="gf">GF</span><span><b>GREYFORGE</b><span>BUILD SYSTEM</span></span></a>
+   <h3 style="margin-top:34px">Built without shortcuts.</h3>
+   <button class="btn" data-estimate>Request estimate</button>
+  </div>
+  <div class="foot-links">
+   <div class="label" style="margin-bottom:12px">Site</div>
+   <a href="#projects">Projects</a><a href="#services">Services</a><a href="#areas">Areas</a>
+   <a href="#studio">About</a><a href="#voices">Journal</a><a href="#faq">Contact</a>
+  </div>
+  <div class="foot-links">
+   <div class="label" style="margin-bottom:12px">Build</div>
+   <a href="#archive">Site archive</a><a href="#record">Site record</a><a href="#process">The method</a>
+   <a href="#estimator">Planning range</a><a href="#materials">Material index</a>
+  </div>
+  <div class="foot-contact">
+   Phone <a href="tel:+38670377466">+386 70 377 466</a><br>
+   Email / <a href="mailto:info@ramictech.dev">info@ramictech.dev</a><br>
+   Hours by appointment
+  </div>
+ </div>
+ <div class="foot-bottom">
+  <span>Copyright 2026 GreyForge</span>
+  <span class="live">● Structure active</span>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg-in" id="dlgIn"></div></dialog>
+
+<script>
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* data */
+var PROJECTS=[
+ {no:'017',name:'Ridge House',type:'Custom Residence',size:'4,860 sq ft',time:'14 months',place:'Ljubljana',year:'2026',img:'/templates/greyforge/img-04.jpg',alt:'Glass and timber custom residence at dusk',desc:'A timber + steel custom residence in Ljubljana, documented from grid to handover. Structure, envelope and interior light logged frame by frame in the site archive.'},
+ {no:'008',name:'Stone',type:'Full Renovation',size:'3,200 sq ft',time:'08 months',place:'Bled',year:'2026',img:'/templates/greyforge/img-05.jpg',alt:'Renovated stone house with climbing greenery in Bled',desc:'A full renovation of existing stone fabric in Bled. The sequence stayed visible — structure, interior, complete — with no surprises at handover.'},
+ {no:'021',name:'Span Hall',type:'Commercial',size:'9,400 sq ft',time:'11 months',place:'Ljubljana',year:'2025',img:'/templates/greyforge/img-06.jpg',alt:'Long-span steel frame commercial hall under construction',desc:'A long-span commercial frame in Ljubljana: HEB steel, crane windows and envelope sequenced so the fit-out could start on a known date.'}
+];
+var FRAMES=[
+ {k:'Site',cap:'Frame set',img:'/templates/greyforge/img-07.jpg',alt:'Timber foundation grid on posts with two builders at work in a rural valley'},
+ {k:'Commercial',cap:'Crane window',img:'/templates/greyforge/img-08.jpg',alt:'Builder in a blue hard hat drilling a timber roof frame from scaffolding'},
+ {k:'Envelope',cap:'Envelope',img:'/templates/greyforge/img-09.jpg',alt:'Builder in a yellow hard hat fitting a golden roller shutter in late sunlight'},
+ {k:'Joinery oak',cap:'Timber grain',img:'/templates/greyforge/img-10.jpg',alt:'Builder in a hi-vis vest hammering a timber roof frame against a blue sky'},
+ {k:'Finish light',cap:'Concrete interior',img:'/templates/greyforge/img-11.jpg',alt:'Board-formed concrete interior with raking light'},
+ {k:'Complete',cap:'Handover light',img:'/templates/greyforge/img-12.jpg',alt:'Finished house exterior glowing at dusk'}
+];
+var STEPS=[
+ {name:'Grid',desc:'The drawing becomes a grid on the ground. Every later record — foundation, frame, envelope — is measured against this first set-out.'},
+ {name:'Foundation',desc:'Concrete is poured, cured and inspected against the grid. What is buried is documented before it is covered.'},
+ {name:'Structural frame',desc:'Timber and steel go up in sequence. Crane windows, connections and tolerances are logged as the frame is set.'},
+ {name:'Envelope',desc:'Roof, walls and openings close the building. The envelope is checked before interior work begins, not after.'},
+ {name:'Material',desc:'Concrete, steel, white oak, stone and glass are specified, sampled and installed to the material index — not substituted on site.'},
+ {name:'Built',desc:'Handover with documentation, keys and warranty language you define. The record stays readable after the site closes.'}
+];
+var SERVICES=[
+ {no:'01',name:'Custom Homes',type:'Custom Home',img:'/templates/greyforge/img-13.jpg',alt:'Custom home with pool and terraces',tags:['Planning','Preconstruction','Build','Handover']},
+ {no:'02',name:'Renovation',type:'Renovation',img:'/templates/greyforge/img-14.jpg',alt:'Workers renovating a bright interior',tags:['Structural Work','Interiors','Extensions','Full Remodel']},
+ {no:'03',name:'Commercial',type:'Commercial',img:'/templates/greyforge/img-15.jpg',alt:'Finished commercial office interior',tags:['Fit-Out','Hospitality','Retail','Office']},
+ {no:'04',name:'Roofing',type:'Roofing',img:'/templates/greyforge/img-16.jpg',alt:'Roofer laying terracotta roof tiles',tags:['Inspection','Replacement','Repair','Storm Restoration']}
+];
+var GATES=[
+ ['Consult','Scope, site and what can be proven before a number is named.'],
+ ['Estimate','Planning range, then proposal after review. Not a fake instant price.'],
+ ['Plan','Drawings, permits, sequence. Paper never lags the site.'],
+ ['Build','Site, foundation, structure, envelope, interior.'],
+ ['Inspect','Logged inspections. Open remaining items.'],
+ ['Handover','Documentation, keys, warranty language you define.']
+];
+var MATERIALS=[
+ {name:'Concrete',app:'Foundation / Structure',fin:'C30 / Board Form',img:'/templates/greyforge/img-17.jpg',alt:'Board-formed concrete wall texture'},
+ {name:'Steel',app:'Long Span / Frame',fin:'HEB300 / Galv',img:'/templates/greyforge/img-18.jpg',alt:'Galvanised steel frame structure'},
+ {name:'White Oak',app:'Interior Joinery',fin:'Natural Oil',img:'/templates/greyforge/img-02.jpg',alt:'White oak joinery and beams in a finished interior'},
+ {name:'Stone',app:'Envelope / Landscape',fin:'Sawn / Honed',img:'/templates/greyforge/img-19.jpg',alt:'Sawn stone cladding on a house wall'},
+ {name:'Glass',app:'Openings / Facade',fin:'Triple / Low-E',img:'/templates/greyforge/img-20.jpg',alt:'Glass facade of a modern building'}
+];
+var CMS=[['CMS','Projects + case studies'],['CMS','Services'],['SEO','Service area pages'],['CMS','Team + testimonials'],['CMS','Journal + FAQ'],['Convert','Financing'],['Leads','Estimate + cost range'],['Contact','info@ramictech.dev']];
+var FAQS=[
+ ['How does pricing work?','Start with the planning range above — a first number, not a quote. After a consult and drawing review, the range becomes a written proposal. Final pricing requires drawings, site access and a written estimate; nothing is priced by theatre.'],
+ ['How long does a custom home take?','It depends on scope and sequence, and the programme is named before the site opens. As a reference from the archive: Ridge House, a 4,860 sq ft custom residence in Ljubljana, ran 14 months from first drawing to handover.'],
+ ['What happens after handover?','You receive the documentation, the keys, and warranty language you define. Inspections are logged and any remaining items stay open on the record until they are signed off — the build stays inspectable after completion.']
+];
+
+/* render */
+$('#projList').innerHTML=PROJECTS.map(function(p,i){
+ return '<button class="proj" data-proj="'+i+'"><span class="no">'+p.no+'</span><span class="name">'+p.name+'</span>'+
+ '<span class="type">'+p.type+'</span><span class="meta">'+p.size+'</span><span class="meta">'+p.time+'</span>'+
+ '<span class="meta">'+p.place+'</span><span class="year">'+p.year+'</span></button>'}).join('');
+
+$('#stack').innerHTML=FRAMES.map(function(f){
+ return '<figure class="frame"><img src="'+f.img+'" alt="'+f.alt+'" loading="lazy">'+
+ '<figcaption><div class="label">'+f.k+'</div><div class="cap">'+f.cap+'</div></figcaption></figure>'}).join('');
+
+$('#stepBtns').innerHTML=STEPS.map(function(s,i){
+ return '<button data-step="'+i+'" aria-pressed="'+(i===0)+'"><b>0'+(i+1)+'</b>'+s.name+'</button>'}).join('');
+
+var mqTxt='Custom Homes <i>·</i> Renovation <i>·</i> Design Build <i>·</i> Commercial <i>·</i> GreyForge <i>·</i> ';
+$('#mq').innerHTML='<span>'+mqTxt.repeat(3)+'</span><span>'+mqTxt.repeat(3)+'</span>';
+
+$('#svcGrid').innerHTML=SERVICES.map(function(s){
+ return '<article class="svc"><div class="ph"><img src="'+s.img+'" alt="'+s.alt+'" loading="lazy"></div><div class="svc-body">'+
+ '<div class="svc-top"><h3>'+s.name+'</h3><span class="no">'+s.no+'</span></div>'+
+ '<div class="tags">'+s.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>'+
+ '<button class="btn ghost" data-service="'+s.type+'">View service →</button></div></article>'}).join('');
+
+$('#gates').innerHTML=GATES.map(function(g,i){
+ return '<div class="gate rv"><div class="no">GATE 0'+(i+1)+' / 06</div><h3>'+g[0]+'</h3><p>'+g[1]+'</p></div>'}).join('');
+
+$('#matList').innerHTML=MATERIALS.map(function(m,i){
+ return '<button class="mat-row" data-mat="'+i+'" aria-pressed="'+(i===2)+'"><span class="no">0'+(i+1)+'</span>'+
+ '<span class="nm">'+m.name+'</span><span class="sp">'+m.app+'<br>'+m.fin+'</span></button>'}).join('');
+
+$('#cmsList').innerHTML=CMS.map(function(c){return '<div><span>'+c[0].toUpperCase()+'</span><b>'+c[1]+'</b></div>'}).join('');
+
+$('#faqList').innerHTML=FAQS.map(function(f,i){
+ return '<div class="faq-item'+(i===0?' open':'')+'"><button aria-expanded="'+(i===0)+'">'+f[0]+'<span>+</span></button>'+
+ '<div class="faq-a">'+f[1]+'</div></div>'}).join('');
+
+/* hero scroll + progress */
+var hero=$('#hero'),tick=false;
+function onScroll(){
+ var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ $('#progress').style.width=(h>0?y/h*100:0)+'%';
+ if(!reduced){
+  var r=hero.getBoundingClientRect(),total=hero.offsetHeight-innerHeight;
+  var p=Math.min(1,Math.max(0,-r.top/total));
+  hero.style.setProperty('--p',p.toFixed(3));
+  $('.hero-copy').classList.toggle('gone',p>.45);
+ }
+ tick=false;
+}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+$$('.rv').forEach(function(el,i){el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el)});
+var fio=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(e.isIntersecting)e.target.classList.add('in');else if(e.boundingClientRect.top>0)e.target.classList.remove('in');
+})},{threshold:.35});
+$$('.frame').forEach(function(el){fio.observe(el)});
+
+/* mobile menu */
+var burger=$('#burger'),menu=$('#mobilemenu');
+burger.addEventListener('click',function(){
+ var open=menu.classList.toggle('open');
+ burger.setAttribute('aria-expanded',open);burger.textContent=open?'✕':'☰';
+});
+$$('a',menu).forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.textContent='☰';burger.setAttribute('aria-expanded','false')})});
+
+/* site record stepper */
+function setStep(i){
+ $$('#stepBtns button').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});
+ $$('.stage-g').forEach(function(g,j){g.classList.toggle('on',j<=i)});
+ $('#stepNo').textContent='STEP 0'+(i+1)+' / 06';
+ $('#stepName').innerHTML=STEPS[i].name+'<em>_</em>';
+ $('#stepDesc').textContent=STEPS[i].desc;
+}
+$('#stepBtns').addEventListener('click',function(e){
+ var b=e.target.closest('[data-step]');if(b)setStep(+b.dataset.step);
+});
+setStep(0);
+
+/* estimator */
+var RATES={'Custom Home':[2128.72,3063.28],'Renovation':[1440,2080],'Commercial':[1640,2380],'Roofing':[185,285]};
+var FINISH={'Standard':1,'Specified':1.18,'Exposed structure':1.32};
+var est={type:'Custom Home',area:180,finish:'Standard'};
+function fmt(n){return (Math.round(n/10)*10).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function pills(el,keys,cur,fn){
+ el.innerHTML=keys.map(function(k){return '<button aria-pressed="'+(k===cur)+'" data-v="'+k+'">'+k+'</button>'}).join('');
+ el.onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;fn(b.dataset.v);
+  $$('button',el).forEach(function(x){x.setAttribute('aria-pressed',x===b)});calc()};
+}
+pills($('#typePills'),Object.keys(RATES),est.type,function(v){est.type=v});
+pills($('#finishPills'),Object.keys(FINISH),est.finish,function(v){est.finish=v});
+$('#area').addEventListener('input',function(){est.area=+this.value;$('#areaVal').textContent=est.area;calc()});
+function range(){var r=RATES[est.type],m=FINISH[est.finish];return [r[0]*m*est.area,r[1]*m*est.area]}
+var shownRange=null,rangeAnim=null;
+function calc(){
+ var rg=range();
+ if(shownRange&&!reduced){
+  var from=shownRange.slice(),t0=performance.now();
+  cancelAnimationFrame(rangeAnim);
+  (function step(t){var p=Math.min(1,(t-t0)/480),e=1-Math.pow(1-p,3);
+   var a=from[0]+(rg[0]-from[0])*e,b=from[1]+(rg[1]-from[1])*e;
+   $('#rangeOut').innerHTML='<small>EUR</small> '+fmt(a)+'<br>— '+fmt(b);
+   if(p<1)rangeAnim=requestAnimationFrame(step)})(t0);
+ }else{
+  $('#rangeOut').innerHTML='<small>EUR</small> '+fmt(rg[0])+'<br>— '+fmt(rg[1]);
+ }
+ shownRange=rg;
+ $('#tType').textContent=est.type;$('#tArea').textContent=est.area+' m²';
+ $('#tFinish').textContent=est.finish;
+ $('#tRate').textContent='€ '+fmt(rg[0]/est.area)+' – '+fmt(rg[1]/est.area);
+}
+calc();
+
+/* materials */
+function setMat(i){
+ var m=MATERIALS[i],img=$('#matImg'),feat=$('#matFeature');
+ $$('#matList .mat-row').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});
+ img.style.opacity=0;
+ setTimeout(function(){img.src=m.img;img.alt=m.alt;img.onload=function(){img.style.opacity=1};setTimeout(function(){img.style.opacity=1},350)},reduced?0:180);
+ feat.classList.remove('zoom');void feat.offsetWidth;feat.classList.add('zoom');
+ $('#matCount').textContent='MAT 0'+(i+1)+' / 05';
+ $('#matName').innerHTML=m.name+'<em>_</em>';
+ $('#matApp').textContent=m.app;$('#matFin').textContent=m.fin;
+}
+$('#matList').addEventListener('click',function(e){
+ var b=e.target.closest('[data-mat]');if(b)setMat(+b.dataset.mat);
+});
+
+/* faq */
+$('#faqList').addEventListener('click',function(e){
+ var b=e.target.closest('.faq-item button');if(!b)return;
+ var item=b.parentElement,was=item.classList.contains('open');
+ $$('.faq-item').forEach(function(x){x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});
+ if(!was){item.classList.add('open');b.setAttribute('aria-expanded','true')}
+});
+
+/* counters */
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(!e.isIntersecting)return;cio.unobserve(e.target);
+ var el=e.target,end=+el.dataset.count,pad=+(el.dataset.pad||0);
+ if(reduced){el.textContent=pad?String(end).padStart(pad,'0'):end;return}
+ var t0=performance.now();
+ (function step(t){var p=Math.min(1,(t-t0)/1100),v=Math.round(end*p);
+  el.textContent=pad?String(v).padStart(pad,'0'):v;
+  if(p<1)requestAnimationFrame(step)})(t0);
+})},{threshold:.5});
+$$('[data-count]').forEach(function(el){cio.observe(el)});
+
+/* dialog */
+var dlg=$('#dlg'),dlgIn=$('#dlgIn'),lastFocus=null;
+function openDlg(html){
+ lastFocus=document.activeElement;dlgIn.innerHTML=html;
+ if(!dlg.open)dlg.showModal();
+ var c=$('.dlg-close',dlgIn);if(c)c.focus();
+}
+function closeDlg(){dlg.close();if(lastFocus)lastFocus.focus()}
+dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg()});
+dlgIn.addEventListener('click',function(e){if(e.target.closest('.dlg-close'))closeDlg()});
+
+function projectDlg(p){
+ openDlg('<button class="dlg-close" aria-label="Close">✕</button>'+
+ '<div class="ph"><img src="'+p.img+'" alt="'+p.alt+'"></div>'+
+ '<div class="label">Project '+p.no+' — '+p.place+'</div><h3 id="dlgTitle">'+p.name+'</h3><p>'+p.desc+'</p>'+
+ '<div class="ticket-rows"><div><span>Type</span><b>'+p.type+'</b></div><div><span>Size</span><b>'+p.size+'</b></div>'+
+ '<div><span>Programme</span><b>'+p.time+'</b></div><div><span>Year</span><b>'+p.year+'</b></div></div>'+
+ '<div class="dlg-actions"><button class="btn" id="dlgEst">Start a project like this →</button></div>');
+ $('#dlgEst').addEventListener('click',function(){
+  est.type=p.type==='Full Renovation'?'Renovation':(p.type==='Commercial'?'Commercial':'Custom Home');
+  syncPills();calc();estimateDlg();
+ });
+}
+$('#projList').addEventListener('click',function(e){
+ var b=e.target.closest('[data-proj]');if(b)projectDlg(PROJECTS[+b.dataset.proj]);
+});
+function syncPills(){
+ $$('#typePills button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===est.type)});
+ $$('#finishPills button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===est.finish)});
+}
+
+function estimateDlg(){
+ var rg=range();
+ openDlg('<button class="dlg-close" aria-label="Close">✕</button>'+
+ '<div class="label">Request estimate</div><h3 id="dlgTitle">Start with a drawing,<br>not a guess.</h3>'+
+ '<p>Planning range for your current inputs: <b style="color:var(--cream)">EUR '+fmt(rg[0])+' — '+fmt(rg[1])+'</b> ('+est.type+', '+est.area+' m², '+est.finish+'). Send the brief and GreyForge replies with next steps.</p>'+
+ '<form id="estForm" novalidate>'+
+ '<label for="fName">Name</label><input id="fName" autocomplete="name" placeholder="Your name">'+
+ '<label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com">'+
+ '<label for="fType">Project type</label><select id="fType">'+Object.keys(RATES).map(function(t){
+   return '<option'+(t===est.type?' selected':'')+'>'+t+'</option>'}).join('')+'</select>'+
+ '<label for="fMsg">The brief</label><textarea id="fMsg" placeholder="Site, scope, drawings you already have, target dates…"></textarea>'+
+ '<div class="form-err" id="formErr" role="alert"></div>'+
+ '<div class="dlg-actions"><button class="btn" type="submit">Prepare request →</button>'+
+ '<a class="btn ghost" href="tel:+38670377466">Call +386 70 377 466</a></div></form>');
+ $('#estForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#fName').value.trim(),email=$('#fEmail').value.trim(),
+      type=$('#fType').value,msg=$('#fMsg').value.trim(),err=$('#formErr');
+  if(!name){err.textContent='Add your name so the reply can be addressed to you.';$('#fName').focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='That email does not look complete — check it and try again.';$('#fEmail').focus();return}
+  if(msg.length<10){err.textContent='Give the brief a line or two — site, scope or drawings you have.';$('#fMsg').focus();return}
+  est.type=type;syncPills();calc();var r2=range();
+  var summary='GREYFORGE — ESTIMATE REQUEST\nName: '+name+'\nEmail: '+email+'\nProject: '+type+
+   '\nArea: '+est.area+' m² · Finish: '+est.finish+
+   '\nPlanning range: EUR '+fmt(r2[0])+' — '+fmt(r2[1])+'\nBrief: '+msg;
+  openDlg('<button class="dlg-close" aria-label="Close">✕</button>'+
+   '<div class="label">Request ready</div><h3 id="dlgTitle">Proof, not theatre.</h3>'+
+   '<p>Your brief is prepared below. Send it to GreyForge, or copy it into any message.</p>'+
+   '<div class="summary" id="sumBox"></div>'+
+   '<div class="dlg-actions"><a class="btn" id="mailBtn">Email info@ramictech.dev →</a>'+
+   '<button class="btn ghost" id="copyBtn">Copy summary</button></div>');
+  $('#sumBox').textContent=summary;
+  $('#mailBtn').href='mailto:info@ramictech.dev?subject='+encodeURIComponent('GreyForge estimate request — '+type)+'&body='+encodeURIComponent(summary);
+  $('#copyBtn').addEventListener('click',function(){
+   var btn=this;
+   function done(){btn.textContent='Copied ✓'}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(summary).then(done,function(){fallback()})}
+   else fallback();
+   function fallback(){var ta=document.createElement('textarea');ta.value=summary;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done()}catch(_){btn.textContent='Select the text above to copy'}ta.remove()}
+  });
+ });
+}
+document.addEventListener('click',function(e){
+ var s=e.target.closest('[data-service]');
+ if(s){est.type=s.dataset.service;syncPills();calc();estimateDlg();return}
+ if(e.target.closest('[data-estimate]'))estimateDlg();
+});
+</script>
+</body>
+</html>

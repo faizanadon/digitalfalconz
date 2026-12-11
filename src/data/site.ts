@@ -608,6 +608,19 @@ export const pageMeta = {
     "source_file": "templates-renovation",
     "publication_priority": "Core"
   },
+  "/templates-roofing": {
+    "page_type": "main",
+    "url_path": "/templates-roofing",
+    "canonical": "https://www.digitalfalconz.com/templates-roofing",
+    "seo_title": "Roofing Website Templates | DigitalFalconz",
+    "title_chars": 42,
+    "meta_description": "Website templates for roofing and construction companies — inspection, replacement, repair and storm restoration, documented projects and a planning estimator built in.",
+    "description_chars": 168,
+    "h1": "Roofing website templates",
+    "words": 400,
+    "source_file": "templates-roofing",
+    "publication_priority": "Core"
+  },
   "/templates/bali-retreat": {
     "page_type": "main",
     "url_path": "/templates/bali-retreat",
@@ -957,6 +970,19 @@ export const pageMeta = {
     "h1": "Beamhurst — we build the house you drew",
     "words": 600,
     "source_file": "templates/beamhurst",
+    "publication_priority": "Core"
+  },
+  "/templates/greyforge": {
+    "page_type": "main",
+    "url_path": "/templates/greyforge",
+    "canonical": "https://www.digitalfalconz.com/templates/greyforge",
+    "seo_title": "GreyForge — Roofing Website Template | DigitalFalconz",
+    "title_chars": 53,
+    "meta_description": "A documented build-practice website template with roofing inspection, replacement, repair and storm restoration, a site archive, six process gates and a planning estimator.",
+    "description_chars": 172,
+    "h1": "GreyForge — we build what lasts",
+    "words": 600,
+    "source_file": "templates/greyforge",
     "publication_priority": "Core"
   }
 };

@@ -18,6 +18,7 @@ export default function TemplatesPage() {
   const electrical = TEMPLATES.filter((t) => t.niche === "electrical");
   const plumbing = TEMPLATES.filter((t) => t.niche === "plumbing");
   const renovation = TEMPLATES.filter((t) => t.niche === "renovation");
+  const roofing = TEMPLATES.filter((t) => t.niche === "roofing");
   return (
     <>
       <TwoColumnHero
@@ -59,8 +60,8 @@ export default function TemplatesPage() {
           <Reveal>
             <h2>Available templates</h2>
             <p className="plain-p">
-              Six niches live today — Retreats, LEV Testing &amp; Compliance,
-              Barbershops, Electrical, Plumbing and Renovation — with more niches on the way. Each template is a
+              Seven niches live today — Retreats, LEV Testing &amp; Compliance,
+              Barbershops, Electrical, Plumbing, Renovation and Roofing — with more niches on the way. Each template is a
               complete, working site you can walk through before you commit.
             </p>
           </Reveal>
@@ -183,6 +184,27 @@ export default function TemplatesPage() {
             <Reveal>
               <p className="plain-p" style={{ marginTop: 20 }}>
                 <Link href="/templates-renovation">See the renovation templates →</Link>
+              </p>
+            </Reveal>
+          </div>
+          <div className="cat-block">
+            <Reveal>
+              <h2>Roofing</h2>
+              <p className="plain-p">
+                A documented build-practice template — GreyForge, with
+                roofing inspection, replacement, repair and storm
+                restoration, a frame-by-frame site archive, six process
+                gates and a live planning estimator.
+              </p>
+            </Reveal>
+            <Stagger className="card-grid">
+              {roofing.map((t) => (
+                <TemplateCard key={t.slug} t={t} />
+              ))}
+            </Stagger>
+            <Reveal>
+              <p className="plain-p" style={{ marginTop: 20 }}>
+                <Link href="/templates-roofing">See the roofing templates →</Link>
               </p>
             </Reveal>
           </div>

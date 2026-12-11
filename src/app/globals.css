@@ -395,7 +395,7 @@ footer.site .brand{color:#fff}
    the generic nav link styling. Colours come from theme variables, so
    both themes work without dark-mode overrides. */
 .mega-trigger-static{cursor:default}
-.mega-niche-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.mega-niche-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 nav.links a.mega-niche-card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 10px 14px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 nav.links a.mega-niche-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16px 34px -18px rgba(0,0,0,.45)}
 .mega-niche-img{display:block;border-radius:9px;overflow:hidden;aspect-ratio:8/5;background:var(--beige)}

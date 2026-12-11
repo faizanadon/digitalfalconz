@@ -11,7 +11,7 @@ export interface TemplateEntry {
   name: string;
   category: string;
   /** Niche this template belongs to (used to group the index page). */
-  niche: "retreats" | "lev" | "barbershops" | "electrical" | "plumbing" | "renovation";
+  niche: "retreats" | "lev" | "barbershops" | "electrical" | "plumbing" | "renovation" | "roofing";
   tagline: string;
   description: string;
   /** Hero image (Unsplash photo), used by the index/niche page heroes. */
@@ -372,5 +372,17 @@ export const TEMPLATES: TemplateEntry[] = [
     image: "/templates/beamhurst/img-01.jpg",
     cover: "/templates/covers/beamhurst-cover.jpg",
     href: "/templates/beamhurst",
+  },
+  {
+    slug: "greyforge",
+    name: "GreyForge — Built With Proof",
+    category: "Roofing & Construction",
+    niche: "roofing",
+    tagline: "We build what lasts.",
+    description:
+      "A dark, documented build-practice website template: roofing inspection, replacement, repair and storm restoration alongside custom homes and renovations, a frame-by-frame site archive, six process gates and a live planning estimator.",
+    image: "/templates/greyforge/img-01.jpg",
+    cover: "/templates/covers/greyforge-cover.jpg",
+    href: "/templates/greyforge",
   },
 ];
