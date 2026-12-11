@@ -41,7 +41,7 @@ export default function TemplatesElectricalPage() {
         }
       >
         <p className="lede">
-          <strong>Two electrical templates live, with more on the way.</strong>
+          <strong>Three electrical templates live, with more on the way.</strong>
         </p>
         <p className="plain-p">
           Arqvolt is a complete website for an energy-storage and
@@ -49,9 +49,12 @@ export default function TemplatesElectricalPage() {
           systems, selected work and the platform that runs every asset.
           Electrical is its counterpart for the trade itself — licensed
           master electricians with services, reviews, process and a written
-          guarantee on every job. Power that doesn&apos;t blink at
-          infrastructure scale, and work done safely, done right, on the
-          tools. More electrical templates are coming to this niche.
+          guarantee on every job. Halden Electric Co. is the residential
+          specialist — a circuit-directory hero, panel upgrades, EV
+          chargers, lighting and rewiring, with written estimates and every
+          circuit labeled before the crew leaves. Power that doesn&apos;t
+          blink at infrastructure scale, and careful work in people&apos;s
+          homes. More electrical templates are coming to this niche.
         </p>
         <p>
           <Link className="btn" href="/contact">
@@ -68,9 +71,10 @@ export default function TemplatesElectricalPage() {
           <Reveal>
             <h2>The electrical templates</h2>
             <p className="plain-p">
-              Two templates live in this niche today — Arqvolt and
-              Electrical. Complete, working sites you can walk through
-              before you commit, with more electrical templates on the way.
+              Three templates live in this niche today — Arqvolt,
+              Electrical and Halden Electric Co. Complete, working sites
+              you can walk through before you commit, with more electrical
+              templates on the way.
             </p>
           </Reveal>
           <Stagger className="card-grid">

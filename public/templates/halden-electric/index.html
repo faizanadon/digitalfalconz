@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,"><title>Halden Electric Co. | Residential Electrician, Denver Metro</title>
+<style>
+@font-face{font-family:Inter;src:url(/templates/halden-electric/font-1.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/templates/halden-electric/font-2.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/templates/halden-electric/font-3.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(/templates/halden-electric/font-4.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/templates/halden-electric/font-5.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/templates/halden-electric/font-6.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/templates/halden-electric/font-7.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/templates/halden-electric/font-8.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/templates/halden-electric/font-9.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/templates/halden-electric/font-10.ttf);font-weight:600;font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f1ea;color:#171a1c;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+#progress{position:fixed;top:0;left:0;height:3px;background:#b06a00;width:0;z-index:90}
+header{position:sticky;top:0;z-index:80;background:rgba(243,241,234,.96);backdrop-filter:blur(10px);border-bottom:1px solid #ddd8cc}
+.hbar{display:flex;align-items:center;gap:34px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;color:#171a1c}footer .logo{color:#fff}
+.logo-mark{width:26px;height:30px;border-left:4px solid #171a1c;border-right:4px solid #171a1c;position:relative}
+.logo-mark:before{content:"";position:absolute;left:4px;top:10px;width:10px;height:7px;background:#b06a00;border-radius:1px}
+.logo b{color:#171a1c;font-family:"Inter Tight";font-size:23px;letter-spacing:-.02em;line-height:1;display:block}
+.logo span{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.13em;color:#454e53}
+nav.main{display:flex;gap:32px;font-weight:600;font-size:15px}
+nav.main a{padding:10px 0}nav.main a:hover{color:#9a5b00}
+.phone{font-family:"IBM Plex Mono";font-size:15px;display:flex;gap:8px;align-items:center;padding:10px 0}
+.phone i{color:#b06a00;font-style:normal}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:7px;padding:15px 22px;font-weight:700;font-size:15px;min-height:48px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}.btn-amber{background:#965a00;color:#fff}.btn-amber:hover{background:#7c4a00}
+.btn-dark{background:#171a1c;color:#fff}.btn-dark .arr{color:#e09a2e}
+.btn-outline{background:transparent;border:1px solid #9aa0a3;color:#171a1c}
+.burger{display:none;background:none;border:1px solid #c9c3b4;border-radius:7px;width:46px;height:46px;font-size:20px}
+.mobile-menu{display:none;padding:8px 24px 20px;border-top:1px solid #ddd8cc}
+.mobile-menu.open{display:block}.mobile-menu a{display:block;padding:13px 0;font-weight:600;border-bottom:1px solid #e2ddd0}
+.eyebrow{font-family:"IBM Plex Mono";font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#7c4a00;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:4px;height:14px;background:#b06a00}
+h1,h2,h3{font-family:"Inter Tight";letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(46px,5.6vw,76px);line-height:1.02;font-weight:600}
+h1 .amber{color:#b06a00}h2{font-size:clamp(36px,4vw,54px);line-height:1.06;font-weight:600}
+.lede{font-size:19px;line-height:1.55;color:#454e53}
+.hero{padding:64px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.hero-copy .lede{margin:28px 0 32px;max-width:520px}
+.hero-ctas{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.call-link{font-weight:700;display:inline-flex;gap:9px;align-items:center;padding:12px 0}.call-link i{color:#b06a00;font-style:normal}
+.lic{margin-top:26px;color:#454e53;font-size:14.5px;display:flex;gap:9px;align-items:center}.lic b{color:#b06a00}
+.hero-media{position:relative}
+.hero-media>img{width:100%;height:600px;object-fit:cover;border-radius:12px}
+.directory{position:absolute;left:-46px;bottom:44px;width:292px;background:#14181a;color:#f3f1ea;border-radius:10px;padding:20px 20px 10px;box-shadow:0 24px 50px rgba(20,24,26,.35)}
+.directory-head{display:flex;justify-content:space-between;font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid #333a3e}
+.directory-head span:first-child{color:#e09a2e}.directory-head span:last-child{color:#c8cdd0}
+.directory button{width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;border-bottom:1px solid #2b3236;color:#f3f1ea;text-align:left;padding:13px 2px;font-size:14.5px;min-height:44px}
+.directory button:last-child{border-bottom:0}
+.directory button:hover{color:#e9b45c}.directory .n{font-family:"IBM Plex Mono";color:#e09a2e;font-size:12px}
+.directory .go{margin-left:auto;color:#9aa3a8}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:72px 0 84px}
+.pillar{border-top:1px solid #cfc9b9;padding-top:22px}
+.pillar .n{font-family:"IBM Plex Mono";color:#7c4a00;font-size:13px;font-weight:600}
+.pillar h3{font-size:20px;margin:14px 0 10px}.pillar p{color:#454e53;line-height:1.55;margin:0;font-size:15px}
+section{padding:104px 0}.dark{background:#121619;color:#f3f1ea}.beige{background:#eae3d5}
+.dark .lede{color:#c3cbce}.dark .eyebrow{color:#e9b45c}.dark .text-link span{color:#e9b45c}
+.sec-head{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start;margin-bottom:64px}
+.sec-head .eyebrow{margin-bottom:22px}.sec-head .side{padding-top:54px}
+.text-link{font-weight:700;display:inline-flex;gap:10px;align-items:center;padding:12px 0;background:none;border:0;color:inherit;font-size:15.5px}
+.text-link span{color:#8a5200}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.service{display:grid;grid-template-columns:38px 1fr 42px;gap:8px;text-align:left;background:none;border:0;border-top:1px solid #30373b;color:inherit;padding:30px 0 34px;width:100%}
+.service .n{font-family:"IBM Plex Mono";color:#e09a2e;font-size:13px;padding-top:7px}
+.service h3{font-size:26px;line-height:1.15;margin-bottom:12px}
+.service p{color:#c3cbce;line-height:1.6;margin:0 0 16px;font-size:15.5px}
+.service .cat{font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#c8cdd0}
+.service .arrow{width:40px;height:40px;border:1px solid #3a4247;border-radius:7px;display:grid;place-items:center;transition:.2s}
+.service:hover .arrow{background:#965a00;border-color:#965a00;color:#fff;transform:translate(2px,-2px)}
+.service:hover h3{color:#e9b45c}
+.split{display:grid;grid-template-columns:.92fr 1.08fr;gap:72px;align-items:start}
+.standard-media{position:relative}.standard-media img{width:100%;height:760px;object-fit:cover;border-radius:12px}
+.chip{position:absolute;left:22px;bottom:22px;background:#f8f6f0;border-radius:6px;padding:11px 16px;font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.14em;display:flex;gap:10px;align-items:center}
+.chip:before{content:"";width:4px;height:14px;background:#b06a00}
+.standard-copy .eyebrow{margin-bottom:22px}.standard-copy .lede{margin:26px 0 40px}
+.rows{border-top:1px solid #d8d2c2}
+.row{display:flex;gap:22px;padding:20px 0;border-bottom:1px solid #d8d2c2;font-size:16.5px;line-height:1.5}
+.row .n{font-family:"IBM Plex Mono";color:#7c4a00;font-size:13px;font-weight:600;padding-top:3px}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:52px}
+.proj-head .eyebrow{margin-bottom:20px}
+.featured{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center;margin-bottom:64px}
+.featured img{width:100%;height:480px;object-fit:cover;border-radius:12px}
+.featured .eyebrow{margin-bottom:18px}.featured h3{font-size:42px;line-height:1.08}
+.featured p{color:#454e53;font-size:17.5px;line-height:1.6;margin:22px 0 30px}
+.meta{border-top:1px solid #d3cbb8}
+.meta div{display:grid;grid-template-columns:130px 1fr;padding:15px 0;border-bottom:1px solid #d3cbb8;font-size:15.5px}
+.meta dt{font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#454e53;padding-top:2px}
+.meta dd{margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:none;border:0;text-align:left;padding:0;color:inherit;width:100%}
+.card .imgw{overflow:hidden;border-radius:10px}.card img{width:100%;height:250px;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card .tags{font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;margin:20px 0 12px;color:#454e53}
+.card .tags b{color:#7c4a00;font-weight:600}
+.card h3{font-size:25px;line-height:1.2;display:flex;justify-content:space-between;gap:16px}
+.card h3 span{color:#b06a00;font-size:20px}
+.quotes{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.quote-main{background:#1b2125;border:1px solid #333a3e;border-radius:12px;padding:40px;min-height:520px;display:flex;flex-direction:column}
+.qmark{color:#e09a2e;font-family:"Inter Tight";font-size:34px;line-height:1}
+.qwho{margin-left:auto;font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.16em;color:#e09a2e;text-transform:uppercase}
+.qtop{display:flex;align-items:center;margin-bottom:36px}
+.quote-main blockquote{margin:0;font-family:"Inter Tight";font-size:32px;line-height:1.3;font-weight:500}
+.qfoot{margin-top:auto;border-top:1px solid #333a3e;padding-top:20px;font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#c8cdd0}
+.qfoot b{color:#fff}.qfoot i{color:#e09a2e;font-style:normal}
+.quote{border-top:1px solid #30373b;padding:26px 0}
+.quote:first-child{border-top:0;padding-top:6px}
+.quote p{font-size:17px;line-height:1.6;margin:16px 0 20px;color:#e8e5dc}
+.how{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
+.how-left{position:sticky;top:120px}.how-left .eyebrow{margin-bottom:22px}
+.how-left .lede{margin:26px 0 32px}.how-left .call-link{display:flex;margin-top:14px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:24px;padding:32px 0;border-top:1px solid #d8d2c2}
+.step:last-child{border-bottom:1px solid #d8d2c2}
+.step .num{width:48px;height:48px;border:1px solid #8b9296;border-radius:50%;display:grid;place-items:center;font-family:"IBM Plex Mono";font-size:13px;font-weight:600}
+.step:first-child .num{background:#965a00;border-color:#965a00;color:#fff}
+.step h3{font-size:27px;margin-bottom:10px}.step p{color:#454e53;line-height:1.6;margin:0;font-size:16px}
+.area{display:grid;grid-template-columns:.84fr 1.16fr;gap:56px;align-items:start}
+.area .eyebrow{margin-bottom:22px}.area .lede{margin:26px 0 32px}
+.area-ctas{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.area img{width:100%;height:320px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:0 20px}
+.city{display:flex;gap:8px;align-items:center;padding:17px 0;border-bottom:1px solid #d3cbb8;font-size:15.5px;white-space:nowrap;background:none;border-top:0;border-left:0;border-right:0;text-align:left;width:100%;min-height:52px}
+.city svg{color:#8a5200;flex:0 0 auto}.city:hover{color:#7c4a00;font-weight:600}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.faq .eyebrow{margin-bottom:22px}.faq .lede{margin:24px 0 10px}
+.faq-item{border-top:1px solid #d8d2c2}.faq-item:last-child{border-bottom:1px solid #d8d2c2}
+.faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;background:none;border:0;text-align:left;padding:24px 0;font-weight:700;font-size:17.5px;min-height:56px}
+.faq-item .plus{flex:0 0 36px;width:36px;height:36px;border:1px solid #c9c3b4;border-radius:7px;display:grid;place-items:center;color:#8a5200;font-size:20px;font-weight:400;transition:.25s}
+.faq-item.open .plus{transform:rotate(45deg);background:#965a00;color:#fff;border-color:#965a00}
+.faq-a{display:grid;grid-template-rows:0fr;padding:0 60px 0 0;color:#454e53;line-height:1.65;font-size:16px;transition:grid-template-rows .38s ease,padding .38s ease}
+.faq-a>span{overflow:hidden;min-height:0}
+.faq-item.open .faq-a{grid-template-rows:1fr;padding-bottom:26px}
+.estimate{display:grid;grid-template-columns:.92fr 1.08fr;gap:72px;align-items:start}
+.estimate .eyebrow{margin-bottom:22px}.estimate .lede{margin:26px 0 44px}
+.next h3{font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#e09a2e;margin-bottom:8px}
+.next .row{border-color:#30373b;color:#e8e5dc}.next .rows{border-color:#30373b}
+.next .n{color:#e09a2e}
+.prefer{margin-top:36px;color:#c3cbce}.prefer a{color:#fff;font-weight:700;display:inline-flex;padding:10px 0}
+.form-card{background:#f6f4ed;color:#171a1c;border-radius:14px;padding:38px}
+.form-card h3{font-size:30px}.form-card>p{color:#454e53;margin:10px 0 28px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:14.5px}.field label span{color:#8a5200}
+.field input,.field select,.field textarea{font:inherit;padding:14px 15px;border:1px solid #d8d2c2;border-radius:7px;background:#ece7db;min-height:50px;width:100%}
+.field textarea{min-height:118px;resize:vertical}
+.field .err{display:none;color:#a11;font-size:13.5px}.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#a11}
+.field.invalid .err{display:block}
+.form-card .btn{width:100%;justify-content:center;margin-top:22px}
+.privacy{color:#4c5458;font-size:13.5px;text-align:center;margin:16px 0 0}
+.success{display:none;background:#e9f0e4;border:1px solid #9db98f;border-radius:10px;padding:20px;margin-top:22px;line-height:1.6}
+.success.show{display:block}.success textarea{width:100%;min-height:130px;font:inherit;padding:12px;border:1px solid #c3d2ba;border-radius:7px;margin:12px 0}
+.success .rowbtns{display:flex;gap:12px;flex-wrap:wrap}
+footer{background:#0e1214;color:#c8cdd0;padding:76px 0 0}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:48px;padding-bottom:56px}
+footer .logo b{color:#fff}footer h4{font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#e09a2e;margin:4px 0 18px}
+footer p{line-height:1.65;margin:18px 0 0;max-width:340px}
+footer a{display:block;padding:7px 0}footer a:hover{color:#e9b45c}
+.foot-bottom{border-top:1px solid #2b3236;padding:24px 0;display:flex;gap:28px;flex-wrap:wrap;align-items:center;font-size:14px}
+.foot-bottom button{background:none;border:0;color:inherit;padding:10px 0}.foot-bottom button:hover{color:#e9b45c}
+dialog{border:0;border-radius:14px;padding:0;max-width:560px;width:calc(100% - 32px);background:#f6f4ed;color:#171a1c}
+dialog::backdrop{background:rgba(14,18,20,.62)}
+.dlg{padding:36px}.dlg .eyebrow{margin-bottom:16px}.dlg h3{font-size:32px;line-height:1.12;margin-bottom:16px}
+.dlg p{color:#454e53;line-height:1.65}.dlg .btn{margin-top:18px}
+.dlg-close{float:right;width:42px;height:42px;border:1px solid #c9c3b4;background:none;border-radius:50%;font-size:18px}
+#services h2{max-width:515px}.standard-copy h2{max-width:505px}.featured h3{max-width:395px;font-size:44px}
+.how-left h2{max-width:395px}.area h2{max-width:435px}.estimate h2{max-width:475px}.proj-head h2{font-size:52px}
+.ic{width:18px;height:18px;flex:0 0 auto}.phone .ic,.call-link .ic{color:#8a5200}.lic .ic{color:#8a5200}
+.logo-mark{background:none;border:0;width:30px;height:30px}
+header.scrolled{box-shadow:0 10px 30px rgba(20,24,26,.10)}
+.hero-media{overflow:visible}.hero-media>img{animation:heroZoom 1.6s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+@keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.directory{animation:dirIn .8s .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dirIn{from{transform:translateY(22px)}to{transform:none}}
+.directory button{transition:color .2s,padding-left .25s}.directory button:hover{padding-left:8px}
+.reveal{transform:translateY(24px);transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{transform:none}
+.step .num{transition:transform .5s cubic-bezier(.2,.9,.3,1.4)}.step.in .num{transform:scale(1.08)}
+.chip{animation:chipIn .7s .5s both}@keyframes chipIn{from{transform:translateY(12px)}to{transform:none}}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.9,.3,1.25)}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.dlg-list{display:grid;gap:0;margin-top:8px}.dlg-list button{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #ddd6c6;padding:15px 2px;font-weight:700;min-height:48px;color:#171a1c}
+.dlg-list button:hover{color:#7c4a00}.dlg-list button span{color:#8a5200}
+.line-mask{display:block;overflow:hidden}.line-mask>span{display:block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.line-mask:nth-child(2)>span{animation-delay:.12s}.line-mask:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+@media(max-width:1020px){nav.main,.hbar .phone{display:none}.burger{display:block}.hero-grid,.split,.featured,.quotes,.how,.area,.faq,.estimate,.sec-head{grid-template-columns:1fr;gap:44px}.sec-head .side{padding-top:0}.directory{left:18px}.pillars{grid-template-columns:1fr 1fr}.services{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.how-left{position:static}.foot{grid-template-columns:1fr 1fr}.standard-media img{height:560px}}
+@media(max-width:600px){.eyebrow{font-size:12.5px;letter-spacing:.11em}section{padding:72px 0}.hero{padding-top:40px}.hero-media>img{height:460px}.directory{left:14px;right:14px;width:auto;bottom:16px}.pillars{grid-template-columns:1fr;gap:22px;padding:52px 0 64px}.hbar .btn{display:none}.fgrid{grid-template-columns:1fr}.form-card{padding:26px 20px}.cities{grid-template-columns:1fr 1fr}.city{white-space:normal}.featured h3{font-size:36px}.featured img{height:320px}.quote-main{padding:28px;min-height:0}.quote-main blockquote{font-size:26px}.foot{grid-template-columns:1fr}.proj-head{align-items:flex-start;flex-direction:column}.meta div{grid-template-columns:104px 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none;filter:none}.line-mask>span{transform:none}.faq-a{transition:none}}
+</style></head>
+<body>
+<div id="progress"></div>
+<header><div class="wrap hbar">
+<a class="logo" href="#top" aria-label="Halden Electric Co. home"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="3" width="4" height="24" rx="1" fill="currentColor"/><rect x="24" y="3" width="4" height="24" rx="1" fill="currentColor"/><rect x="9" y="10" width="12" height="10" rx="2" fill="#b06a00"/><rect x="12" y="14" width="6" height="2.4" rx="1" fill="#f3f1ea"/></svg><span><b>Halden</b><span>ELECTRIC CO.</span></span></a>
+<nav class="main"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#standard">Our Standard</a><a href="#area">Service Area</a></nav>
+<a class="phone" href="tel:+13035550148"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (303) 555-0148</a>
+<button class="btn btn-amber" data-estimate>Request an estimate <span>→</span></button>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div><div class="mobile-menu" id="mobileMenu"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#standard">Our Standard</a><a href="#area">Service Area</a><a href="tel:+13035550148">Call (303) 555-0148</a><a href="#estimate">Request an estimate</a></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Residential Electrician · Denver Metro</p>
+<h1 style="margin-top:24px"><span class="line-mask"><span>Careful</span></span><span class="line-mask"><span>electrical</span></span><span class="line-mask"><span>work, <span class="amber">from<br>the panel out.</span></span></span></h1>
+<p class="lede">Panel upgrades, EV chargers, lighting, and repairs for homes across the Denver metro — with written estimates, protected job sites, and every circuit we touch labeled before we leave.</p>
+<div class="hero-ctas"><button class="btn btn-dark" data-estimate>Request an estimate <span class="arr">→</span></button><a class="call-link" href="tel:+13035550148"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (303) 555-0148</a></div>
+<p class="lic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg> Licensed electrical contractor · Lic. #EC-000000 · Fully insured</p>
+</div>
+<div class="hero-media reveal">
+<img src="/templates/halden-electric/img-01.webp" alt="Kitchen island with glass globe pendants, beige upholstered stools and a stainless refrigerator">
+<div class="directory" aria-label="Circuit directory">
+<div class="directory-head"><span>Circuit Directory</span><span>Panel A</span></div>
+<div id="directory"></div>
+</div></div>
+</div>
+<div class="pillars" id="pillars"></div>
+</div></div>
+
+<section class="dark" id="services"><div class="wrap">
+<div class="sec-head reveal"><div><p class="eyebrow">Services</p><h2>One careful crew for your home’s entire electrical system.</h2></div>
+<div class="side"><p class="lede">From a single dead outlet to a full panel replacement, every job gets the same diagnosis-first approach and the same job-site standard.</p>
+<button class="text-link" id="allServices">View all services <span>→</span></button></div></div>
+<div class="services" id="serviceGrid"></div>
+</div></section>
+
+<section id="standard"><div class="wrap split">
+<div class="standard-media reveal"><img src="/templates/halden-electric/img-02.jpg" alt="Electrician in a dark sweatshirt fitting a black dome pendant against a wood-plank wall"><span class="chip">CKT 14 · OFFICE PENDANT · TESTED</span></div>
+<div class="standard-copy reveal"><p class="eyebrow">The Job-Site Standard</p>
+<h2>We leave every panel dressed — and every room the way we found it.</h2>
+<p class="lede">A dressed panel is one where every wire is routed, every breaker is labeled, and nothing is left loose. Most homeowners never see it — which is exactly why it matters. The same care shows up in every part of the job.</p>
+<div class="rows" id="standardRows"></div></div>
+</div></section>
+
+<section class="beige" id="projects"><div class="wrap">
+<div class="proj-head reveal"><div><p class="eyebrow">Recent Work</p><h2>Work that holds up to a second look.</h2></div>
+<button class="text-link" id="allProjects">See all projects <span>→</span></button></div>
+<div class="featured reveal"><img src="/templates/halden-electric/img-03.webp" alt="Open residential electrical panel beside a work surface with tools">
+<div><p class="eyebrow">Featured Case Study</p><h3>200-amp panel upgrade in a 1950s ranch</h3>
+<p>An overloaded 100-amp panel replaced with a properly sized 200-amp service, ready for a future heat pump and EV charger.</p>
+<dl class="meta"><div><dt>Location</dt><dd>Harvey Park</dd></div><div><dt>Home</dt><dd>1950s ranch</dd></div><div><dt>On site</dt><dd>1 day on site</dd></div></dl>
+<button class="text-link" data-project="0">Read the case study <span>→</span></button></div></div>
+<div class="cards" id="projectCards"></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+<div class="reveal" style="margin-bottom:56px"><p class="eyebrow" style="margin-bottom:22px">What Homeowners Say</p><h2>Clear, calm, and careful — in their words.</h2></div>
+<div class="quotes">
+<div class="quote-main reveal"><div class="qtop"><span class="qmark">”</span><span class="qwho">— Jordan M.</span></div>
+<blockquote>They explained what our old panel needed and why, then did exactly that. The new directory is so clear I finally know which breaker runs the garage.</blockquote>
+<div class="qfoot"><b>Homeowner</b> <i>•</i> Harvey Park</div></div>
+<div id="quoteList"></div>
+</div></div></section>
+
+<section><div class="wrap how">
+<div class="how-left reveal"><p class="eyebrow">How It Works</p><h2>What happens after you reach out.</h2>
+<p class="lede">No pressure and no vague numbers. Here’s how a job moves from your first call to finished, inspected work.</p>
+<button class="btn btn-amber" data-estimate>Request an estimate →</button>
+<a class="call-link" href="tel:+13035550148"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (303) 555-0148</a></div>
+<div id="steps"></div>
+</div></section>
+
+<section class="beige" id="area"><div class="wrap area">
+<div class="reveal"><p class="eyebrow">Service Area</p><h2>Serving homes across the Denver metro.</h2>
+<p class="lede">We work throughout the cities listed here. Close to the edge of the map? Call — we’ll tell you straight away whether we can help.</p>
+<div class="area-ctas"><a class="btn btn-outline" href="tel:+13035550148"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (303) 555-0148</a><button class="text-link" data-estimate>Request an estimate <span>→</span></button></div></div>
+<div class="reveal"><img src="/templates/halden-electric/img-04.jpg" alt="White cottage-style home facade with porch lights glowing at dusk">
+<div class="cities" id="cities"></div></div>
+</div></section>
+
+<section><div class="wrap faq">
+<div class="reveal"><p class="eyebrow">Questions</p><h2>Answers<br>before you call.</h2>
+<p class="lede">Straight answers to the questions homeowners ask us most. Don’t see yours? Call and ask.</p>
+<a class="call-link" href="tel:+13035550148"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (303) 555-0148</a></div>
+<div id="faqList"></div>
+</div></section>
+
+<section class="dark" id="estimate"><div class="wrap estimate">
+<div class="reveal"><p class="eyebrow">Request an Estimate</p><h2>Tell us what’s going on. We’ll take it from there.</h2>
+<p class="lede">Share a few details about the job and we’ll follow up with any questions before recommending next steps.</p>
+<div class="next"><h3>What happens next</h3><div class="rows" id="nextRows"></div></div>
+<p class="prefer">Prefer to talk it through?<br><a href="tel:+13035550148">Call (303) 555-0148</a></p></div>
+<div class="form-card reveal"><h3>Estimate request</h3><p>Fields marked * are required.</p>
+<form id="estimateForm" novalidate><div class="fgrid">
+<div class="field"><label for="fName">Name <span>*</span></label><input id="fName" placeholder="Full name" autocomplete="name"><span class="err">Please add your name.</span></div>
+<div class="field"><label for="fPhone">Phone <span>*</span></label><input id="fPhone" placeholder="Best number to reach you" autocomplete="tel" inputmode="tel"><span class="err">Please add a phone number we can reach.</span></div>
+<div class="field"><label for="fEmail">Email (optional)</label><input id="fEmail" type="email" placeholder="you@example.com" autocomplete="email"><span class="err">That email doesn’t look complete.</span></div>
+<div class="field"><label for="fZip">ZIP code <span>*</span></label><input id="fZip" placeholder="e.g. 80210" inputmode="numeric" autocomplete="postal-code"><span class="err">Please add a 5-digit ZIP code.</span></div>
+<div class="field full"><label for="fService">Service needed <span>*</span></label><select id="fService"><option value="">Choose a service</option></select><span class="err">Please choose a service.</span></div>
+<div class="field full"><label for="fDetails">Project details <span>*</span></label><textarea id="fDetails" placeholder="What’s happening, where in the home, and anything you’ve already noticed…"></textarea><span class="err">Tell us a little about the job.</span></div>
+</div>
+<button class="btn btn-amber" type="submit">Send request →</button>
+<p class="privacy">We only use these details to respond to your request.</p>
+<div class="success" id="success" role="status"><strong>Your request is ready to send.</strong><br>Copy it, or open it in your email app addressed to Halden Electric Co.
+<textarea id="summary" readonly></textarea>
+<div class="rowbtns"><button class="btn btn-dark" type="button" id="copyBtn">Copy request</button><a class="btn btn-outline" id="mailBtn" href="#">Open in email</a></div></div>
+</form></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="logo" href="#top"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="3" width="4" height="24" rx="1" fill="currentColor"/><rect x="24" y="3" width="4" height="24" rx="1" fill="currentColor"/><rect x="9" y="10" width="12" height="10" rx="2" fill="#b06a00"/><rect x="12" y="14" width="6" height="2.4" rx="1" fill="#f3f1ea"/></svg><span><b>Halden</b><span>ELECTRIC CO.</span></span></a>
+<p>Residential electrical work across the Denver metro — panel upgrades, EV charging, lighting, repairs, and rewiring, done carefully and explained clearly.</p></div>
+<div><h4>Call or text</h4><a href="tel:+13035550148">(303) 555-0148</a><a href="mailto:hello@haldenelectric.example">hello@haldenelectric.example</a><h4 style="margin-top:28px">Hours</h4><p style="margin:0">Mon–Fri, 7:00 am – 5:00 pm</p></div>
+<div><h4>Service area</h4><p style="margin:0">Denver, Aurora, Lakewood, Arvada, Westminster, Englewood, Littleton, and the surrounding metro.</p></div>
+<div><h4>Start a project</h4><p style="margin:0 0 18px">Tell us what’s going on and we’ll follow up with next steps and a written estimate.</p><button class="btn btn-amber" data-estimate>Request an estimate →</button></div>
+</div>
+<div class="foot-bottom"><span>© 2026 Halden Electric Co.</span><span>Contractor license: EC-000000</span><button id="privacyBtn">Privacy policy</button></div>
+</div></footer>
+
+<dialog id="dlg"><div class="dlg"><button class="dlg-close" id="dlgClose" aria-label="Close">✕</button>
+<p class="eyebrow" id="dlgEyebrow"></p><h3 id="dlgTitle"></h3><p id="dlgBody"></p><div class="dlg-list" id="dlgList"></div>
+<button class="btn btn-amber" id="dlgCta">Request an estimate →</button></div></dialog>
+
+<script>
+var services=[
+{n:"01",short:"Panel upgrades",title:"Panel Upgrades & Replacements",cat:"Power & Capacity",form:"Panel upgrade or replacement",desc:"Replace an outdated or undersized panel with a properly sized, clearly labeled service that’s ready for EV charging, heat pumps, and whatever comes next."},
+{n:"02",short:"EV chargers",title:"EV Charger Installation",cat:"Charging",form:"EV charger installation",desc:"Level 2 home charging on a dedicated circuit, with a load check first so you know your panel can handle it."},
+{n:"03",short:"Repairs & troubleshooting",title:"Electrical Repairs & Troubleshooting",cat:"Diagnostics",form:"Electrical repairs & troubleshooting",desc:"Tripping breakers, dead outlets, flickering lights, warm switches — traced methodically and fixed at the source."},
+{n:"04",short:"Lighting & fixtures",title:"Lighting & Fixture Installation",cat:"Lighting",form:"Lighting & fixture installation",desc:"Recessed, pendant, under-cabinet, and exterior lighting — planned with intent, installed cleanly, and finished without the mess."},
+{n:"05",short:"Outlets & circuits",title:"Outlets, Switches & Dedicated Circuits",cat:"Circuits & Devices",form:"Outlets, switches & dedicated circuits",desc:"New circuits for kitchens, workshops, and home offices, plus GFCI, USB, and smart switch upgrades."},
+{n:"06",short:"Whole-home rewiring",title:"Whole-Home Rewiring & Upgrades",cat:"Wiring",form:"Whole-home rewiring or upgrades",desc:"Planned, phased rewiring for older homes — replacing aging wiring with minimal disruption and careful coordination."}];
+var pillars=[["01","Written estimates","Itemized, explained, and approved before any work begins."],["02","Permits handled","Pulled and inspected whenever your jurisdiction requires it."],["03","Protected job sites","Drop cloths, shoe covers, dust control, and daily cleanup."],["04","Labeled & documented","Every circuit we touch is tested and clearly labeled."]];
+var standard=["Arrival windows confirmed, with a call ahead if anything changes.","Shoe covers, drop cloths, and dust control go down before tools come out.","Every circuit we touch is tested, labeled, and documented.","A walkthrough of the finished work before we leave.","Cleanup is part of the job — not an extra."];
+var projects=[
+{tags:"Panel Upgrades · Harvey Park",title:"200-amp panel upgrade in a 1950s ranch",body:"An overloaded 100-amp panel replaced with a properly sized 200-amp service, ready for a future heat pump and EV charger. One day on site in Harvey Park, with every circuit tested, labeled, and documented before we left.",form:"Panel upgrade or replacement"},
+{img:"/templates/halden-electric/img-05.jpg",alt:"Home EV charger with coiled cable mounted on a horizontal wood wall",tags:"EV Chargers · Arvada",title:"Garage EV charger with load management",body:"Level 2 home charging on a dedicated circuit in Arvada, with a load check first and load management settings walked through with the homeowner before we left.",form:"EV charger installation"},
+{img:"/templates/halden-electric/img-06.jpg",alt:"Warm wood kitchen island with beige stools and layered pendant lighting",tags:"Lighting & Fixtures · Washington Park",title:"Layered lighting for a remodeled kitchen",body:"Recessed, pendant, and under-cabinet lighting planned with intent for a remodeled Washington Park kitchen — installed cleanly and finished without the mess.",form:"Lighting & fixture installation"},
+{img:"/templates/halden-electric/img-07.webp",alt:"White craftsman bungalow with brick porch piers in sunlight",tags:"Whole-Home Rewiring · Englewood",title:"Phased rewire of a 1920s bungalow",body:"Planned, phased rewiring for a 1920s Englewood bungalow — replacing aging wiring with minimal disruption and careful coordination, room by room.",form:"Whole-home rewiring or upgrades"}];
+var quotes=[
+{who:"Alex R.",text:"The charger install looks like it was planned with the garage. Straight runs, no mess, and they walked us through the load management settings before they left.",foot:"<b>Homeowner</b> <i>•</i> Arvada"},
+{who:"Morgan & Taylor",text:"The written estimate was easy to follow, and the crew cleaned up every day before heading out. We never felt like our house was a job site.",foot:"<b>Homeowners</b> <i>•</i> Englewood"},
+{who:"Casey L.",text:"They traced the flicker to a loose connection behind a kitchen outlet and showed us exactly what had been causing it. No guesswork, no upsell.",foot:"<b>Homeowner</b> <i>•</i> Lakewood"}];
+var steps=[["01","Tell us what’s going on","Call, or send the estimate form. A photo of the problem or your panel helps us prepare."],["02","We assess the job","Simple jobs can often be scoped by phone or photo. Larger work gets a scheduled site visit."],["03","You approve a written estimate","Itemized scope, price, and timing, explained plainly. Nothing starts until you say yes."],["04","We do the work, then walk you through it","Clean, labeled, and inspected where required — and explained before we leave."]];
+var cities=["Denver","Aurora","Lakewood","Arvada","Westminster","Wheat Ridge","Englewood","Littleton","Centennial","Golden","Edgewater","Greenwood Village"];
+var faqs=[
+["Do you give a written estimate before starting?","Yes. Every job gets an itemized, written estimate — scope, price, and timing explained plainly — and nothing starts until you approve it."],
+["How soon can you come out?","Call (303) 555-0148 and we’ll confirm an arrival window, with a call ahead if anything changes. Simple jobs can often be scoped by phone or photo first."],
+["Will you pull permits for my project?","Whenever your jurisdiction requires it, yes — permits are pulled and the work is inspected, and we handle that process for you."],
+["Do I need a panel upgrade to add an EV charger?","Not always. We start with a load check so you know whether your panel can handle a Level 2 charger on a dedicated circuit, and we’ll tell you straight away if an upgrade is needed first."],
+["A breaker keeps tripping. What should I do?","Leave it off and call us. Tripping breakers, dead outlets, flickering lights, and warm switches are traced methodically and fixed at the source — no guesswork, no upsell."],
+["How do you protect my home while you work?","Shoe covers, drop cloths, and dust control go down before tools come out, we clean up daily, and we walk you through the finished work before we leave. Cleanup is part of the job — not an extra."]];
+var next=["We review your request and follow up by phone or text.","For straightforward requests, we may be able to give initial guidance by phone; larger projects may require a site visit.","You receive a written, itemized estimate before any work begins."];
+
+function esc(s){return s.replace(/&/g,"&amp;")}
+document.getElementById("directory").innerHTML=services.map(function(s,i){return '<button data-service="'+i+'"><span class="n">'+s.n+'</span>'+esc(s.short)+'<span class="go">→</span></button>'}).join("");
+document.getElementById("pillars").innerHTML=pillars.map(function(p){return '<div class="pillar reveal"><div class="n">'+p[0]+'</div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div>'}).join("");
+document.getElementById("serviceGrid").innerHTML=services.map(function(s,i){return '<button class="service reveal" data-service="'+i+'"><span class="n">'+s.n+'</span><span><h3>'+esc(s.title)+'</h3><p>'+s.desc+'</p><span class="cat">'+s.cat+'</span></span><span class="arrow">↗</span></button>'}).join("");
+document.getElementById("standardRows").innerHTML=standard.map(function(t,i){return '<div class="row reveal"><span class="n">0'+(i+1)+'</span><span>'+t+'</span></div>'}).join("");
+document.getElementById("projectCards").innerHTML=projects.slice(1).map(function(p,i){var t=p.tags.split(" · ");return '<button class="card reveal" data-project="'+(i+1)+'"><span class="imgw"><img src="'+p.img+'" alt="'+p.alt+'"></span><span class="tags" style="display:block"><b>'+t[0]+'</b> · '+t[1]+'</span><h3>'+p.title+'<span>↗</span></h3></button>'}).join("");
+document.getElementById("quoteList").innerHTML=quotes.map(function(q){return '<div class="quote reveal"><div class="qtop" style="margin:0"><span class="qmark" style="font-size:24px">”</span><span class="qwho">— '+q.who+'</span></div><p>'+q.text+'</p><div class="qfoot" style="border:0;padding:0">'+q.foot+'</div></div>'}).join("");
+document.getElementById("steps").innerHTML=steps.map(function(s){return '<div class="step reveal"><span class="num">'+s[0]+'</span><div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></div>'}).join("");
+document.getElementById("cities").innerHTML=cities.map(function(c){return '<button class="city reveal" data-city="'+c+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'+c+'</button>'}).join("");
+document.getElementById("faqList").innerHTML=faqs.map(function(f){return '<div class="faq-item reveal"><button aria-expanded="false">'+f[0]+'<span class="plus">+</span></button><div class="faq-a"><span>'+f[1]+'</span></div></div>'}).join("");
+document.getElementById("nextRows").innerHTML=next.map(function(t,i){return '<div class="row"><span class="n">0'+(i+1)+'</span><span>'+t+'</span></div>'}).join("");
+var sel=document.getElementById("fService");
+["Electrical repairs & troubleshooting","Panel upgrade or replacement","EV charger installation","Lighting & fixture installation","Outlets, switches & dedicated circuits","Whole-home rewiring or upgrades","Something else"].forEach(function(o){var op=document.createElement("option");op.textContent=o;sel.appendChild(op)});
+
+var dlg=document.getElementById("dlg"),dlgForm="";
+function openDlg(eyebrow,title,body,form,cta){
+ document.getElementById("dlgEyebrow").textContent=eyebrow;
+ document.getElementById("dlgTitle").textContent=title;
+ document.getElementById("dlgBody").textContent=body;
+ dlgForm=form||"";document.getElementById("dlgList").innerHTML="";document.getElementById("dlgCta").textContent=cta||"Request an estimate →";
+ if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
+}
+function goEstimate(form){
+ if(dlg.open)dlg.close();
+ if(form)sel.value=form;
+ document.getElementById("estimate").scrollIntoView({behavior:"smooth"});
+ setTimeout(function(){document.getElementById("fName").focus({preventScroll:true})},650);
+}
+document.addEventListener("click",function(e){
+ var est=e.target.closest("[data-estimate]");if(est){goEstimate("");return}
+ var sv=e.target.closest("[data-service]");if(sv){if(dlg.open)dlg.close();var s=services[+sv.dataset.service];openDlg(s.n+" · "+s.cat,s.title,s.desc+" Every job starts with a written, itemized estimate, a protected job site, and every circuit we touch labeled before we leave.",s.form,"Request this service →");return}
+ var pr=e.target.closest("[data-project]");if(pr){if(dlg.open)dlg.close();var p=projects[+pr.dataset.project];openDlg(p.tags,p.title,p.body,p.form,"Start a similar project →");return}
+ var ct=e.target.closest("[data-city]");if(ct){openDlg("Service Area",ct.dataset.city,"We serve homes in "+ct.dataset.city+" and across the Denver metro. Tell us what’s going on and we’ll follow up with next steps and a written estimate.","","Request an estimate →");return}
+});
+document.getElementById("allServices").addEventListener("click",function(){openDlg("Services","One careful crew for your home’s entire electrical system.","Choose a service to see what it covers, or request an estimate and describe what’s happening.","","Request an estimate →");document.getElementById("dlgList").innerHTML=services.map(function(s,i){return '<button data-service="'+i+'">'+esc(s.title)+'<span>→</span></button>'}).join("")});
+document.getElementById("allProjects").addEventListener("click",function(){openDlg("Recent Work","Work that holds up to a second look.","Choose a project to read what was done.","","Request an estimate →");document.getElementById("dlgList").innerHTML=projects.map(function(p,i){return '<button data-project="'+i+'">'+esc(p.title)+'<span>→</span></button>'}).join("")});
+document.getElementById("privacyBtn").addEventListener("click",function(){openDlg("Privacy Policy","Your details stay with your request.","We only use the details you share to respond to your estimate request — by phone, text, or email — and to prepare your written estimate. Call (303) 555-0148 if you’d like anything removed.","","Request an estimate →")});
+document.getElementById("dlgClose").addEventListener("click",function(){dlg.close()});
+document.getElementById("dlgCta").addEventListener("click",function(){goEstimate(dlgForm)});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+
+document.querySelectorAll(".faq-item button").forEach(function(b){b.addEventListener("click",function(){
+ var item=b.parentElement,was=item.classList.contains("open");
+ document.querySelectorAll(".faq-item.open").forEach(function(i){i.classList.remove("open");i.querySelector("button").setAttribute("aria-expanded","false")});
+ if(!was){item.classList.add("open");b.setAttribute("aria-expanded","true")}
+})});
+var burger=document.getElementById("burger"),menu=document.getElementById("mobileMenu");
+burger.addEventListener("click",function(){var o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open")})});
+
+function validate(id,test){var el=document.getElementById(id),ok=test(el.value.trim());el.closest(".field").classList.toggle("invalid",!ok);return ok}
+document.getElementById("estimateForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var checks=[
+  validate("fName",function(v){return v.length>1}),
+  validate("fPhone",function(v){return v.replace(/\D/g,"").length>=7}),
+  validate("fEmail",function(v){return !v||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)}),
+  validate("fZip",function(v){return /^\d{5}$/.test(v)}),
+  validate("fService",function(v){return !!v}),
+  validate("fDetails",function(v){return v.length>4})];
+ if(checks.indexOf(false)>-1){var bad=document.querySelector(".field.invalid input,.field.invalid select,.field.invalid textarea");if(bad)bad.focus();return}
+ var g=function(id){return document.getElementById(id).value.trim()};
+ var summary="Estimate request — Halden Electric Co.\n\nName: "+g("fName")+"\nPhone: "+g("fPhone")+(g("fEmail")?"\nEmail: "+g("fEmail"):"")+"\nZIP code: "+g("fZip")+"\nService needed: "+g("fService")+"\n\nProject details:\n"+g("fDetails");
+ document.getElementById("summary").value=summary;
+ document.getElementById("mailBtn").href="mailto:hello@haldenelectric.example?subject="+encodeURIComponent("Estimate request — "+g("fService"))+"&body="+encodeURIComponent(summary);
+ var s=document.getElementById("success");s.classList.add("show");s.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+ var t=document.getElementById("summary");t.select();
+ if(navigator.clipboard)navigator.clipboard.writeText(t.value);
+ this.textContent="Copied ✓";var b=this;setTimeout(function(){b.textContent="Copy request"},2000);
+});
+["fName","fPhone","fEmail","fZip","fService","fDetails"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){this.closest(".field").classList.remove("invalid")})});
+
+document.querySelectorAll(".pillars,.services,.cards,#quoteList,#steps,#cities,.rows").forEach(function(g){Array.prototype.forEach.call(g.children,function(el,i){el.style.transitionDelay=Math.min(i*70,350)+"ms"})});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.08,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+var heroImg=document.querySelector(".hero-media>img"),hdr=document.querySelector("header"),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.addEventListener("scroll",function(){
+ var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ document.getElementById("progress").style.width=(p*100)+"%";
+ hdr.classList.toggle("scrolled",h.scrollTop>10);
+ if(!reduced&&h.scrollTop<900)heroImg.style.transform="translateY("+(h.scrollTop*.045)+"px)";
+},{passive:true});
+</script>
+</body></html>

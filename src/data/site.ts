@@ -1010,6 +1010,19 @@ export const pageMeta = {
     "words": 600,
     "source_file": "templates/crest-roofing",
     "publication_priority": "Core"
+  },
+  "/templates/halden-electric": {
+    "page_type": "main",
+    "url_path": "/templates/halden-electric",
+    "canonical": "https://www.digitalfalconz.com/templates/halden-electric",
+    "seo_title": "Halden Electric — Electrician Website Template | DigitalFalconz",
+    "title_chars": 63,
+    "meta_description": "A calm residential-electrician website template: circuit-directory hero, panel upgrades, EV chargers, repairs, lighting and rewiring, projects, reviews and estimate form.",
+    "description_chars": 170,
+    "h1": "Halden Electric Co. — careful electrical work, from the panel out",
+    "words": 600,
+    "source_file": "templates/halden-electric",
+    "publication_priority": "Core"
   }
 };
 export const orgJsonLd = {

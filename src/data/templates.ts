@@ -409,4 +409,16 @@ export const TEMPLATES: TemplateEntry[] = [
     cover: "/templates/covers/crest-roofing-cover.jpg",
     href: "/templates/crest-roofing",
   },
+  {
+    slug: "halden-electric",
+    name: "Halden Electric Co. — Residential Electrician",
+    category: "Electrical & Energy",
+    niche: "electrical",
+    tagline: "Careful electrical work, from the panel out.",
+    description:
+      "A calm residential-electrician website template built around a circuit-directory hero: panel upgrades, EV chargers, repairs, lighting and whole-home rewiring, a job-site standard, recent work, reviews, service area, FAQs and a written-estimate request flow.",
+    image: "/templates/halden-electric/img-03.webp",
+    cover: "/templates/covers/halden-electric-cover.jpg",
+    href: "/templates/halden-electric",
+  },
 ];
