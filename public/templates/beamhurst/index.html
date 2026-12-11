@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Beamhurst — We build the house you drew</title>
+<meta name="description" content="Beamhurst is a design-and-build general contractor. One team from the first sketch to the final coat, at the price we quoted and on the day we promised.">
+<style>
+@font-face{font-family:"Inter Tight";src:url(/templates/beamhurst/font-1.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Inter";src:url(/templates/beamhurst/font-2.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --ink:#14171a;--ink2:#23282c;--paper:#e9eae3;--beige:#ddd5c3;--beige2:#e3dccb;
+  --red:#b81608;--red-bright:#d61f0e;--muted:#3e4340;--line:rgba(20,23,26,.22);
+  --white:#fff;--radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;min-height:44px}
+h1,h2,h3,.tight{font-family:"Inter Tight","Inter",sans-serif;letter-spacing:-.035em}
+.wrap{width:min(1344px,calc(100% - 96px));margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--red-bright);flex:none}
+h2{font-size:clamp(40px,4.4vw,64px);line-height:1.02;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:0 24px;height:52px;border-radius:6px;font-weight:600;font-size:16px;border:1px solid transparent;transition:background .25s,color .25s,transform .25s}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-white{background:var(--white);color:var(--ink)}
+.btn-white:hover{background:var(--beige2)}
+.btn-ghost{border-color:rgba(255,255,255,.65);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-outline{border-color:rgba(20,23,26,.45);color:var(--ink);background:transparent}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#a81608}
+:focus-visible{outline:3px solid var(--red-bright);outline-offset:3px;border-radius:4px}
+.reveal.in{animation:riseIn .9s cubic-bezier(.2,.7,.2,1) both}
+#progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--red-bright);transform-origin:0 50%;transform:scaleX(0);z-index:80;pointer-events:none}
+.reveal.d1.in{animation-delay:.08s}.reveal.d2.in{animation-delay:.16s}.reveal.d3.in{animation-delay:.24s}
+@keyframes riseIn{from{opacity:0;transform:translateY(30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:60;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+header .bar{display:flex;align-items:center;gap:44px;height:84px}
+.logo{display:flex;align-items:center;gap:11px;font-family:"Inter Tight";font-size:25px;font-weight:700;letter-spacing:-.03em;padding:8px 0}
+.logo-mark{width:32px;height:32px;border-radius:6px;background:var(--red-bright);display:grid;place-items:center;flex:none}
+.logo-mark svg{width:19px;height:19px}
+nav.main{display:flex;gap:6px}
+nav.main a{padding:12px 13px;font-size:16px;font-weight:500;border-radius:6px}
+nav.main a:hover{background:rgba(255,255,255,.14)}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:26px}
+.head-phone{font-weight:600;font-size:16px;padding:12px 2px}
+header .btn{height:50px}
+header.solid{background:rgba(233,234,227,.96);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px)}
+header.solid nav.main a:hover{background:rgba(20,23,26,.08)}
+header.solid .btn-white{background:var(--ink);color:#fff}
+.burger{display:none;width:48px;height:48px;place-items:center;border:1px solid rgba(255,255,255,.5);border-radius:8px}
+header.solid .burger{border-color:var(--line)}
+.burger svg{width:22px;height:22px}
+.mobile-menu{display:none;background:var(--ink);color:#fff;padding:14px 0 26px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:15px 4px;font-family:"Inter Tight";font-size:28px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.14)}
+.mobile-menu .btn{margin-top:20px;width:100%;justify-content:center}
+
+/* ---------- hero ---------- */
+.hero{position:relative;color:#fff;overflow:hidden;background:#10151a}
+.hero-bg{position:absolute;inset:-6% 0;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 62%;transform:scale(1.06);animation:heroZoom 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,14,.72) 0%,rgba(8,12,14,.42) 42%,rgba(8,12,14,.08) 72%),linear-gradient(0deg,rgba(8,12,14,.78) 0%,rgba(8,12,14,0) 42%),linear-gradient(180deg,rgba(8,12,14,.45),rgba(8,12,14,0) 26%)}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;min-height:max(100svh,840px);padding-top:150px}
+.hero-grid{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) 400px;gap:48px;align-items:end;padding-bottom:56px}
+.hero .eyebrow{margin-bottom:26px}
+.hero h1{font-size:clamp(58px,6.2vw,98px);line-height:.99;font-weight:600;max-width:760px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:block;animation:lineUp 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .line:nth-child(2)>span{animation-delay:.14s}
+@keyframes lineUp{from{transform:translateY(110%)}to{transform:none}}
+.hero-sub{margin-top:30px;font-size:21px;line-height:1.45;max-width:540px;color:rgba(255,255,255,.94)}
+.hero-ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.now-card{background:rgba(28,32,36,.94);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:26px 28px 24px;backdrop-filter:blur(8px)}
+.now-card .now-label{font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.now-card h3{font-size:29px;font-weight:600;margin:14px 0 10px}
+.now-card p{color:rgba(255,255,255,.92);font-size:14.5px;line-height:1.45;white-space:nowrap}
+.now-card.swap h3,.now-card.swap p,.now-card.swap .now-label{animation:nowSwap .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes nowSwap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.now-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0 18px}
+.now-thumbs button{padding:0;border-radius:6px;overflow:hidden;min-height:44px;opacity:.62;transition:opacity .25s,outline-color .25s;outline:2px solid transparent;outline-offset:2px}
+.now-thumbs button img{width:100%;height:58px;object-fit:cover}
+.now-thumbs button:hover{opacity:.9}
+.now-thumbs button[aria-pressed="true"]{opacity:1;outline-color:#fff}
+.now-link{display:inline-flex;align-items:center;gap:12px;font-weight:600;padding:10px 0}
+.now-link:hover{color:#ffb3a6}
+.hero-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-bottom:44px}
+.hero-strip a{border-top:1px solid rgba(255,255,255,.45);padding-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start}
+.hero-strip .num{font-size:13px;font-weight:600;color:rgba(255,255,255,.9);padding-top:7px}
+.hero-strip h3{font-size:27px;font-weight:600}
+.hero-strip p{margin-top:8px;color:rgba(255,255,255,.92);font-size:15.5px}
+.hero-strip .arr{font-size:20px;padding-top:4px;transition:transform .25s}
+.hero-strip a:hover .arr{transform:translateX(5px)}
+.hero-strip a:hover h3{color:#ffb3a6}
+
+/* ---------- who ---------- */
+.who{background:var(--paper);padding:118px 0 130px}
+.who h2{font-size:clamp(32px,3.05vw,44px);line-height:1.16;max-width:1260px;letter-spacing:-.04em;margin-top:34px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:96px}
+.stat{border-top:1px solid var(--line);padding-top:34px}
+.stat .val{font-family:"Inter Tight";font-size:clamp(48px,4.6vw,70px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat p{margin-top:16px;color:var(--muted);font-size:16px}
+
+/* ---------- services ---------- */
+.services{background:var(--white);padding:128px 0 140px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.3fr) 400px;gap:56px;align-items:end}
+.sec-head h2{margin-top:30px}
+.sec-side p{font-size:20px;line-height:1.5;color:#33383b}
+.sec-side .btn{margin-top:30px}
+.svc-row{display:flex;gap:16px;margin-top:76px;height:570px}
+.svc{position:relative;flex:1;border-radius:10px;overflow:hidden;background:var(--beige);text-align:left;padding:0;transition:flex .75s cubic-bezier(.65,0,.2,1);min-width:0}
+.svc.active{flex:2.15}
+.svc img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .7s,transform 1.2s}
+.svc.active img.bg{opacity:1;transform:scale(1)}
+.svc .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,13,15,.72),rgba(10,13,15,0) 55%);opacity:0;transition:opacity .7s}
+.svc.active .shade{opacity:1}
+.svc .num{position:absolute;top:28px;left:30px;font-weight:700;font-size:15px;z-index:2}
+.svc.active .num{color:#fff}
+.svc .plus{position:absolute;top:22px;right:22px;width:42px;height:42px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:400;z-index:2;transition:opacity .3s,transform .3s}
+.svc.active .plus{opacity:0;transform:rotate(45deg)}
+.svc .body{position:absolute;left:30px;right:30px;bottom:30px;z-index:2}
+.svc h3{font-size:clamp(30px,2.6vw,44px);font-weight:600;transition:color .4s}
+.svc.active h3{color:#fff;font-size:clamp(40px,3.6vw,58px)}
+.svc .desc{margin-top:14px;font-size:17px;line-height:1.5;color:#3e4340;max-width:430px}
+.svc .body{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.svc.active .body{transform:translateY(-4px)}
+.svc.active .desc{color:rgba(255,255,255,.96);font-size:19px}
+.svc .view{display:none;margin-top:24px}
+.svc.active .view{display:inline-flex}
+
+/* ---------- programme ---------- */
+.programme{background:#15181b;color:#fff;padding:128px 0 130px}
+.programme .sec-side p{color:rgba(255,255,255,.92)}
+.programme .btn-outline{border-color:rgba(255,255,255,.5);color:#fff}
+.programme .btn-outline:hover{background:#fff;color:var(--ink)}
+.gantt{margin-top:78px;background:#22272c;border-radius:12px;padding:34px 34px 0;overflow:hidden}
+.gantt-grid{position:relative}
+.g-row{display:grid;grid-template-columns:210px 1fr;align-items:center;min-height:74px;border-top:1px solid rgba(255,255,255,.1)}
+.g-row.head{min-height:46px;border-top:0}
+.g-label{font-size:17px;font-weight:500;padding-right:18px}
+.g-head-label{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.g-track{position:relative;height:100%;background-image:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:calc(100%/22) 100%}
+.g-weeks{display:grid;grid-template-columns:repeat(22,1fr);height:100%;align-items:center}
+.g-weeks span{text-align:center;font-size:13px;color:rgba(255,255,255,.85);font-weight:500}
+.g-weeks span.now{color:#fff;font-weight:700}
+.g-bar{position:absolute;top:50%;transform:translateY(-50%);transform-origin:0 50%;height:38px;border-radius:5px;display:flex;align-items:center;padding:0 14px;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.g-bar.done{background:#fff;color:var(--ink)}
+.g-bar.now{background:var(--red-bright);color:#fff}
+.g-bar.planned{background:rgba(255,255,255,.22)}
+.g-thumb{position:absolute;top:50%;transform:translateY(-50%);width:64px;height:46px;object-fit:cover;border-radius:5px;border:2px solid rgba(255,255,255,.85)}
+.g-today{position:absolute;top:38px;bottom:34px;width:2px;background:var(--red-bright);z-index:3;transform-origin:50% 0}
+.gantt.in .g-bar{animation:barGrow 1.1s cubic-bezier(.65,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes barGrow{from{transform:translateY(-50%) scaleX(0)}to{transform:translateY(-50%) scaleX(1)}}
+.gantt.in .g-today{animation:todayDraw 1.2s .35s cubic-bezier(.65,0,.2,1) both}
+@keyframes todayDraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.g-today-tag{position:absolute;bottom:0;transform:translateX(-50%);background:var(--red-bright);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.1em;padding:7px 12px;border-radius:4px}
+.g-foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin:26px -34px 0;padding:22px 34px 26px;font-size:12.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.g-legend{display:flex;gap:28px;flex-wrap:wrap}
+.g-legend span{display:inline-flex;align-items:center;gap:9px}
+.g-legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.prog-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px}
+.prog-notes article{border-top:1px solid rgba(255,255,255,.35);padding-top:26px}
+.prog-notes .num{font-size:13px;font-weight:600;color:rgba(255,255,255,.88)}
+.prog-notes h3{font-size:27px;font-weight:600;margin:14px 0 14px}
+.prog-notes p{color:rgba(255,255,255,.9);line-height:1.55;font-size:16.5px;max-width:360px}
+</style>
+</head>
+<body>
+<style>
+/* ---------- projects ---------- */
+.projects{background:var(--paper);padding:128px 0 140px}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 24px;margin-top:76px}
+.proj-grid .proj:nth-child(n+3){grid-column:span 1}
+.proj-row2{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.proj{text-align:left;padding:0;width:100%}
+.proj .ph{position:relative;border-radius:8px;overflow:hidden}
+.proj .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .ph img{transform:scale(1.045)}
+.proj-grid .ph{aspect-ratio:1.62}
+.proj-row2 .ph{aspect-ratio:.94}
+.tag{position:absolute;top:16px;left:16px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:4px;z-index:2}
+.proj h3{font-size:27px;font-weight:600;margin-top:22px;transition:color .25s}
+.proj:hover h3{color:var(--red)}
+.proj .meta{margin-top:9px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- process ---------- */
+.process{background:var(--white);padding:128px 0 136px;text-align:center}
+.process .eyebrow{justify-content:center}
+.process h2{margin-top:30px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:78px;text-align:left}
+.step{border:1px solid var(--line);border-radius:10px;padding:28px 26px 34px;transition:border-color .3s,transform .3s;background:#fff}
+.step:hover{border-color:rgba(20,23,26,.55);transform:translateY(-5px)}
+.step .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.step .num{color:var(--red);font-weight:700;font-size:14px}
+.step .when{background:var(--beige2);font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:7px 10px;border-radius:4px;white-space:nowrap}
+.step h3{font-size:26px;font-weight:600;margin:26px 0 16px;transition:color .25s}
+.step:hover h3{color:var(--red)}
+.step p{color:var(--muted);line-height:1.58;font-size:16px}
+
+/* ---------- reviews ---------- */
+.reviews{background:var(--beige);padding:128px 0 140px}
+.rev-grid{display:grid;grid-template-columns:1.35fr .72fr 1fr;gap:24px;margin-top:76px}
+.rev-feature{position:relative;border-radius:10px;overflow:hidden;min-height:640px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:38px}
+.rev-feature img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rev-feature .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,12,.86) 8%,rgba(8,10,12,.25) 55%,rgba(8,10,12,.12))}
+.rev-feature .tag{top:22px;left:38px}
+.rev-feature .inner{position:relative;z-index:2}
+.squares{display:flex;gap:5px}
+.squares i{width:13px;height:13px;background:#fff;display:block}
+.squares.red i{background:var(--red-bright)}
+.rev-feature blockquote{font-family:"Inter Tight";font-size:clamp(30px,2.5vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.16;margin-top:24px}
+.rev-feature .sub{margin-top:20px;font-size:18px;color:rgba(255,255,255,.9)}
+.person{display:flex;align-items:center;gap:16px;margin-top:30px}
+.person img{width:54px;height:54px;object-fit:cover;border-radius:5px}
+.person .name{font-weight:600;font-size:17px}
+.person .where{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.92;margin-top:4px}
+.rev-mid{display:grid;grid-template-rows:1.5fr 1fr;gap:24px}
+.rating-card{background:var(--red);color:#fff;border-radius:10px;padding:32px;display:flex;flex-direction:column}
+.rating-card .eyebrow::before{background:#fff}
+.rating-card .big{font-family:"Inter Tight";font-size:clamp(84px,7vw,124px);font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:clamp(28px,4.5vw,58px)}
+.rating-card .squares{margin:22px 0 18px}
+.rating-card p{font-size:17px;line-height:1.45;color:#fff}
+.ontime-card{background:var(--ink);color:#fff;border-radius:10px;padding:32px;display:flex;flex-direction:column;justify-content:center}
+.ontime-card .big{font-family:"Inter Tight";font-size:64px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.ontime-card p{margin-top:14px;color:rgba(255,255,255,.92);font-size:16.5px}
+.rev-cards{display:grid;grid-template-rows:1fr 1fr;gap:24px}
+.rev-card{background:#fff;border-radius:10px;padding:32px;display:flex;flex-direction:column}
+.rev-card p{font-size:20px;line-height:1.45;margin-top:24px}
+.rev-card .person{margin-top:auto;padding-top:28px}
+.rev-card .person .where{color:var(--muted);opacity:1}
+
+/* ---------- manager ---------- */
+.manager{background:var(--paper);padding:128px 0 140px}
+.manager-stage{position:relative;margin-top:80px;border-radius:12px;overflow:hidden;min-height:700px}
+.manager-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.manager-card{position:absolute;left:34px;bottom:34px;width:min(470px,calc(100% - 68px));background:#fff;border-radius:12px;padding:34px 36px 22px;box-shadow:0 24px 60px rgba(10,13,15,.28)}
+.manager-card .person{margin:0 0 8px}
+.manager-card .person img{width:66px;height:66px}
+.manager-card .person .name{font-size:20px}
+.manager-card .person .where{color:var(--muted)}
+.spec{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;padding:19px 0;border-bottom:1px solid var(--line);align-items:center}
+.spec dt{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.spec dd{font-size:17.5px;font-weight:500}
+.report-card{position:absolute;top:34px;right:34px;width:min(400px,calc(100% - 68px));background:#fff;border-radius:12px;padding:28px 30px 24px;box-shadow:0 24px 60px rgba(10,13,15,.28)}
+.report-card .rc-top{display:flex;justify-content:space-between;gap:16px;font-size:12.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.report-card .rc-top .wk{color:var(--muted)}
+.report-card h3{font-size:27px;font-weight:600;margin:16px 0 18px}
+.report-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.report-thumbs img{width:100%;height:76px;object-fit:cover;border-radius:5px}
+.report-card ul{list-style:none;margin-top:20px;display:grid;gap:14px}
+.report-card li{display:flex;gap:13px;align-items:center;font-size:16.5px}
+.check{width:22px;height:22px;flex:none;border-radius:5px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.check svg{width:13px;height:13px}
+.report-card .sent{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+
+/* ---------- faq ---------- */
+.faq{background:var(--white);padding:128px 0 140px}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:80px}
+.faq h2{margin-top:30px}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;text-align:left;padding:28px 0;font-family:"Inter Tight";font-size:clamp(22px,2vw,29px);font-weight:600;letter-spacing:-.025em}
+.faq-icon{width:42px;height:42px;flex:none;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:24px;font-family:"Inter";font-weight:400;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s}
+.faq-item.open .faq-icon{transform:rotate(180deg);background:var(--red)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.65,0,.2,1)}
+.faq-a p{padding:0 70px 30px 0;color:#3d423f;font-size:17.5px;line-height:1.6;max-width:680px}
+.faq-item.open .faq-a{max-height:260px}
+
+/* ---------- cta / footer ---------- */
+.cta{background:var(--ink);color:#fff;padding:128px 0}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1.25fr) 440px;gap:64px;align-items:end}
+.cta h2{margin-top:30px;font-size:clamp(46px,5.4vw,80px)}
+.cta .lead{margin-top:28px;font-size:20px;line-height:1.55;color:rgba(255,255,255,.92);max-width:560px}
+.cta-actions{display:grid;gap:14px}
+.cta-actions .btn{justify-content:center;height:60px;font-size:17px}
+.cta-note{font-size:14.5px;color:rgba(255,255,255,.86);text-align:center;line-height:1.5}
+footer{background:#0e1113;color:#fff;padding:72px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px}
+.foot-grid p{color:rgba(255,255,255,.88);line-height:1.6;margin-top:20px;max-width:320px}
+.foot-grid h3{font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.82);font-family:"Inter";margin-bottom:18px}
+.foot-grid ul{list-style:none;display:grid;gap:6px}
+.foot-grid ul a{display:inline-block;padding:7px 0;font-size:16.5px}
+.foot-grid ul a:hover{color:#ffb3a6}
+.foot-base{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);margin-top:64px;padding-top:28px;color:rgba(255,255,255,.84);font-size:14.5px}
+
+/* ---------- dialog ---------- */
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100% - 40px));max-height:calc(100dvh - 48px);overflow:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(10,13,15,.62);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.dlg-body{padding:36px}
+.dlg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.dlg-body h3{font-size:34px;font-weight:600;line-height:1.08}
+.dlg-close{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:8px;font-size:22px;display:grid;place-items:center}
+.dlg-body .intro{margin-top:14px;color:var(--muted);line-height:1.55;font-size:16.5px}
+.dlg-body img.hero-img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:8px;margin-bottom:24px}
+form.est{display:grid;gap:16px;margin-top:26px}
+form.est label{display:grid;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+form.est input,form.est select,form.est textarea{font:inherit;font-size:16.5px;padding:14px 16px;border:1px solid rgba(20,23,26,.35);border-radius:8px;background:#fff;color:var(--ink);min-height:52px;width:100%}
+form.est textarea{min-height:96px;resize:vertical}
+.form-err{display:none;background:#fdeceb;color:#8f1408;border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.45}
+.form-err.show{display:block}
+.est-success{display:none;margin-top:26px}
+.est-success.show{display:block}
+.est-success .summary{background:var(--paper);border-radius:10px;padding:22px;white-space:pre-line;line-height:1.6;font-size:16px}
+.est-success .row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.dlg-list{list-style:none;margin-top:22px;display:grid;gap:0}
+.dlg-list li{display:flex;justify-content:space-between;gap:24px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.dlg-list li span:first-child{color:var(--muted)}
+.dlg-list li span:last-child{font-weight:600;text-align:right}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){
+  nav.main{display:none}.burger{display:grid}.head-phone{display:none}
+  .hero-grid{grid-template-columns:1fr;align-items:end}
+  .now-card{max-width:440px}
+  .sec-head,.cta-grid{grid-template-columns:1fr;gap:34px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .rev-grid{grid-template-columns:1fr 1fr}
+  .rev-feature{grid-column:1/-1;min-height:520px}
+  .faq-grid{grid-template-columns:1fr;gap:48px}
+  .g-row{grid-template-columns:150px 1fr}
+}
+@media(max-width:720px){
+  .wrap{width:calc(100% - 40px)}
+  header .bar{height:72px;gap:16px}
+  header .btn{display:none}
+  .hero-inner{min-height:0;padding-top:118px}
+  .hero h1{font-size:clamp(46px,13.5vw,62px)}
+  .hero-bg img{object-position:70% 58%}
+  .hero-sub{font-size:18.5px}
+  .hero-ctas{gap:10px}
+  .hero-ctas .btn{flex:1;justify-content:center;padding:0 10px;gap:8px;font-size:15px;white-space:nowrap}
+  .g-bar .extra{display:none}
+  .now-card{max-width:none}
+  .hero-strip{grid-template-columns:1fr;gap:0;padding-bottom:36px}
+  .hero-strip a{padding:18px 0}
+  .who,.services,.programme,.projects,.process,.reviews,.manager,.faq,.cta{padding:84px 0}
+  .stats{grid-template-columns:1fr 1fr;gap:36px 24px;margin-top:64px}
+  .svc-row{flex-direction:column;height:auto}
+  .svc{min-height:190px;flex:none}
+  .svc.active{min-height:440px}
+  .now-card p{white-space:normal}
+  .gantt{padding:24px 16px 0}
+  .g-row{grid-template-columns:1fr;min-height:0;padding:14px 0 16px}
+  .g-row.head{padding:0 0 10px}
+  .g-row.head .g-head-label{display:none}
+  .g-label{font-size:15px;padding:0 0 10px}
+  .g-track{height:40px}
+  .g-weeks span{font-size:12px}
+  .g-weeks span:nth-child(even){visibility:hidden}
+  .g-bar{font-size:12px;letter-spacing:.03em;padding:0 6px;height:34px;justify-content:center}
+  .g-thumb{display:none}
+  .g-foot{margin:22px -16px 0;padding:20px 16px 24px}
+  .prog-notes{grid-template-columns:1fr;gap:34px}
+  .proj-grid,.proj-row2{grid-template-columns:1fr;gap:44px}
+  .proj-row2 .ph{aspect-ratio:1.25}
+  .steps{grid-template-columns:1fr}
+  .rev-grid{grid-template-columns:1fr}
+  .rev-feature{min-height:520px;padding:28px}
+  .rev-feature .tag{left:28px}
+  .manager-stage{min-height:0;display:grid;gap:16px;overflow:visible;border-radius:0}
+  .manager-stage>img{position:relative;height:340px;border-radius:12px}
+  .manager-card,.report-card{position:relative;inset:auto;width:100%}
+  .faq-a p{padding-right:0}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .dlg-body{padding:28px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header id="siteHeader">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Beamhurst home">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V5h16v15h-4.5V9.5h-7V20H4z" fill="#fff"/></svg></span>
+      Beamhurst
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#about">About</a>
+    </nav>
+    <div class="head-right">
+      <a class="head-phone" href="tel:+13035550142">(303) 555-0142</a>
+      <button class="btn btn-white" type="button" data-open-estimate>Get an estimate <span class="arr" aria-hidden="true">→</span></button>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="wrap">
+      <a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#about">About</a>
+      <button class="btn btn-white" type="button" data-open-estimate>Get an estimate <span class="arr" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="/templates/beamhurst/img-01.jpg" alt="Two-storey timber and glass house at dusk among evergreen trees" fetchpriority="high"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">General contractor · Lic. #GC-204817</p>
+        <h1><span class="line"><span>We build the house</span></span><span class="line"><span>you drew.</span></span></h1>
+        <p class="hero-sub">One team from the first sketch to the final coat, at the price we quoted and on the day we promised.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-white" type="button" data-open-estimate>Plan my project <span class="arr" aria-hidden="true">→</span></button>
+          <a class="btn btn-ghost" href="#projects">See our projects <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <aside class="now-card" aria-label="Featured project">
+        <p class="now-label" id="nowLabel">Now showing · 1 of 5</p>
+        <h3 id="nowTitle">Cedar Ridge house</h3>
+        <p id="nowMeta">Evergreen, CO · 4 bedrooms · built in 11 months</p>
+        <div class="now-thumbs" role="group" aria-label="Choose a featured project">
+          <button type="button" data-now="0" aria-pressed="true" aria-label="Show Cedar Ridge house"><img src="/templates/beamhurst/img-02.jpg" alt="Cedar Ridge house, a new home in Evergreen"></button>
+          <button type="button" data-now="1" aria-pressed="false" aria-label="Show Juniper Court"><img src="/templates/beamhurst/img-03.jpg" alt="Juniper Court, a new home in Littleton"></button>
+          <button type="button" data-now="2" aria-pressed="false" aria-label="Show Larkspur kitchen"><img src="/templates/beamhurst/img-04.jpg" alt="Larkspur kitchen renovation in Boulder"></button>
+          <button type="button" data-now="3" aria-pressed="false" aria-label="Show Maple Street extension"><img src="/templates/beamhurst/img-05.jpg" alt="Maple Street extension under construction in Denver"></button>
+          <button type="button" data-now="4" aria-pressed="false" aria-label="Show Pine Hollow"><img src="/templates/beamhurst/img-06.jpg" alt="Pine Hollow, a new home in Golden"></button>
+        </div>
+        <button class="now-link" type="button" id="nowLink">See the project <span aria-hidden="true">→</span></button>
+      </aside>
+    </div>
+    <div class="hero-strip">
+      <a href="#services" data-svc-link="0"><span class="num">01</span><span><h3>New homes</h3><p>From a bare lot to the keys</p></span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="#services" data-svc-link="1"><span class="num">02</span><span><h3>Extensions</h3><p>More room without moving</p></span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="#services" data-svc-link="2"><span class="num">03</span><span><h3>Renovations</h3><p>Whole-house and structural work</p></span><span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="who" id="about">
+  <div class="wrap">
+    <p class="eyebrow reveal">Who we are</p>
+    <h2 class="reveal d1">A design-and-build contractor. One contract, one team and one number, from the first sketch to the final coat of paint.</h2>
+    <div class="stats">
+      <div class="stat reveal"><div class="val"><span data-count="640">640</span></div><p>Projects finished since 1998</p></div>
+      <div class="stat reveal d1"><div class="val"><span data-count="96">96</span>%</div><p>Finished on the agreed day</p></div>
+      <div class="stat reveal d2"><div class="val"><span data-count="4.9" data-decimals="1">4.9</span></div><p>Average from 312 reviews</p></div>
+      <div class="stat reveal d3"><div class="val"><span data-count="10">10</span> yrs</div><p>Structural warranty on every build</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow reveal">What we build</p><h2 class="reveal d1">Three kinds of project.<br>One way of working.</h2></div>
+      <div class="sec-side reveal d2">
+        <p>Every project gets a fixed price, a written programme and a named site manager, whatever its size.</p>
+        <button class="btn btn-outline" type="button" id="allServicesBtn">All services <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="svc-row" id="svcRow">
+      <article class="svc active" data-svc="0" tabindex="0" role="button" aria-expanded="true" aria-label="New homes service">
+        <img class="bg" src="/templates/beamhurst/img-07.webp" alt="New timber home roofline and balcony among tall pine trees">
+        <div class="shade"></div><span class="num">01</span><span class="plus" aria-hidden="true">+</span>
+        <div class="body"><h3>New homes</h3><p class="desc">From a bare lot to the keys, designed and built by one team under one contract.</p>
+        <button class="btn btn-white view" type="button" data-view-service="0">View service <span class="arr" aria-hidden="true">→</span></button></div>
+      </article>
+      <article class="svc" data-svc="1" tabindex="0" role="button" aria-expanded="false" aria-label="Extensions service">
+        <img class="bg" src="/templates/beamhurst/img-08.jpg" alt="Glass rear extension on a brick house" loading="lazy">
+        <div class="shade"></div><span class="num">02</span><span class="plus" aria-hidden="true">+</span>
+        <div class="body"><h3>Extensions</h3><p class="desc">More room without moving. Rear, side and second-storey additions.</p>
+        <button class="btn btn-white view" type="button" data-view-service="1">View service <span class="arr" aria-hidden="true">→</span></button></div>
+      </article>
+      <article class="svc" data-svc="2" tabindex="0" role="button" aria-expanded="false" aria-label="Renovations service">
+        <img class="bg" src="/templates/beamhurst/img-09.webp" alt="Renovated living room with exposed wood beams" loading="lazy">
+        <div class="shade"></div><span class="num">03</span><span class="plus" aria-hidden="true">+</span>
+        <div class="body"><h3>Renovations</h3><p class="desc">Whole-house and structural work, down to the studs if needed.</p>
+        <button class="btn btn-white view" type="button" data-view-service="2">View service <span class="arr" aria-hidden="true">→</span></button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section class="programme" id="programme">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow reveal">How we keep time</p><h2 class="reveal d1">Every week<br>accounted for.</h2></div>
+      <div class="sec-side reveal d2">
+        <p>You get the full build programme before you pay a deposit, and a marked-up copy every Friday until we hand over the keys.</p>
+        <button class="btn btn-outline" type="button" id="sampleReportBtn">See a sample report <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+
+    <div class="gantt reveal" role="img" aria-label="Live programme for the Maple Street extension: groundworks done weeks 1 to 4, frame done weeks 5 to 10, roof and weathertight on site now at week 14 of 22, first fix and finishes planned.">
+      <div class="gantt-grid" id="ganttGrid">
+        <div class="g-row head"><span class="g-head-label">Week</span><div class="g-weeks" id="gWeeks"></div></div>
+        <div class="g-row"><span class="g-label">Groundworks</span><div class="g-track">
+          <div class="g-bar done" style="left:0%;width:18.18%;--d:.05s">DONE<span class="extra">&nbsp;· WK 1 TO 4</span></div>
+          <img class="g-thumb" style="left:calc(18.18% + 10px)" src="/templates/beamhurst/img-10.jpg" alt="Site progress photo" loading="lazy">
+        </div></div>
+        <div class="g-row"><span class="g-label">Frame</span><div class="g-track">
+          <div class="g-bar done" style="left:18.18%;width:27.27%;--d:.2s">DONE<span class="extra">&nbsp;· WK 5 TO 10</span></div>
+          <img class="g-thumb" style="left:calc(45.45% + 10px)" src="/templates/beamhurst/img-11.png" alt="Site progress photo" loading="lazy">
+        </div></div>
+        <div class="g-row"><span class="g-label">Roof and weathertight</span><div class="g-track">
+          <div class="g-bar now" style="left:45.45%;width:18.18%;--d:.4s">ON SITE<span class="extra">&nbsp;NOW</span></div>
+        </div></div>
+        <div class="g-row"><span class="g-label">First fix</span><div class="g-track">
+          <div class="g-bar planned" style="left:63.63%;width:22.72%;--d:.55s"></div>
+        </div></div>
+        <div class="g-row"><span class="g-label">Finishes and handover</span><div class="g-track">
+          <div class="g-bar planned" style="left:86.36%;width:13.64%;--d:.7s"></div>
+        </div></div>
+        <div class="g-today" id="gToday" aria-hidden="true"></div>
+      </div>
+      <div class="g-foot">
+        <span>MAPLE STREET EXTENSION · LIVE PROGRAMME · UPDATED EVERY FRIDAY</span>
+        <div class="g-legend">
+          <span><i style="background:#fff"></i>DONE</span>
+          <span><i style="background:var(--red-bright)"></i>THIS WEEK</span>
+          <span><i style="background:rgba(255,255,255,.35)"></i>PLANNED</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prog-notes">
+      <article class="reveal"><span class="num">01</span><h3>Programme before deposit</h3><p>You see every stage and week in writing before any money changes hands.</p></article>
+      <article class="reveal d1"><span class="num">02</span><h3>A report every Friday</h3><p>Photos, what was done, what is next and any decision we need from you.</p></article>
+      <article class="reveal d2"><span class="num">03</span><h3>Late is on us</h3><p>If we miss the handover date for reasons in our control, we credit $500 a day.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow reveal">Finished work</p><h2 class="reveal d1">Built, handed over,<br>lived in.</h2></div>
+      <div class="sec-side reveal d2" style="align-self:end;text-align:right">
+        <button class="btn btn-outline" type="button" id="allProjectsBtn">All projects <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="proj-grid">
+      <button class="proj reveal" type="button" data-project="0">
+        <span class="ph" style="display:block"><img src="/templates/beamhurst/img-12.jpg" alt="Cedar Ridge house, white flat-roof home with a pool in daylight" loading="lazy"></span>
+        <h3>Cedar Ridge house</h3><p class="meta">EVERGREEN · 11 MONTHS · $1.24M</p>
+      </button>
+      <button class="proj reveal d1" type="button" data-project="1">
+        <span class="ph" style="display:block"><img src="/templates/beamhurst/img-13.jpg" alt="Juniper Court, dark timber and glass house with a reflecting pool at dusk" loading="lazy"></span>
+        <h3>Juniper Court</h3><p class="meta">LITTLETON · 10 MONTHS · $980K</p>
+      </button>
+    </div>
+    <div class="proj-row2">
+      <button class="proj reveal" type="button" data-project="2">
+        <span class="ph" style="display:block"><span class="tag">RENOVATION</span><img src="/templates/beamhurst/img-14.jpg" alt="Larkspur kitchen, plaster corridor with a long counter in sunlight" loading="lazy"></span>
+        <h3>Larkspur kitchen</h3><p class="meta">BOULDER · 9 WEEKS · $86K</p>
+      </button>
+      <button class="proj reveal d1" type="button" data-project="3">
+        <span class="ph" style="display:block"><span class="tag">EXTENSION</span><img src="/templates/beamhurst/img-15.webp" alt="Maple Street extension, workers in hard hats inside the timber frame in autumn" loading="lazy"></span>
+        <h3>Maple Street extension</h3><p class="meta">DENVER · 22 WEEKS · $186K</p>
+      </button>
+      <button class="proj reveal d2" type="button" data-project="4">
+        <span class="ph" style="display:block"><span class="tag">NEW HOME</span><img src="/templates/beamhurst/img-16.jpg" alt="Pine Hollow timber A-frame house with a deck among pine trees" loading="lazy"></span>
+        <h3>Pine Hollow</h3><p class="meta">GOLDEN · 12 MONTHS · $1.1M</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <p class="eyebrow reveal">The process</p>
+    <h2 class="reveal d1">Five steps, each<br>with a date.</h2>
+    <div class="steps">
+      <article class="step reveal"><div class="top"><span class="num">01</span><span class="when">Week 0</span></div><h3>Site visit</h3><p>We measure, photograph and listen. It is free, and takes about an hour.</p></article>
+      <article class="step reveal d1"><div class="top"><span class="num">02</span><span class="when">Weeks 1 to 6</span></div><h3>Design and price</h3><p>Drawings, a full specification and one fixed price, good for 60 days.</p></article>
+      <article class="step reveal d2"><div class="top"><span class="num">03</span><span class="when">Weeks 7 to 12</span></div><h3>Permits</h3><p>We file with the city and deal with every comment that comes back.</p></article>
+      <article class="step reveal d3"><div class="top"><span class="num">04</span><span class="when">22 weeks typical</span></div><h3>Build</h3><p>Your site manager is there every day. You get a report every Friday.</p></article>
+      <article class="step reveal d3"><div class="top"><span class="num">05</span><span class="when">Final week</span></div><h3>Handover</h3><p>A walk-round, a snag list closed out, the keys and a 10 year warranty.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow reveal">In their words</p><h2 class="reveal d1">Handed over on<br>the Friday we said.</h2></div>
+      <div class="sec-side reveal d2" style="align-self:end;text-align:right">
+        <button class="btn btn-outline" type="button" id="allReviewsBtn">Read all 312 reviews <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <article class="rev-feature reveal">
+        <img class="bg" src="/templates/beamhurst/img-17.webp" alt="Brick family house at dusk with warm lit windows" loading="lazy">
+        <div class="shade"></div>
+        <span class="tag">MAPLE STREET EXTENSION · $186,400 FIXED · 22 WEEKS</span>
+        <div class="inner">
+          <div class="squares" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div>
+          <blockquote>“They said 22 weeks and handed us the keys on the Friday of week 22.”</blockquote>
+          <p class="sub">The price on the invoice was the price on the contract.</p>
+          <div class="person">
+            <img src="/templates/beamhurst/img-18.jpg" alt="Portrait of Priya S." loading="lazy">
+            <div><div class="name">Priya S.</div><div class="where">MAPLE STREET EXTENSION, DENVER</div></div>
+          </div>
+        </div>
+      </article>
+      <div class="rev-mid">
+        <article class="rating-card reveal d1">
+          <p class="eyebrow">Rating</p>
+          <div class="big"><span data-count="4.9" data-decimals="1">4.9</span></div>
+          <div class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <p>Average from 312 verified reviews</p>
+        </article>
+        <article class="ontime-card reveal d2">
+          <div class="big"><span data-count="96">96</span>%</div>
+          <p>Finished on the agreed day</p>
+        </article>
+      </div>
+      <div class="rev-cards">
+        <article class="rev-card reveal d1">
+          <div class="squares red" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div>
+          <p>Our site manager sent a report every Friday with photos. We never had to chase anyone for an update.</p>
+          <div class="person">
+            <img src="/templates/beamhurst/img-19.jpg" alt="Portrait of Tom W." loading="lazy">
+            <div><div class="name">Tom W.</div><div class="where">JUNIPER COURT, LITTLETON</div></div>
+          </div>
+        </article>
+        <article class="rev-card reveal d2">
+          <div class="squares red" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div>
+          <p>We changed the kitchen layout halfway through. They priced the change in writing the same day and stuck to it.</p>
+          <div class="person">
+            <img src="/templates/beamhurst/img-20.webp" alt="Portrait of Alicia M." loading="lazy">
+            <div><div class="name">Alicia M.</div><div class="where">LARKSPUR KITCHEN, BOULDER</div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SITE MANAGER -->
+<section class="manager" id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow reveal">Who runs your job</p><h2 class="reveal d1">A named site manager,<br>on site every day.</h2></div>
+      <div class="sec-side reveal d2">
+        <p>Not a different crew each week. One person runs your project from groundworks to handover, and you have their number.</p>
+        <button class="btn btn-outline" type="button" id="meetTeamBtn">Meet the team <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="manager-stage reveal">
+      <img src="/templates/beamhurst/img-21.webp" alt="Site crew framing the timber walls of a house under construction" loading="lazy">
+      <aside class="report-card" aria-label="Sample Friday report">
+        <div class="rc-top"><span class="eyebrow" style="font-size:12px">Friday report</span><span class="wk">Week 14 of 22</span></div>
+        <h3>Maple Street extension</h3>
+        <div class="report-thumbs">
+          <img src="/templates/beamhurst/img-22.webp" alt="Site manager reviewing progress on site" loading="lazy">
+          <img src="/templates/beamhurst/img-23.webp" alt="Checking drawings against the build" loading="lazy">
+          <img src="/templates/beamhurst/img-24.png" alt="Reviewing plans with the crew" loading="lazy">
+        </div>
+        <ul>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M4 12.5 9.5 18 20 6"/></svg></span>Roof on and weathertight</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M4 12.5 9.5 18 20 6"/></svg></span>Windows and doors fitted</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M4 12.5 9.5 18 20 6"/></svg></span>First fix starts Monday</li>
+        </ul>
+        <p class="sent">Sent Friday 4:02 pm by Sam Okafor</p>
+      </aside>
+      <aside class="manager-card" aria-label="Your site manager">
+        <div class="person">
+          <img src="/templates/beamhurst/img-25.webp" alt="Portrait of Sam Okafor in a hard hat" loading="lazy">
+          <div><div class="name">Sam Okafor</div><div class="where">SITE MANAGER · YOUR JOB</div></div>
+        </div>
+        <dl>
+          <div class="spec"><dt>On site</dt><dd>Daily, 7 to 4</dd></div>
+          <div class="spec"><dt>Site walk with you</dt><dd>Every two weeks</dd></div>
+          <div class="spec"><dt>Phone answered</dt><dd>Mon to Fri, 7 to 5</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div><p class="eyebrow reveal">Questions</p><h2 class="reveal d1">Asked at every<br>first meeting.</h2></div>
+    <div class="reveal d1" id="faqList">
+      <div class="faq-item open">
+        <button class="faq-q" type="button" aria-expanded="true">Is the price really fixed?<span class="faq-icon" aria-hidden="true">−</span></button>
+        <div class="faq-a"><p>Yes. The contract lists one number and every allowance inside it. It changes only if you ask for a change, and we price that in writing first.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">How long does a project take?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>It depends on the size of the job. A typical extension runs about 22 weeks on site, and a new home around 11 months. Either way, you get the full programme in writing before you pay a deposit — and if we miss the handover date for reasons in our control, we credit $500 a day.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Do you handle design and permits?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Yes — that is the point of design-and-build. Drawings and a full specification come first (weeks 1 to 6), then we file with the city and deal with every comment that comes back (weeks 7 to 12). One contract covers all of it.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Can we live in the house during the work?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Often, yes — especially on extensions, where we can keep the existing house sealed and serviced while the new part goes up. On whole-house renovations it depends on the scope. We will tell you honestly at the site visit, before you commit to anything.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">What does the warranty cover?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Every build carries a 10 year structural warranty. Handover includes a walk-round and a snag list closed out before you get the keys, so the warranty is there for the things nobody could see coming.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / PRICING -->
+<section class="cta" id="pricing">
+  <div class="wrap cta-grid">
+    <div>
+      <p class="eyebrow reveal">Pricing</p>
+      <h2 class="reveal d1">Tell us what<br>you drew.</h2>
+      <p class="lead reveal d2">A free site visit, about an hour. Then drawings, a full specification and one fixed price, good for 60 days.</p>
+    </div>
+    <div class="cta-actions reveal d2">
+      <button class="btn btn-red" type="button" data-open-estimate>Get an estimate <span class="arr" aria-hidden="true">→</span></button>
+      <a class="btn btn-ghost" href="tel:+13035550142">Call (303) 555-0142 <span class="arr" aria-hidden="true">→</span></a>
+      <p class="cta-note">Mon to Fri, 7 to 5 · General contractor · Lic. #GC-204817</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V5h16v15h-4.5V9.5h-7V20H4z" fill="#fff"/></svg></span>Beamhurst</a>
+        <p>A design-and-build contractor. One contract, one team and one number, from the first sketch to the final coat of paint.</p>
+      </div>
+      <div><h3>Services</h3><ul>
+        <li><a href="#services" data-svc-link="0">New homes</a></li>
+        <li><a href="#services" data-svc-link="1">Extensions</a></li>
+        <li><a href="#services" data-svc-link="2">Renovations</a></li>
+      </ul></div>
+      <div><h3>Company</h3><ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About</a></li>
+      </ul></div>
+      <div><h3>Contact</h3><ul>
+        <li><a href="tel:+13035550142">(303) 555-0142</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#team">Who runs your job</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© Beamhurst · General contractor · Lic. #GC-204817</span>
+      <span>640 projects finished since 1998 · 96% on the agreed day</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ESTIMATE DIALOG -->
+<dialog id="estimateDlg" aria-labelledby="estimateTitle">
+  <div class="dlg-body">
+    <div class="dlg-top">
+      <div><p class="eyebrow">Get an estimate</p><h3 id="estimateTitle" style="margin-top:14px">Plan my project</h3></div>
+      <button class="dlg-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <p class="intro">Tell us what you drew. We will book a free site visit — about an hour — then give you drawings, a full specification and one fixed price, good for 60 days.</p>
+    <form class="est" id="estimateForm" novalidate>
+      <label>Project type
+        <select id="estType" required>
+          <option value="">Choose one…</option>
+          <option>New home</option><option>Extension</option><option>Renovation</option>
+        </select>
+      </label>
+      <label>Your name<input id="estName" type="text" autocomplete="name" placeholder="e.g. Priya S." required></label>
+      <label>Phone<input id="estPhone" type="tel" autocomplete="tel" placeholder="(303) 555-0100" required></label>
+      <label>Where is the project?<input id="estPlace" type="text" placeholder="e.g. Denver, CO"></label>
+      <label>What are you planning?<textarea id="estNotes" placeholder="Two-storey rear extension, kitchen and a bedroom above…"></textarea></label>
+      <p class="form-err" id="estErr" role="alert"></p>
+      <button class="btn btn-red" type="submit" style="justify-content:center;height:56px">Request my free site visit <span class="arr" aria-hidden="true">→</span></button>
+    </form>
+    <div class="est-success" id="estSuccess">
+      <p class="intro" style="margin:0 0 16px"><strong style="color:var(--ink)">Request ready.</strong> Copy it and call us on <a href="tel:+13035550142" style="text-decoration:underline">(303) 555-0142</a>, or keep it for the site visit.</p>
+      <div class="summary" id="estSummary"></div>
+      <div class="row">
+        <button class="btn btn-outline" type="button" id="estCopy">Copy request</button>
+        <a class="btn btn-red" href="tel:+13035550142">Call (303) 555-0142</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- INFO DIALOG -->
+<dialog id="infoDlg" aria-labelledby="infoTitle">
+  <div class="dlg-body">
+    <div class="dlg-top">
+      <h3 id="infoTitle">Project</h3>
+      <button class="dlg-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div id="infoBody" style="margin-top:20px"></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* header */
+var header = document.getElementById("siteHeader");
+var progress=document.getElementById("progress"), heroBg=document.querySelector(".hero-bg"), ticking=false;
+function onScroll(){
+  header.classList.toggle("solid", window.scrollY > window.innerHeight * 0.72);
+  if(reduced) return;
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.transform="scaleX("+(max>0?Math.min(window.scrollY/max,1):0)+")";
+    if(window.scrollY<window.innerHeight*1.2) heroBg.style.transform="translateY("+(window.scrollY*0.16)+"px)";
+  });
+}
+window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+var burger = document.getElementById("burger"), menu = document.getElementById("mobileMenu");
+burger.addEventListener("click", function(){
+  var open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  if(open) header.classList.add("solid"); else onScroll();
+});
+menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }); });
+
+/* hero featured project */
+var featured = [
+  {label:"Now showing · 1 of 5", title:"Cedar Ridge house", meta:"Evergreen, CO · 4 bedrooms · built in 11 months"},
+  {label:"Now showing · 2 of 5", title:"Juniper Court", meta:"Littleton, CO · new home · built in 10 months"},
+  {label:"Now showing · 3 of 5", title:"Larkspur kitchen", meta:"Boulder, CO · renovation · built in 9 weeks"},
+  {label:"Now showing · 4 of 5", title:"Maple Street extension", meta:"Denver, CO · extension · handed over in 22 weeks"},
+  {label:"Now showing · 5 of 5", title:"Pine Hollow", meta:"Golden, CO · new home · built in 12 months"}
+];
+var nowIndex=0, nowCard=document.querySelector(".now-card");
+var nowLabel=document.getElementById("nowLabel"), nowTitle=document.getElementById("nowTitle"), nowMeta=document.getElementById("nowMeta");
+document.querySelectorAll("[data-now]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    nowIndex = Number(btn.getAttribute("data-now"));
+    var f = featured[nowIndex];
+    nowLabel.textContent=f.label; nowTitle.textContent=f.title; nowMeta.textContent=f.meta;
+    nowCard.classList.remove("swap"); void nowCard.offsetWidth; nowCard.classList.add("swap");
+    document.querySelectorAll("[data-now]").forEach(function(b){ b.setAttribute("aria-pressed", String(b===btn)); });
+  });
+});
+
+/* services accordion */
+var svcs = Array.prototype.slice.call(document.querySelectorAll(".svc"));
+function activateSvc(i){
+  svcs.forEach(function(s,j){ s.classList.toggle("active", i===j); s.setAttribute("aria-expanded", String(i===j)); });
+}
+svcs.forEach(function(s,i){
+  s.addEventListener("click", function(e){ if(e.target.closest("[data-view-service]")) return; activateSvc(i); });
+  s.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); activateSvc(i); } });
+});
+document.querySelectorAll("[data-svc-link]").forEach(function(a){
+  a.addEventListener("click", function(){ activateSvc(Number(a.getAttribute("data-svc-link"))); });
+});
+
+/* gantt weeks + today line */
+var weeks = document.getElementById("gWeeks"), html="";
+for(var w=1; w<=22; w++){ html += '<span'+(w===14?' class="now"':'')+'>'+w+'</span>'; }
+weeks.innerHTML = html;
+function placeToday(){
+  var grid=document.getElementById("ganttGrid"), track=grid.querySelector(".g-track"), today=document.getElementById("gToday");
+  var gr=grid.getBoundingClientRect(), tr=track.getBoundingClientRect();
+  var x = (tr.left - gr.left) + tr.width * (14/22);
+  today.style.left = x + "px";
+  today.innerHTML = '<span class="g-today-tag">TODAY</span>';
+}
+placeToday(); window.addEventListener("resize", placeToday);
+
+/* reveals + counters */
+function animateCount(el){
+  var target=parseFloat(el.getAttribute("data-count")), dec=Number(el.getAttribute("data-decimals")||0);
+  if(reduced){ el.textContent=target.toFixed(dec); return; }
+  var start=null, dur=1500;
+  function tick(t){ if(!start)start=t; var p=Math.min((t-start)/dur,1), e=1-Math.pow(1-p,3);
+    el.textContent=(target*e).toFixed(dec); if(p<1) requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+}
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting) return;
+    en.target.classList.add("in");
+    en.target.querySelectorAll("[data-count]").forEach(animateCount);
+    if(en.target.hasAttribute("data-count")) animateCount(en.target);
+    io.unobserve(en.target);
+  });
+},{threshold:0,rootMargin:"0px 0px 14% 0px"});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+document.querySelectorAll(".rating-card,.ontime-card").forEach(function(el){ io.observe(el); });
+
+/* faq */
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var q=item.querySelector(".faq-q"), icon=item.querySelector(".faq-icon");
+  q.addEventListener("click", function(){
+    var willOpen=!item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach(function(o){
+      o.classList.remove("open"); o.querySelector(".faq-q").setAttribute("aria-expanded","false"); o.querySelector(".faq-icon").textContent="+";
+    });
+    if(willOpen){ item.classList.add("open"); q.setAttribute("aria-expanded","true"); icon.textContent="−"; }
+  });
+});
+
+/* dialogs */
+var estimateDlg=document.getElementById("estimateDlg"), infoDlg=document.getElementById("infoDlg");
+var lastFocus=null;
+function openDlg(dlg){ lastFocus=document.activeElement; if(typeof dlg.showModal==="function") dlg.showModal(); else dlg.setAttribute("open","");
+  var f=dlg.querySelector("select,input,button:not([data-close])"); if(f) setTimeout(function(){f.focus();},60); }
+function closeDlg(dlg){ if(dlg.open) dlg.close(); else dlg.removeAttribute("open"); if(lastFocus) lastFocus.focus(); }
+[estimateDlg,infoDlg].forEach(function(dlg){
+  dlg.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", function(){ closeDlg(dlg); }); });
+  dlg.addEventListener("click", function(e){ if(e.target===dlg) closeDlg(dlg); });
+});
+function openEstimate(type){
+  menu.classList.remove("open");
+  if(type) document.getElementById("estType").value=type;
+  openDlg(estimateDlg);
+}
+document.querySelectorAll("[data-open-estimate]").forEach(function(b){
+  b.addEventListener("click", function(e){ e.preventDefault(); openEstimate(); });
+});
+
+/* estimate form */
+var form=document.getElementById("estimateForm"), err=document.getElementById("estErr"),
+    success=document.getElementById("estSuccess"), summary=document.getElementById("estSummary");
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  var type=document.getElementById("estType").value.trim(),
+      name=document.getElementById("estName").value.trim(),
+      phone=document.getElementById("estPhone").value.trim(),
+      place=document.getElementById("estPlace").value.trim(),
+      notes=document.getElementById("estNotes").value.trim();
+  var problems=[];
+  if(!type) problems.push("choose a project type");
+  if(!name) problems.push("add your name");
+  if(phone.replace(/\D/g,"").length<7) problems.push("add a phone number we can reach you on");
+  if(problems.length){
+    err.textContent="Please "+problems.join(", ")+"."; err.classList.add("show"); success.classList.remove("show"); return;
+  }
+  err.classList.remove("show");
+  summary.textContent="Beamhurst — free site visit request\nProject: "+type+(place?" in "+place:"")+"\nName: "+name+"\nPhone: "+phone+(notes?"\nPlanning: "+notes:"");
+  success.classList.add("show");
+  success.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+});
+document.getElementById("estCopy").addEventListener("click", function(){
+  var btn=this, text=summary.textContent;
+  function done(){ btn.textContent="Copied"; setTimeout(function(){btn.textContent="Copy request";},2200); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ fallback(); }); }
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand("copy");}catch(_){} ta.remove(); done();
+  }
+});
+
+/* info dialog content */
+var infoTitle=document.getElementById("infoTitle"), infoBody=document.getElementById("infoBody");
+function showInfo(title, bodyHtml){ infoTitle.textContent=title; infoBody.innerHTML=bodyHtml; openDlg(infoDlg); }
+
+var projects=[
+ {name:"Cedar Ridge house", img:"/templates/beamhurst/img-12.jpg", alt:"Cedar Ridge house, white flat-roof home with a pool in daylight", rows:[["Type","New home"],["Where","Evergreen, CO"],["Built in","11 months"],["Fixed price","$1.24M"]], note:"Four bedrooms, designed and built by one team under one contract — from a bare lot to the keys."},
+ {name:"Juniper Court", img:"/templates/beamhurst/img-13.jpg", alt:"Juniper Court, dark timber and glass house with a reflecting pool at dusk", rows:[["Type","New home"],["Where","Littleton, CO"],["Built in","10 months"],["Fixed price","$980K"]], note:"“Our site manager sent a report every Friday with photos. We never had to chase anyone for an update.” — Tom W."},
+ {name:"Larkspur kitchen", img:"/templates/beamhurst/img-14.jpg", alt:"Larkspur kitchen, plaster corridor with a long counter in sunlight", rows:[["Type","Renovation"],["Where","Boulder, CO"],["Built in","9 weeks"],["Fixed price","$86K"]], note:"“We changed the kitchen layout halfway through. They priced the change in writing the same day and stuck to it.” — Alicia M."},
+ {name:"Maple Street extension", img:"/templates/beamhurst/img-15.webp", alt:"Maple Street extension, workers in hard hats inside the timber frame in autumn", rows:[["Type","Extension"],["Where","Denver, CO"],["Built in","22 weeks"],["Fixed price","$186,400"]], note:"“They said 22 weeks and handed us the keys on the Friday of week 22. The price on the invoice was the price on the contract.” — Priya S."},
+ {name:"Pine Hollow", img:"/templates/beamhurst/img-16.jpg", alt:"Pine Hollow timber A-frame house with a deck among pine trees", rows:[["Type","New home"],["Where","Golden, CO"],["Built in","12 months"],["Fixed price","$1.1M"]], note:"A timber house among the pines, handed over on the agreed day with a 10 year structural warranty."}
+];
+function showProject(i){
+  var p=projects[i];
+  var rows=p.rows.map(function(r){ return "<li><span>"+r[0]+"</span><span>"+r[1]+"</span></li>"; }).join("");
+  showInfo(p.name, '<img class="hero-img" src="'+p.img+'" alt="'+p.alt+'"><p class="intro" style="margin:0">'+p.note+'</p><ul class="dlg-list">'+rows+'</ul><button class="btn btn-red" type="button" id="infoEstimate" style="margin-top:26px;justify-content:center;width:100%;height:54px">Plan a project like this →</button>');
+  document.getElementById("infoEstimate").addEventListener("click", function(){ closeDlg(infoDlg); openEstimate(p.rows[0][1]); });
+}
+document.querySelectorAll("[data-project]").forEach(function(btn){
+  btn.addEventListener("click", function(){ showProject(Number(btn.getAttribute("data-project"))); });
+});
+document.getElementById("nowLink").addEventListener("click", function(){ showProject(nowIndex); });
+document.getElementById("allProjectsBtn").addEventListener("click", function(){
+  var items=projects.map(function(p,i){
+    return '<li><span>'+p.rows[1][1]+' · '+p.rows[2][1]+'</span><span><button type="button" data-dlg-project="'+i+'" style="font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:6px 0">'+p.name+' →</button></span></li>';
+  }).join("");
+  showInfo("All projects", '<p class="intro" style="margin:0">Built, handed over, lived in — five recent projects, each at the fixed price we quoted.</p><ul class="dlg-list">'+items+'</ul>');
+  infoBody.querySelectorAll("[data-dlg-project]").forEach(function(b){
+    b.addEventListener("click", function(){ showProject(Number(b.getAttribute("data-dlg-project"))); });
+  });
+});
+
+/* services dialogs */
+var services=[
+ {name:"New homes", type:"New home", desc:"From a bare lot to the keys, designed and built by one team under one contract.", rows:[["Design and price","Weeks 1 to 6"],["Permits","Weeks 7 to 12"],["Typical build","11 months"],["Warranty","10 years structural"]]},
+ {name:"Extensions", type:"Extension", desc:"More room without moving. Rear, side and second-storey additions.", rows:[["Design and price","Weeks 1 to 6"],["Permits","Weeks 7 to 12"],["Typical build","22 weeks"],["Warranty","10 years structural"]]},
+ {name:"Renovations", type:"Renovation", desc:"Whole-house and structural work, down to the studs if needed.", rows:[["Design and price","Weeks 1 to 6"],["Permits","Weeks 7 to 12"],["Typical build","9 weeks and up"],["Warranty","10 years structural"]]}
+];
+function showService(i){
+  var v=services[i];
+  var rows=v.rows.map(function(r){ return "<li><span>"+r[0]+"</span><span>"+r[1]+"</span></li>"; }).join("");
+  showInfo(v.name, '<p class="intro" style="margin:0">'+v.desc+' Every project gets a fixed price, a written programme and a named site manager, whatever its size.</p><ul class="dlg-list">'+rows+'</ul><button class="btn btn-red" type="button" id="svcEstimate" style="margin-top:26px;justify-content:center;width:100%;height:54px">Get an estimate →</button>');
+  document.getElementById("svcEstimate").addEventListener("click", function(){ closeDlg(infoDlg); openEstimate(v.type); });
+}
+document.querySelectorAll("[data-view-service]").forEach(function(b){
+  b.addEventListener("click", function(e){ e.stopPropagation(); showService(Number(b.getAttribute("data-view-service"))); });
+});
+document.getElementById("allServicesBtn").addEventListener("click", function(){
+  var items=services.map(function(v,i){
+    return '<li><span>'+v.desc+'</span><span><button type="button" data-dlg-service="'+i+'" style="font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:6px 0;white-space:nowrap">'+v.name+' →</button></span></li>';
+  }).join("");
+  showInfo("All services", '<p class="intro" style="margin:0">Three kinds of project. One way of working — a fixed price, a written programme and a named site manager.</p><ul class="dlg-list">'+items+'</ul>');
+  infoBody.querySelectorAll("[data-dlg-service]").forEach(function(b){
+    b.addEventListener("click", function(){ showService(Number(b.getAttribute("data-dlg-service"))); });
+  });
+});
+document.getElementById("sampleReportBtn").addEventListener("click", function(){
+  showInfo("Friday report — week 14 of 22",
+   '<p class="intro" style="margin:0">Maple Street extension · sent Friday 4:02 pm by Sam Okafor, your site manager.</p>'+
+   '<ul class="dlg-list"><li><span>Done this week</span><span>Roof on and weathertight</span></li>'+
+   '<li><span>Done this week</span><span>Windows and doors fitted</span></li>'+
+   '<li><span>Next</span><span>First fix starts Monday</span></li>'+
+   '<li><span>Handover</span><span>Week 22, as programmed</span></li></ul>'+
+   '<p class="intro">Every Friday you get photos, what was done, what is next and any decision we need from you.</p>');
+});
+document.getElementById("allReviewsBtn").addEventListener("click", function(){
+  showInfo("312 verified reviews",
+   '<p class="intro" style="margin:0">Beamhurst averages <strong style="color:var(--ink)">4.9</strong> from 312 verified reviews, and 96% of projects finish on the agreed day.</p>'+
+   '<ul class="dlg-list"><li><span>Priya S. · Denver</span><span>“Keys on the Friday of week 22”</span></li>'+
+   '<li><span>Tom W. · Littleton</span><span>“Never had to chase anyone”</span></li>'+
+   '<li><span>Alicia M. · Boulder</span><span>“Priced the change the same day”</span></li></ul>');
+});
+document.getElementById("meetTeamBtn").addEventListener("click", function(){
+  showInfo("Who runs your job",
+   '<p class="intro" style="margin:0">Not a different crew each week. One named site manager runs your project from groundworks to handover, and you have their number.</p>'+
+   '<ul class="dlg-list"><li><span>Site manager</span><span>Sam Okafor</span></li>'+
+   '<li><span>On site</span><span>Daily, 7 to 4</span></li>'+
+   '<li><span>Site walk with you</span><span>Every two weeks</span></li>'+
+   '<li><span>Phone answered</span><span>Mon to Fri, 7 to 5</span></li></ul>');
+});
+})();
+</script>
+</body>
+</html>

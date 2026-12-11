@@ -56,6 +56,13 @@ const TEMPLATE_NICHES = [
     description:
       "Plumbing sites with upfront pricing and booking.",
   },
+  {
+    name: "Renovation",
+    href: "/templates-renovation",
+    image: "/templates/covers/beamhurst-cover.jpg",
+    description:
+      "Design-and-build sites with projects, prices and programmes.",
+  },
 ];
 
 export default function Header() {
@@ -232,7 +239,7 @@ export default function Header() {
                       <div className="mega-top">
                         <div>
                           <span className="mono kicker">Template library</span>
-                          <strong>Five niches. Ready to make yours.</strong>
+                          <strong>Six niches. Ready to make yours.</strong>
                           <p>Premium website templates by industry — pick your niche, we customise it to your brand.</p>
                         </div>
                         <Link className="btn small" href="/templates">View all templates</Link>

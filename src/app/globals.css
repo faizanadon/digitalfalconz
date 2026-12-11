@@ -390,12 +390,12 @@ footer.site .brand{color:#fff}
 .mobile-services a{display:flex;align-items:flex-start;gap:9px;padding:8px 0;text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.35;white-space:normal}
 .mobile-services a .mega-icon{margin-top:1px}
 /* Templates mega-menu — hover-only nav item (not a link, Faizan
-   2026-12-10) opening five niche cards: image, name, two-line
+   2026-12-10) opening six niche cards: image, name, two-line
    description. Card rules are scoped under nav.links so they win over
    the generic nav link styling. Colours come from theme variables, so
    both themes work without dark-mode overrides. */
 .mega-trigger-static{cursor:default}
-.mega-niche-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.mega-niche-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 nav.links a.mega-niche-card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 10px 14px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 nav.links a.mega-niche-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16px 34px -18px rgba(0,0,0,.45)}
 .mega-niche-img{display:block;border-radius:9px;overflow:hidden;aspect-ratio:8/5;background:var(--beige)}

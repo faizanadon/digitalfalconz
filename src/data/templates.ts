@@ -11,7 +11,7 @@ export interface TemplateEntry {
   name: string;
   category: string;
   /** Niche this template belongs to (used to group the index page). */
-  niche: "retreats" | "lev" | "barbershops" | "electrical" | "plumbing";
+  niche: "retreats" | "lev" | "barbershops" | "electrical" | "plumbing" | "renovation";
   tagline: string;
   description: string;
   /** Hero image (Unsplash photo), used by the index/niche page heroes. */
@@ -360,5 +360,17 @@ export const TEMPLATES: TemplateEntry[] = [
       "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?q=80&w=1600&auto=format&fit=crop",
     cover: "/templates/covers/fixwell-plumbing-cover.jpg",
     href: "/templates/fixwell-plumbing",
+  },
+  {
+    slug: "beamhurst",
+    name: "Beamhurst — Design & Build",
+    category: "Renovation & Construction",
+    niche: "renovation",
+    tagline: "We build the house you drew.",
+    description:
+      "A design-and-build contractor website template: new homes, extensions and renovations, a live build programme, finished projects with prices, a five-step process, reviews and a free site-visit request.",
+    image: "/templates/beamhurst/img-01.jpg",
+    cover: "/templates/covers/beamhurst-cover.jpg",
+    href: "/templates/beamhurst",
   },
 ];

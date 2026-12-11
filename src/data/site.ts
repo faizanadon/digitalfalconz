@@ -595,6 +595,19 @@ export const pageMeta = {
     "source_file": "templates-plumbing",
     "publication_priority": "Core"
   },
+  "/templates-renovation": {
+    "page_type": "main",
+    "url_path": "/templates-renovation",
+    "canonical": "https://www.digitalfalconz.com/templates-renovation",
+    "seo_title": "Renovation Website Templates | DigitalFalconz",
+    "title_chars": 45,
+    "meta_description": "Website templates for renovation, extension and design-and-build contractors — finished projects with prices, written programmes and site-visit enquiries built in.",
+    "description_chars": 163,
+    "h1": "Renovation website templates",
+    "words": 400,
+    "source_file": "templates-renovation",
+    "publication_priority": "Core"
+  },
   "/templates/bali-retreat": {
     "page_type": "main",
     "url_path": "/templates/bali-retreat",
@@ -931,6 +944,19 @@ export const pageMeta = {
     "h1": "Fixwell Plumbing — fixed-price, within the hour",
     "words": 600,
     "source_file": "templates/fixwell-plumbing",
+    "publication_priority": "Core"
+  },
+  "/templates/beamhurst": {
+    "page_type": "main",
+    "url_path": "/templates/beamhurst",
+    "canonical": "https://www.digitalfalconz.com/templates/beamhurst",
+    "seo_title": "Beamhurst — Renovation Website Template | DigitalFalconz",
+    "title_chars": 56,
+    "meta_description": "A design-and-build contractor website template: new homes, extensions and renovations, a live build programme, projects with prices, process, reviews and a free site-visit request.",
+    "description_chars": 180,
+    "h1": "Beamhurst — we build the house you drew",
+    "words": 600,
+    "source_file": "templates/beamhurst",
     "publication_priority": "Core"
   }
 };

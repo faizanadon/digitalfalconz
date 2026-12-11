@@ -17,6 +17,7 @@ export default function TemplatesPage() {
   const barbershops = TEMPLATES.filter((t) => t.niche === "barbershops");
   const electrical = TEMPLATES.filter((t) => t.niche === "electrical");
   const plumbing = TEMPLATES.filter((t) => t.niche === "plumbing");
+  const renovation = TEMPLATES.filter((t) => t.niche === "renovation");
   return (
     <>
       <TwoColumnHero
@@ -58,8 +59,8 @@ export default function TemplatesPage() {
           <Reveal>
             <h2>Available templates</h2>
             <p className="plain-p">
-              Five niches live today — Retreats, LEV Testing &amp; Compliance,
-              Barbershops, Electrical and Plumbing — with more niches on the way. Each template is a
+              Six niches live today — Retreats, LEV Testing &amp; Compliance,
+              Barbershops, Electrical, Plumbing and Renovation — with more niches on the way. Each template is a
               complete, working site you can walk through before you commit.
             </p>
           </Reveal>
@@ -161,6 +162,27 @@ export default function TemplatesPage() {
             <Reveal>
               <p className="plain-p" style={{ marginTop: 20 }}>
                 <Link href="/templates-plumbing">See the plumbing templates →</Link>
+              </p>
+            </Reveal>
+          </div>
+          <div className="cat-block">
+            <Reveal>
+              <h2>Renovation</h2>
+              <p className="plain-p">
+                A design-and-build contractor template — Beamhurst, with new
+                homes, extensions and whole-house renovations under one
+                contract, a live build programme, finished projects with
+                prices and a free site-visit request.
+              </p>
+            </Reveal>
+            <Stagger className="card-grid">
+              {renovation.map((t) => (
+                <TemplateCard key={t.slug} t={t} />
+              ))}
+            </Stagger>
+            <Reveal>
+              <p className="plain-p" style={{ marginTop: 20 }}>
+                <Link href="/templates-renovation">See the renovation templates →</Link>
               </p>
             </Reveal>
           </div>
