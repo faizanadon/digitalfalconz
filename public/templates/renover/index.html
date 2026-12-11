@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Renover | Specialist Renovation Contractors in Ashford</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url(/templates/renover/font-1.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(/templates/renover/font-2.ttf) format('truetype');font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(/templates/renover/font-3.ttf) format('truetype');font-weight:100 900;font-display:swap}
+:root{--bg:#f4e3d2;--bg2:#f8ead9;--card:#fbf0e0;--card2:#f1ddc8;--ink:#17110c;--muted:#5f4c3c;--orange:#873d0b;--orange2:#9c4a10;--black:#14100d;--line:rgba(90,60,35,.18);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(244,227,210,.82);backdrop-filter:blur(14px)}
+.header-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px}
+.logo svg{width:21px;height:21px}
+nav.main{display:flex;gap:30px}nav.main a{text-decoration:none;font-size:15px;font-weight:500;padding:13px 2px}
+nav.main a:hover{color:var(--orange)}
+.call{background:var(--black);color:#f7e8d4;text-decoration:none;border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px;display:inline-flex;gap:9px;align-items:center}
+.menu-btn{display:none;background:var(--black);color:#f7e8d4;border:0;border-radius:999px;padding:12px 20px;font-weight:600;min-height:44px}
+.mobile-menu{display:none;padding:8px 28px 20px}.mobile-menu.open{display:grid;gap:4px}.mobile-menu a{text-decoration:none;font-weight:600;padding:12px 4px;border-top:1px solid var(--line)}
+/* hero */
+.hero{padding:100px 0 54px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:end}
+.badge{display:inline-flex;gap:10px;align-items:center;background:#f3ddc2;border-radius:999px;padding:7px 16px 7px 8px;color:var(--orange);font-weight:600;font-size:14.5px}
+.badge b{background:#fbf0e0;border-radius:999px;padding:4px 10px}
+h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,5.5vw,78px);line-height:.98;margin:24px 0 20px;letter-spacing:-.015em}
+.lede{font-size:19px;line-height:1.45;color:#3d2f24;max-width:480px;margin:0 0 30px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:16px;background:var(--black);color:#f7e8d4;border:0;border-radius:999px;padding:8px 8px 8px 26px;font-weight:600;font-size:16px;text-decoration:none}
+.btn .circ{width:46px;height:46px;border-radius:50%;background:#f3e2cf;color:var(--ink);display:grid;place-items:center;font-size:19px;transition:transform .3s}
+.btn:hover .circ{transform:rotate(45deg)}
+.btn.plain{padding:15px 26px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:42px;max-width:560px}
+.hero-stats>div{padding-right:18px}.hero-stats>div+div{border-left:1px solid #8a6f57;padding-left:22px}
+.hero-stats .num{font-family:'Instrument Serif',serif;font-size:46px;line-height:1}
+.hero-stats .lab{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#4a382a;margin-top:10px;line-height:1.35}
+/* before after */
+.ba{position:relative;overflow:hidden;border-radius:20px;border:7px solid #f9ecda;background:#d9c3aa;--pos:72%}
+.ba img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ba .before-img{clip-path:inset(0 calc(100% - var(--pos)) 0 0);filter:saturate(.55) brightness(1.04)}
+.ba .tag{position:absolute;top:22px;z-index:3;background:rgba(38,24,12,.58);color:#fff;padding:9px 18px;border-radius:999px;font-size:16px;backdrop-filter:blur(4px)}
+.ba .tag.b{left:22px}.ba .tag.a{right:22px;opacity:.75}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:rgba(255,255,255,.85);z-index:2;transform:translateX(-1px)}
+.ba .knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--black);color:#f7e8d4;display:grid;place-items:center;z-index:3;pointer-events:none}
+.ba .knob svg{width:27px;height:27px}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;z-index:4;margin:0;-webkit-appearance:none;appearance:none;background:transparent}
+.ba input[type=range]::-webkit-slider-runnable-track{background:transparent}
+.ba input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:100%;background:transparent;border:0}
+.ba input[type=range]::-moz-range-track{background:transparent}
+.ba input[type=range]::-moz-range-thumb{width:52px;height:100%;background:transparent;border:0;border-radius:0}
+.hero-ba{height:min(800px,calc(100svh - 148px));min-height:500px}
+.dots{display:flex;gap:8px;position:absolute;left:26px;bottom:22px;z-index:5}
+.dots button{width:40px;height:40px;min-height:40px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(40,25,15,.45);display:block}
+.dots button[aria-current=true] i{background:#fff;width:11px;height:11px}
+/* sections */
+section{padding:96px 0}
+.pill{display:inline-block;background:#efdbc4;border-radius:10px;padding:9px 16px;font-weight:600;font-size:15px}
+h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,5vw,68px);line-height:1.02;margin:24px 0 18px;letter-spacing:-.015em}
+.center{text-align:center}.center .sub{margin-inline:auto}
+.sub{font-size:18px;line-height:1.5;color:#46362a;max-width:560px;font-weight:500}
+.split-head{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;margin-bottom:52px}
+.split-head .sub{margin:0 0 8px}
+/* promise accordion */
+.promise{max-width:820px;margin:52px auto 0;display:grid;gap:18px}
+.promise-item{background:#f6e5d2;border-radius:18px;padding:8px 26px}
+.promise-item>button{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;text-align:left}
+.promise-item .big{font-family:'Instrument Serif',serif;font-size:44px;line-height:1}
+.promise-item .chip{background:#f3ddc0;color:var(--orange);border-radius:12px;padding:13px 18px;font-weight:600;font-size:16px;white-space:nowrap}
+.promise-item .chip span{display:inline-block;margin-left:8px;transition:transform .3s}
+.promise-item.open .chip span{transform:rotate(180deg)}
+.promise-body{border-top:1px solid var(--line);padding:20px 0 26px;color:#46362a;font-size:16.5px;line-height:1.55;max-width:560px}
+/* areas */
+.areas{padding:26px 0 10px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.areas h3{text-align:center;font-size:18px;margin:0 0 26px;line-height:1.35}
+.marquee{display:flex;gap:10px;width:max-content;animation:scroll 30s linear infinite}
+.marquee:hover{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.area-card{background:#f6e5d2;border-radius:14px;padding:34px 54px;font-weight:700;letter-spacing:.03em;color:#57422f;font-size:18px;white-space:nowrap}
+/* services */
+.svc-rows{display:grid;gap:20px}
+.svc-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.svc-card{border-radius:20px;padding:44px 48px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px;background:var(--card)}
+.svc-card.dark{background:#1c1713;color:#f6e7d3}
+.svc-icon{width:78px;height:78px;border-radius:50%;background:#fdf4e6;display:grid;place-items:center;color:var(--ink)}
+.dark .svc-icon{background:#0f0c0a;color:#f6e7d3}
+.svc-icon svg{width:36px;height:36px}
+.svc-title-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:44px}
+.svc-card h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.4vw,44px);margin:0}
+.chev{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:#f1ddc8;color:var(--ink);font-size:20px;transition:transform .3s}
+.dark .chev{background:#f6e7d3}
+.svc-row.open .chev{transform:rotate(180deg)}
+.svc-body{margin-top:20px;line-height:1.6;font-size:16.5px;color:#4c3a2c}
+.dark .svc-body{color:#dcc7ae}
+.svc-body ul{margin:14px 0 22px;padding-left:20px}
+.svc-body .btn{background:#873d0b;color:#fff;padding:13px 24px}
+.svc-img{min-height:320px;height:100%}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:64px}
+.step{background:var(--card);border-radius:20px;padding:70px 38px 48px;text-align:center;position:relative}
+.step-badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--orange2);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;padding:9px 18px;border-radius:10px}
+.step-orb{width:210px;height:210px;border-radius:50%;background:#fdf3e3;margin:0 auto 40px;display:grid;place-items:center}
+.step-orb svg{width:82px;height:82px}
+.step h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;margin:0 0 16px}
+.step p{color:#4c3a2c;line-height:1.55;font-size:16.5px;margin:0}
+/* cases */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.case-photo{position:relative;border-radius:24px;overflow:hidden;min-height:560px}
+.case-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case-photo::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(20,12,6,.78))}
+.case-quote{position:absolute;z-index:2;left:38px;right:38px;bottom:36px;color:#fdf3e3}
+.case-quote .qmark{font-family:'Instrument Serif',serif;font-size:64px;line-height:.5;display:block;margin-bottom:18px}
+.case-quote p{font-family:'Instrument Serif',serif;font-size:clamp(24px,2.4vw,31px);line-height:1.22;margin:0 0 20px}
+.case-quote .who{font-weight:600}.case-quote .who i{color:var(--orange2);font-style:normal;margin:0 6px}
+.case-info{background:#f6e5d2;border-radius:24px;padding:44px 48px;display:flex;flex-direction:column}
+.tag-chip{align-self:flex-start;background:#f3ddc0;color:var(--orange);font-weight:700;letter-spacing:.05em;font-size:13.5px;padding:10px 16px;border-radius:10px}
+.case-info h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,3.6vw,48px);margin:26px 0 30px;line-height:1.05}
+.case-info h4{margin:0 0 10px;font-size:17px}.case-info h4::before{content:"●";color:var(--orange2);font-size:10px;margin-right:10px;vertical-align:2px}
+.case-info p{color:#4c3a2c;line-height:1.55;font-size:16.5px;margin:0 0 30px}
+.case>*{min-width:0}
+.case-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:auto;padding-top:16px}
+.case-stats>div{min-width:0}
+.case-stats>div+div{border-left:1px solid var(--line);padding-left:22px}
+.case-stats .num{font-family:'Instrument Serif',serif;font-size:46px}
+.case-stats .lab{font-weight:600;color:#4c3a2c;margin-top:6px;font-size:15.5px}
+.guide{background:#f6e5d2;border-radius:24px;padding:40px 48px;display:flex;justify-content:space-between;align-items:center;gap:32px;margin-top:44px}
+.guide h3{font-size:25px;margin:0 0 12px}.guide p{color:#4c3a2c;margin:0;line-height:1.5;max-width:440px;font-weight:500}
+/* gallery */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g-card{text-align:left;border:0;background:none;padding:0;color:inherit}
+.g-card .g-img{height:360px}
+.g-meta-btn{display:block;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;color:inherit}
+.g-meta{background:var(--card);border-radius:20px;padding:30px 34px 36px;margin-top:12px;position:relative}
+.g-chips{display:flex;gap:10px;margin-bottom:20px}
+.g-chips span{background:#f3ddc0;color:var(--orange);font-weight:700;font-size:13px;letter-spacing:.05em;padding:9px 15px;border-radius:9px}
+.g-chips span+span{background:#f1ddc8;color:var(--ink);letter-spacing:0;font-size:14px}
+.g-arrow{position:absolute;top:30px;right:32px;color:var(--orange2);font-size:26px}
+.g-meta h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;margin:0 0 12px}
+.g-meta p{color:#4c3a2c;line-height:1.55;margin:0;font-size:16px}
+/* testimonials */
+.testi{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.t-card{background:var(--card);border-radius:20px;padding:34px;display:flex;flex-direction:column;gap:26px}
+.t-card p{font-size:18px;line-height:1.5;margin:0;font-weight:500}
+.t-who{display:flex;gap:14px;align-items:center;margin-top:auto}
+.t-who img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+.t-who b{display:block}.t-who span{color:var(--muted);font-size:14px}
+.t-meta{margin-left:auto;text-align:right;font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.5}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.faq-item{background:#f6e5d2;border-radius:16px;margin-bottom:12px}
+.faq-item>button{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:24px 28px;font-weight:600;font-size:17.5px}
+.faq-item .plus{flex:none;width:44px;height:44px;border-radius:50%;background:#f3ddc0;color:var(--orange);display:grid;place-items:center;font-size:20px;transition:transform .3s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-body{padding:0 28px 26px;color:#4c3a2c;line-height:1.6}
+/* cta footer */
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cta h2 em{font-style:italic}
+.cta-ba{height:480px}
+footer{border-top:1px solid var(--line);padding:44px 0 54px}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}.foot nav a{text-decoration:none;font-weight:500;padding:12px 0}
+.foot small{color:var(--muted);font-size:14px;line-height:1.7}
+/* dialog */
+dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:0;max-width:min(620px,calc(100vw - 32px));width:100%;box-shadow:0 30px 80px rgba(40,20,5,.35)}
+dialog::backdrop{background:rgba(30,18,8,.55);backdrop-filter:blur(3px)}
+.dlg-in{padding:38px}
+.dlg-in h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;margin:0 0 10px}
+.dlg-in .sub{font-size:16px}
+.dlg-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#f1ddc8;font-size:18px}
+form.quote{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+form.quote label{display:grid;gap:7px;font-weight:600;font-size:14px}
+form.quote .full{grid-column:1/-1}
+input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #d8bfa4;border-radius:12px;background:#fff8ee;color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.err{color:#a11;font-size:14px;font-weight:600;grid-column:1/-1;display:none}
+.summary{background:#f6e5d2;border-radius:16px;padding:22px;white-space:pre-wrap;line-height:1.6;font-size:15.5px;margin-top:20px;display:none}
+.dlg-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:13px 24px}
+.g-dlg img{width:100%;height:300px;object-fit:cover;border-radius:16px;margin-bottom:22px}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--orange2);width:0;z-index:60}
+header{transition:box-shadow .3s}header.scrolled{box-shadow:0 10px 34px rgba(60,35,15,.14)}
+:focus-visible{outline:2.5px solid var(--orange);outline-offset:3px;border-radius:6px}
+.ba .knob{transition:box-shadow .3s}.ba:hover .knob,.ba:focus-within .knob{box-shadow:0 0 0 7px rgba(20,16,13,.18)}
+.hero .badge,.hero h1,.hero .lede,.hero .btn,.hero-stats{animation:rise .8s ease both}
+.hero h1{animation-delay:.06s}.hero .lede{animation-delay:.12s}.hero .btn{animation-delay:.18s}.hero-stats{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ico{width:18px;height:18px;flex:none}
+.btn .circ svg{width:19px;height:19px}
+.chev svg,.plus svg{width:20px;height:20px;display:block;margin:auto}
+.promise-item .chip svg{width:16px;height:16px;vertical-align:-3px;margin-left:7px;transition:transform .3s}
+.promise-item.open .chip svg{transform:rotate(180deg)}
+.g-arrow svg{width:24px;height:24px}
+.dlg-close svg{width:18px;height:18px;display:block;margin:auto}
+.call svg{width:18px;height:18px}
+/* reveal */
+.reveal{transform:translateY(14px);transition:transform .7s ease}
+.reveal.in{transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{transform:none}}
+@media(max-width:900px){
+ nav.main,.call{display:none}.menu-btn{display:block}
+ .hero{padding-top:104px}.hero-grid,.split-head,.svc-row,.case,.gallery,.faq-grid,.cta-grid{grid-template-columns:1fr}
+ .hero-ba{height:480px;min-height:0}
+ .steps,.testi{grid-template-columns:1fr}
+ .svc-card{padding:34px 28px;min-height:0}.svc-row .svc-img{order:-1;min-height:260px;height:260px}
+ .case-photo{min-height:440px}.case-info{padding:34px 24px}.case-stats .num{font-size:32px}.case-stats>div+div{padding-left:14px}
+ .guide{flex-direction:column;align-items:flex-start;padding:32px 28px}
+ section{padding:68px 0}.wrap{padding:0 20px}
+ .promise-item .big{font-size:34px}.promise-item{padding:4px 20px}
+ .hero-stats .num{font-size:36px}
+ form.quote{grid-template-columns:1fr}
+ .step-orb{width:160px;height:160px}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header>
+ <div class="wrap header-in">
+  <a class="logo" href="#top" aria-label="Renove home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7M8 3.6l8 16.8M20.4 8L3.6 16M16 3.6L8 20.4M3.6 8l16.8 8"/></svg>Renove</a>
+  <nav class="main" aria-label="Main">
+   <a href="#work">Project</a><a href="#about">About</a><a href="#services">Services</a><a href="#guide">Blog</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="call" href="tel:+13055550142">Call us Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l1.5 5L8 10a13 13 0 0 0 6 6l2-2.5 5 1.5v4a2 2 0 0 1-2.2 2A18 18 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+ </div>
+ <div class="mobile-menu" id="mobileMenu">
+  <a href="#work">Project</a><a href="#about">About</a><a href="#services">Services</a><a href="#guide">Blog</a><a href="#contact">Contact</a><a href="tel:+13055550142">Call us Now — 1 (305) 555-0142</a>
+ </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero"><div class="wrap hero-grid">
+ <div>
+  <span class="badge"><b>500+</b> Homes Renovated in Ashford</span>
+  <h1>Your Home,<br>Renovated Right.</h1>
+  <p class="lede">One employed crew, a fixed price agreed upfront, and a two-year warranty on everything we build.</p>
+  <button class="btn" data-quote="">Get a Free Quote <span class="circ" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span></button>
+  <div class="hero-stats">
+   <div><div class="num"><span data-count="500">500</span>+</div><div class="lab">Home<br>Renovated</div></div>
+   <div><div class="num"><span data-count="15">15</span>+</div><div class="lab">Years in<br>Ashford</div></div>
+   <div><div class="num"><span data-count="100">100</span>%</div><div class="lab">In-House<br>Crew</div></div>
+  </div>
+ </div>
+ <div class="ba hero-ba" data-ba style="--pos:65%">
+  <img class="after-img" src="/templates/renover/img-01.jpg" alt="After: freestanding tub against a warm tan plaster wall with a draped towel">
+  <img class="before-img" src="/templates/renover/img-02.jpg" alt="Before: plain beige tiled bathroom with a white oval tub">
+  <span class="tag b">Before</span><span class="tag a">After</span>
+  <div class="handle"></div>
+  <div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7M8 3.6l8 16.8M20.4 8L3.6 16M16 3.6L8 20.4M3.6 8l16.8 8"/></svg></div>
+  <input type="range" min="4" max="96" value="65" aria-label="Drag to compare the bathroom before and after renovation">
+  <div class="dots" role="group" aria-label="Comparison position">
+   <button data-pos="65" aria-current="true" aria-label="Show mostly before"><i></i></button>
+   <button data-pos="50" aria-current="false" aria-label="Show half and half"><i></i></button>
+   <button data-pos="30" aria-current="false" aria-label="Show mostly after"><i></i></button>
+  </div>
+ </div>
+</div></div>
+
+<!-- ABOUT -->
+<section id="about"><div class="wrap">
+ <div class="center reveal">
+  <span class="pill">About us</span>
+  <h2>Built on a promise<br>we still keep.</h2>
+  <p class="sub">The team that plans your project is the same team that builds it no handoffs, no rotating crews.</p>
+ </div>
+ <div class="promise" id="promise"></div>
+</div></section>
+
+<!-- AREAS -->
+<div class="areas" aria-label="Areas we renovate in">
+ <h3>Renovating Homes<br>Across Ashford</h3>
+ <div class="marquee" id="marquee"></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services"><div class="wrap">
+ <div class="split-head reveal">
+  <div><span class="pill">How We Help</span><h2>Every Renovation,<br>Handled By a Team.</h2></div>
+  <p class="sub">Kitchens, bathrooms, extensions, and full homes planned, priced, and built by the same in-house crew.</p>
+ </div>
+ <div class="svc-rows" id="svcRows"></div>
+</div></section>
+
+<!-- PROCESS -->
+<section style="padding-top:20px"><div class="wrap">
+ <div class="center reveal"><h2>How a Renove<br>Project Runs</h2></div>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<!-- PROOF -->
+<section id="work" style="background:var(--bg2)"><div class="wrap">
+ <div class="split-head reveal">
+  <div><span class="pill">Proof, Not Promises</span><h2>Two Standout<br>Home Transformed.</h2></div>
+  <div><p class="sub" style="margin-bottom:24px">A closer look at two of the 500+ homes we've renovated, start to finish.</p>
+  <button class="btn plain" data-quote="">Start Your Renovation <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></button></div>
+ </div>
+ <div id="cases"></div>
+ <div class="guide reveal" id="guide">
+  <div><h3>The Renove Renovation Budget Guide</h3><p>A plain-language breakdown of what renovations actually cost in Ashford.</p></div>
+  <button class="btn plain" id="downloadGuide"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4.5 19.5h15"/></svg> Download</button>
+ </div>
+</div></section>
+
+<!-- GALLERY -->
+<section><div class="wrap">
+ <div class="split-head reveal">
+  <div><span class="pill">Recent Work</span><h2>A gallery of<br>Transformed.</h2></div>
+  <div><p class="sub" style="margin-bottom:24px">A sample of recent projects across Ashford kitchens, bathrooms, extensions, and full homes.</p>
+  <a class="btn plain" href="#gallery">Explore Our Work <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></a></div>
+ </div>
+ <div class="gallery" id="gallery"></div>
+</div></section>
+
+<!-- TESTIMONIALS -->
+<section style="padding-top:20px"><div class="wrap">
+ <div class="center reveal"><span class="pill">Client Satisfaction</span><h2>What Our Client say</h2></div>
+ <div class="testi" id="testi" style="margin-top:48px"></div>
+</div></section>
+
+<!-- FAQ -->
+<section style="padding-top:20px"><div class="wrap faq-grid">
+ <div class="reveal">
+  <span class="pill">Common Questions</span>
+  <h2>What clients Ask Before hiring us</h2>
+  <p class="sub">Can't find your question here? Call us directly we're happy to talk through your project before you commit to anything.</p>
+  <p style="margin-top:26px"><a class="btn plain" href="tel:+13055550142">Call 1 (305) 555-0142</a></p>
+ </div>
+ <div id="faq"></div>
+</div></section>
+
+<!-- CTA -->
+<section class="cta" id="contact" style="padding-top:20px"><div class="wrap cta-grid">
+ <div class="reveal">
+  <span class="pill">Begin your Transformation</span>
+  <h2>Let's <em>Redesign</em> the way you live.</h2>
+  <p class="sub">A free on-site consultation, a response within 24 hours, and a plan built around your home not a template.</p>
+  <p style="margin-top:30px"><button class="btn" data-quote="">Book a Consultation <span class="circ" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span></button></p>
+ </div>
+ <div class="ba cta-ba reveal" data-ba style="--pos:55%">
+  <img class="after-img" src="/templates/renover/img-03.jpg" alt="After: warm renovated living room with sofa and plants">
+  <img class="before-img" src="/templates/renover/img-04.jpg" alt="Before: plain, sparsely furnished living room">
+  <span class="tag b">Before</span><span class="tag a">After</span>
+  <div class="handle"></div>
+  <div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7M8 3.6l8 16.8M20.4 8L3.6 16M16 3.6L8 20.4M3.6 8l16.8 8"/></svg></div>
+  <input type="range" min="4" max="96" value="55" aria-label="Drag to compare before and after">
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+ <a class="logo" href="#top" style="font-size:26px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7M8 3.6l8 16.8M20.4 8L3.6 16M16 3.6L8 20.4M3.6 8l16.8 8"/></svg>Renove</a>
+ <nav aria-label="Footer"><a href="#work">Project</a><a href="#about">About</a><a href="#services">Services</a><a href="#guide">Blog</a><a href="#contact">Contact</a><a href="tel:+13055550142">1 (305) 555-0142</a></nav>
+ <small>© 2026 Renover Studio. Licensed &amp; insured.<br>Template by @hoppra</small>
+</div></footer>
+
+<!-- QUOTE DIALOG -->
+<dialog id="quoteDlg" aria-labelledby="quoteTitle">
+ <button class="dlg-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <div class="dlg-in">
+  <h3 id="quoteTitle">Get a Free Quote</h3>
+  <p class="sub">Tell us about your project. We respond within 24 hours and return a full itemized price within five working days of measuring your home.</p>
+  <form class="quote" id="quoteForm" novalidate>
+   <label>Your name<input name="name" autocomplete="name" required placeholder="e.g. Alex Morgan"></label>
+   <label>Phone<input name="phone" type="tel" autocomplete="tel" required placeholder="Best number to reach you"></label>
+   <label>Project type<select name="type" id="quoteType"><option>Home Extensions</option><option>Bathroom Fitting</option><option>Kitchen Renovation</option><option>Full Home Renovation</option><option>Not sure yet</option></select></label>
+   <label>Area in Ashford<select name="area"><option>Downtown</option><option>Riverside</option><option>Cedar Park</option><option>Brookline</option><option>Maple Grove</option><option>Sequoia Hills</option><option>Elsewhere nearby</option></select></label>
+   <label class="full">About the project<textarea name="msg" placeholder="Rooms, rough size, what you want to change, ideal start date…"></textarea></label>
+   <p class="err" id="quoteErr">Please add your name and a phone number so we can call you back.</p>
+   <div class="full dlg-actions" style="margin-top:4px">
+    <button class="btn plain" type="submit">Request my free quote</button>
+    <a class="btn ghost" href="tel:+13055550142">Call 1 (305) 555-0142</a>
+   </div>
+  </form>
+  <div class="summary" id="quoteSummary" role="status"></div>
+  <div class="dlg-actions" id="summaryActions" style="display:none">
+   <button class="btn plain" id="copySummary">Copy summary</button>
+   <span id="copyNote" style="align-self:center;font-weight:600;color:var(--orange)"></span>
+  </div>
+ </div>
+</dialog>
+
+<!-- GALLERY DIALOG -->
+<dialog id="galDlg" aria-labelledby="galTitle">
+ <button class="dlg-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <div class="dlg-in g-dlg">
+  <img id="galImg" alt="">
+  <div class="g-chips"><span id="galCat"></span><span id="galWeeks"></span></div>
+  <h3 id="galTitle"></h3>
+  <p class="sub" id="galDesc"></p>
+  <div class="dlg-actions"><button class="btn plain" id="galQuote">Start a project like this</button></div>
+ </div>
+</dialog>
+
+<script>
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* mobile menu */
+var menuBtn=$('#menuBtn'),mobileMenu=$('#mobileMenu');
+menuBtn.addEventListener('click',function(){var open=mobileMenu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open)});
+$$('#mobileMenu a').forEach(function(a){a.addEventListener('click',function(){mobileMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')})});
+
+/* before/after sliders */
+var burstSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7M8 3.6l8 16.8M20.4 8L3.6 16M16 3.6L8 20.4M3.6 8l16.8 8"/></svg>';
+var chevSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+var arrowSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg>';
+function baHTML(before,after,altB,altA,pos,label,cls){
+ return '<div class="ba '+(cls||'')+'" data-ba style="--pos:'+pos+'%">'+
+ '<img class="after-img" src="'+after+'" alt="'+altA+'" loading="lazy">'+
+ '<img class="before-img" src="'+before+'" alt="'+altB+'" loading="lazy">'+
+ '<div class="handle"></div><div class="knob">'+burstSvg+'</div>'+
+ '<input type="range" min="4" max="96" value="'+pos+'" aria-label="Drag to compare before and after: '+label+'"></div>';
+}
+function initBA(){
+$$('[data-ba]').forEach(function(ba){
+ var range=$('input[type=range]',ba);
+ range.addEventListener('input',function(){ba.style.setProperty('--pos',range.value+'%');
+  $$('.dots button',ba).forEach(function(d){d.setAttribute('aria-current',d.dataset.pos===range.value?'true':'false')})});
+ $$('.dots button',ba).forEach(function(d){d.addEventListener('click',function(){range.value=d.dataset.pos;range.dispatchEvent(new Event('input'))})});
+});
+}
+
+/* promise accordion */
+var promise=[
+ ['5 Days','to your Quote','We measure your home in person and return a full itemized price within five working days.'],
+ ['24 Hours','Response Time','Call or send a quote request and you will hear back from a real member of the crew within one working day — usually much sooner.'],
+ ['2 Years','Warranty','Every project includes a two-year workmanship warranty, separate from manufacturer warranties on materials and fixtures.'],
+ ['100%','Change-Order Free','A fixed quote after design and material selection, transparent daily updates, and zero unapproved change orders — that is the standard on every job.']
+];
+$('#promise').innerHTML=promise.map(function(p,i){
+ return '<div class="promise-item reveal'+(i===0?' open':'')+'"><button aria-expanded="'+(i===0)+'"><span class="big">'+p[0]+'</span><span class="chip">'+p[1]+''+chevSvg+'</span></button><div class="promise-body"'+(i===0?'':' hidden')+'>'+p[2]+'</div></div>';
+}).join('');
+
+/* areas marquee */
+var areas=['DOWNTOWN','RIVERSIDE','CEDAR PARK','BROOKLINE','MAPLE GROVE','SEQUOIA HILLS'];
+var areaHTML=areas.map(function(a){return '<div class="area-card">'+a+'</div>'}).join('');
+$('#marquee').innerHTML=areaHTML+areaHTML;
+
+/* services */
+var icons={
+ home:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6h-2v6H7a1 1 0 0 1-1-1v-9H3z"/></svg>',
+ bath:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 12h16a1 1 0 0 1 1 1 6 6 0 0 1-6 6h-1l1 2H13l-1-2H9a6 6 0 0 1-6-6 1 1 0 0 1 1-1zm2-7a3 3 0 0 1 3 3v2H7V8a1 1 0 1 0-2 0v1H3V8a3 3 0 0 1 3-3z"/></svg>',
+ kitchen:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v6H3V4a1 1 0 0 1 1-1zm-1 9h18v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm4 3v2h4v-2zm6-9v2h4V6z"/></svg>'
+};
+var services=[
+ {t:'Home Extensions',dark:false,before:'/templates/renover/img-05.jpg',after:'/templates/renover/img-06.jpg',altB:'Before: tan lounge chair by sheer-curtained windows',altA:'After: terrace sofas under autumn trees at dusk',pos:76,icon:'home',
+  body:'A second living area, a home office, or the kitchen-diner you have been sketching for years — added to the rear or side of your home and matched to the existing siding and roofline.',
+  list:['Design, planning and building control handled','Structure, roofing and glazing by our own crew','Finished, painted and ready to move into']},
+ {t:'Bathroom Fitting',dark:true,before:'/templates/renover/img-07.jpg',after:'/templates/renover/img-08.jpg',altB:'Before: dark marble vanity with black fittings',altA:'After: freestanding tub with draped towels by curtained windows',pos:76,icon:'bath',
+  body:'From a dated tub-shower combo to a curbless shower with heated floors. We strip back to the structure, re-run plumbing and electrics, and tile, fit and seal everything ourselves.',
+  list:['Wet rooms and curbless showers','Heated floors and bespoke vanities','Most bathrooms finished in two to three weeks']},
+ {t:'Kitchen Renovation',dark:false,before:'/templates/renover/img-09.jpg',after:'/templates/renover/img-10.jpg',altB:'Before: light kitchen with open shelves and a black gooseneck faucet',altA:'After: dark kitchen with warm under-cabinet lighting and a glass garden door',pos:50,icon:'kitchen',
+  body:'Walls opened, extraction and electrics re-run from scratch, and a layout rebuilt around how your family actually cooks — usually one generous island at the centre of it all.',
+  list:['Layout, cabinetry and worktops in one fixed price','Appliances, lighting and flooring included','Sealed-off, dust-contained working areas']},
+ {t:'Full Home Renovation',dark:true,before:'/templates/renover/img-11.jpg',after:'/templates/renover/img-12.jpg',altB:'Before: living room with an orange sofa and wooden sideboard',altA:'After: orange sofa facing a wood-panelled open-plan kitchen',pos:70,icon:'home',
+  body:'Whole-home transformations with one project manager for the entire job — one person to call, daily photo updates, and the same employed crew from strip-out to final walkthrough.',
+  list:['One fixed, itemized quote before work begins','Weekly programme updates, daily photos','Two-year warranty on everything we build']}
+];
+$('#svcRows').innerHTML=services.map(function(s,i){
+ var card='<div class="svc-card'+(s.dark?' dark':'')+'"><div class="svc-icon">'+icons[s.icon]+'</div>'+
+  '<div><div class="svc-title-row"><h3>'+s.t+'</h3><button class="chev" aria-expanded="false" aria-label="More about '+s.t+'">'+chevSvg+'</button></div>'+
+  '<div class="svc-body" hidden><p style="margin:0">'+s.body+'</p><ul>'+s.list.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul>'+
+  '<button class="btn" data-quote="'+s.t+'">Get a quote for this</button></div></div></div>';
+ var img=baHTML(s.before,s.after,s.altB,s.altA,s.pos,s.t,'svc-img');
+ return '<div class="svc-row reveal">'+(i===3?img+card:card+img)+'</div>';
+}).join('');
+$$('.svc-row').forEach(function(row){
+ var btn=$('.chev',row),body=$('.svc-body',row);
+ btn.addEventListener('click',function(){var open=row.classList.toggle('open');body.hidden=!open;btn.setAttribute('aria-expanded',open)});
+});
+$$('.promise-item').forEach(function(item){
+ var btn=$('button',item),body=$('.promise-body',item);
+ btn.addEventListener('click',function(){var open=item.classList.toggle('open');body.hidden=!open;btn.setAttribute('aria-expanded',open)});
+});
+
+/* process */
+var stepIcons=[
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.5H20v9.5h-6.5L10 18.5V15H8.5z"/><path d="M4 3.5h12.5v9.5H14"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="9" r="4.2"/><circle cx="8" cy="9" r="1.7" fill="#fdf3e3"/><path d="M15.5 7.6h5.5v2.8h-5.5z"/><path d="M4.6 16.2c2.2 2.9 6.6 2.9 8.8 0l-2.3-1.7c-1.3 1.4-2.9 1.4-4.2 0z"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 3.2l7.6 7.6-2.4 2.4-7.6-7.6z"/><path d="M10.4 5.9l7.7 7.7-1.7 1.7a2.1 2.1 0 0 1-3 0l-3.4-3.4a2.1 2.1 0 0 1 0-3z"/><path d="M9.8 13.2L4.2 18.8a1.9 1.9 0 0 0 2.7 2.7l5.6-5.6z"/></svg>'
+];
+var steps=[
+ ['STEP 01','Consultation','A free on-site visit where we measure the space, listen to your brief, and give you an honest sense of cost and timeline.'],
+ ['STEP 02','Design & Planning','Materials, layout, and a fixed itemized quote agreed and signed before any work begins, so there are no surprises later.'],
+ ['STEP 03','Build & renovate','Our own employed crew on-site daily, working to the programme we gave you, with weekly updates on progress.']
+];
+$('#steps').innerHTML=steps.map(function(s,i){
+ return '<div class="step reveal"><span class="step-badge">'+s[0]+'</span><div class="step-orb">'+stepIcons[i]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>';
+}).join('');
+
+/* cases */
+var cases=[
+ {cat:'HOME EXTENSION',t:'The Cedar Park Extension',img:'/templates/renover/img-13.jpg',alt:'The Cedar Park homeowners standing in their renovated home',
+  quote:'Other quotes were vague about who\'d actually be on-site. With Renover it was the same four people every day, and they finished exactly when they said they would.',
+  who:'David P.',where:'Cedar Park',
+  challenge:'This Cedar Park family had outgrown their living room years before they called us homework, hosting, and everything else happening in one space.',
+  solution:'Over ten weeks, our crew added a second living area at the rear of the property, matching the existing siding and roofline so closely that most visitors assume it was always there.',
+  stats:[[240,'+','Sq Ft Added'],[2100,'+','Hours On Site'],[0,'','Change Order']]},
+ {cat:'KITCHEN RENOVATION',t:'The Riverside Family Kitchen',img:'/templates/renover/img-14.jpg',alt:'The Riverside homeowners cooking together in their new kitchen',
+  quote:'We didn\'t just get a new kitchen we got a room we actually want to be in. Nothing about the price changed from the day we signed.',
+  who:'Rachel M.',where:'Riverside',
+  challenge:'This Riverside kitchen hadn\'t been touched since the house was built poor ventilation, one cook at a time, appliances wedged in wherever they\'d fit.',
+  solution:'We opened the wall to the dining area, re-ran the electrical and extraction from scratch, and rebuilt around a single island that finally gives the family room to cook together.',
+  stats:[[1000,'+','Sq Ft Reimagined'],[1200,'+','Hours On Site'],[0,'','Change Order']]}
+];
+$('#cases').innerHTML=cases.map(function(c,i){
+ var photo='<div class="case-photo reveal"><img src="'+c.img+'" alt="'+c.alt+'" loading="lazy"><div class="case-quote"><span class="qmark">&ldquo;</span><p>'+c.quote+'</p><div class="who">'+c.who+'<i>●</i>'+c.where+'</div></div></div>';
+ var info='<div class="case-info reveal"><span class="tag-chip">'+c.cat+'</span><h3>'+c.t+'</h3>'+
+  '<h4>Challenge</h4><p>'+c.challenge+'</p><h4>Solution</h4><p>'+c.solution+'</p>'+
+  '<div class="case-stats">'+c.stats.map(function(s){return '<div><div class="num"><span data-count="'+s[0]+'">'+s[0].toLocaleString()+'</span>'+s[1]+'</div><div class="lab">'+s[2]+'</div></div>'}).join('')+'</div></div>';
+ return '<div class="case">'+(i%2?info+photo:photo+info)+'</div>';
+}).join('');
+
+/* gallery */
+var gallery=[
+ {cat:'KITCHEN',weeks:'5 Weeks',t:'The Riverside Kitchen',before:'/templates/renover/img-15.jpg',after:'/templates/renover/img-16.jpg',altB:'Before: copper pans hanging on a warm kitchen wall',altA:'After: bright white kitchen with an island',pos:72,
+  d:'A cramped, closed-off kitchen opened up and rebuilt around a single island the whole family can finally cook at together.'},
+ {cat:'BATHROOM',weeks:'3 Weeks',t:'The Downtown Bathroom',before:'/templates/renover/img-17.jpg',after:'/templates/renover/img-18.jpg',altB:'Before: sculptural plaster bathroom with a curved niche',altA:'After: bright bathroom with a freestanding tub under the window',pos:72,
+  d:'A dated tub-shower combo replaced with a curbless shower and heated floors, finished in three weeks flat.'},
+ {cat:'EXTENSION',weeks:'9 Weeks',t:'The Brookline Extension',before:'/templates/renover/img-19.jpg',after:'/templates/renover/img-20.jpg',altB:'Before: dark timber cabin extension at sunset',altA:'After: curved wooden slat wall in warm light',pos:78,
+  d:'A rear extension added a home office without shrinking the backyard or changing the home\'s original look.'},
+ {cat:'EXTENSION',weeks:'10 Weeks',t:'The Cedar Park Extension',before:'/templates/renover/img-21.jpg',after:'/templates/renover/img-22.jpg',altB:'Before: pool pavilion with a daybed',altA:'After: pool terrace with tropical planting at dusk',pos:78,
+  d:'A second living area added to the rear of the property, matched so closely to the original home most visitors assume it was always there.'}
+];
+$('#gallery').innerHTML=gallery.map(function(g,i){
+ return '<div class="g-card reveal">'+baHTML(g.before,g.after,g.altB,g.altA,g.pos,g.t,'g-img')+
+ '<button class="g-meta g-meta-btn" data-gal="'+i+'" aria-label="View '+g.t+'"><span class="g-chips"><span>'+g.cat+'</span><span>'+g.weeks+'</span></span><span class="g-arrow" aria-hidden="true">'+arrowSvg+'</span><h3>'+g.t+'</h3><p>'+g.d+'</p></button></div>';
+}).join('');
+initBA();
+
+/* testimonials */
+var testi=[
+ ['Everyone who touched our house was actually a Renover employee. That was the whole reason we picked them over three other quotes.','Rachel M.','Riverside','Home Extentsion','6 Weeks','/templates/renover/img-23.jpg'],
+ ['Three weeks start to finish and it already feels like the best room in the house.','Marcus T.','Downtown, Ashford','Extension','3 Weeks','/templates/renover/img-24.jpg'],
+ ['They matched the new addition to the original house so well our neighbors didn\'t notice construction had even happened.','Lauren B.','Brookline, Ashford','Bathroom','2 Weeks','/templates/renover/img-25.jpg'],
+ ['They sealed off the kitchen properly and kept the mess contained. We barely noticed construction was happening most days.','Priya S.','Sequioia Hills Ahsford','Bathroom','4 Weeks','/templates/renover/img-26.jpg'],
+ ['Other quotes were vague about who\'d actually be on-site. With Renover it was the same four people every day, and they finished exactly when they said they would.','David P','Cedar Park','Kitchen','1 Week','/templates/renover/img-27.jpg'],
+ ['One project manager for the whole house meant we only ever had one person to call, for four months straight.','The Whitman Family','Maple Grove, Ashford','Kitchen','5 Weeks','/templates/renover/img-28.jpg']
+];
+$('#testi').innerHTML=testi.map(function(t){
+ return '<div class="t-card reveal"><p>'+t[0]+'</p><div class="t-who"><img src="'+t[5]+'" alt="Portrait of '+t[1]+'" loading="lazy"><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div><div class="t-meta">'+t[3]+'<br>'+t[4]+'</div></div></div>';
+}).join('');
+
+/* faq */
+var faq=[
+ ['Are you licensed and insured?','Yes — fully licensed general contractors, insured for every project we take on, with documentation available before work begins.'],
+ ['Do you offer a warranty?','Every project includes a two-year workmanship warranty, separate from manufacturer warranties on materials and fixtures.'],
+ ['How do you keep projects on budget?','A fixed quote after design and material selection, transparent daily updates, and zero unapproved change orders — that\'s the standard on every job.'],
+ ['What areas do you serve?','Ashford and surrounding areas, including Downtown, Riverside, Cedar Park, Brookline, Maple Grove, and Sequoia Hills.'],
+ ['Do I need to be home during construction?','No — most clients aren\'t. Your project manager holds a key or access code, secures the space at the end of each day, and sends daily photo updates so you always know what happened while you were out.'],
+ ['Can I make changes once the project has started?','Yes. Any change is priced and confirmed with you in writing before we act on it — nothing gets added to your invoice without a conversation first.'],
+ ['Do you offer financing?','We partner with a small number of renovation lenders and can walk you through financing options during your free consultation, alongside the fixed quote for your project.']
+];
+$('#faq').innerHTML=faq.map(function(f,i){
+ return '<div class="faq-item reveal'+(i===0?' open':'')+'"><button aria-expanded="'+(i===0)+'">'+f[0]+'<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-body"'+(i===0?'':' hidden')+'>'+f[1]+'</div></div>';
+}).join('');
+$$('.faq-item').forEach(function(item){
+ var btn=$('button',item),body=$('.faq-body',item);
+ btn.addEventListener('click',function(){var open=item.classList.toggle('open');body.hidden=!open;btn.setAttribute('aria-expanded',open)});
+});
+
+/* dialogs */
+var quoteDlg=$('#quoteDlg'),galDlg=$('#galDlg');
+function openQuote(type){
+ if(type)$('#quoteType').value=type;
+ if(!quoteDlg.open)quoteDlg.showModal();
+}
+document.addEventListener('click',function(e){
+ var q=e.target.closest('[data-quote]');if(q){openQuote(q.dataset.quote||'');return}
+ var c=e.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
+ var g=e.target.closest('[data-gal]');
+ if(g){var d=gallery[+g.dataset.gal];
+  $('#galImg').src=d.after;$('#galImg').alt=d.altA;$('#galCat').textContent=d.cat;$('#galWeeks').textContent=d.weeks;
+  $('#galTitle').textContent=d.t;$('#galDesc').textContent=d.d;
+  $('#galQuote').dataset.type=d.cat==='KITCHEN'?'Kitchen Renovation':d.cat==='BATHROOM'?'Bathroom Fitting':'Home Extensions';
+  galDlg.showModal();}
+});
+$('#galQuote').addEventListener('click',function(){galDlg.close();openQuote(this.dataset.type)});
+[quoteDlg,galDlg].forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+
+/* quote form */
+$('#quoteForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var f=new FormData(this),name=(f.get('name')||'').trim(),phone=(f.get('phone')||'').trim();
+ if(!name||phone.replace(/\D/g,'').length<7){$('#quoteErr').style.display='block';return}
+ $('#quoteErr').style.display='none';
+ var text='Renove — free quote request\nName: '+name+'\nPhone: '+phone+'\nProject: '+f.get('type')+'\nArea: '+f.get('area')+((f.get('msg')||'').trim()?'\nDetails: '+f.get('msg').trim():'')+'\n\nWe respond within 24 hours. Prefer to talk now? Call 1 (305) 555-0142.';
+ var s=$('#quoteSummary');s.textContent='Thanks, '+name.split(' ')[0]+' — your request is ready.\n\n'+text;
+ s.style.display='block';$('#summaryActions').style.display='flex';$('#copyNote').textContent='';
+ s.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+ $('#copySummary').onclick=function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){$('#copyNote').textContent='Copied ✓'});
+ };
+});
+
+/* budget guide download */
+$('#downloadGuide').addEventListener('click',function(){
+ var text=['THE RENOVE RENOVATION BUDGET GUIDE','A plain-language breakdown of what renovations actually cost in Ashford.','',
+ 'How our pricing works','- A free on-site consultation and measure.','- A full itemized, fixed price within five working days.','- Zero unapproved change orders: any change is priced and confirmed in writing first.','',
+ 'Typical timelines from recent Ashford projects','- Bathroom fitting: 2-3 weeks','- Kitchen renovation: about 5 weeks','- Home extension: 9-10 weeks','- Full home renovation: scoped and programmed before work begins','',
+ 'Every project includes','- One employed, in-house crew (no rotating subcontractors)','- A single project manager and daily photo updates','- A two-year workmanship warranty','',
+ 'Ready for your fixed price? Call 1 (305) 555-0142.'].join('\n');
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+ a.download='renove-renovation-budget-guide.txt';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+
+/* scroll progress + header shadow */
+var headerEl=document.querySelector('header'),progressEl=$('#progress');
+addEventListener('scroll',function(){
+ var h=document.documentElement,max=h.scrollHeight-innerHeight;
+ progressEl.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+ headerEl.classList.toggle('scrolled',h.scrollTop>10);
+},{passive:true});
+/* reveal + counters */
+function animateCount(el){
+ var target=+el.dataset.count;
+ if(reduced||target===0){el.textContent=target.toLocaleString('en-US');return}
+ var start=null;
+ function tick(ts){if(!start)start=ts;var p=Math.min((ts-start)/1400,1);
+  el.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString('en-US');
+  if(p<1)requestAnimationFrame(tick)}
+ requestAnimationFrame(tick);
+}
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');
+  $$('[data-count]',en.target).forEach(animateCount);
+  if(en.target.dataset&&en.target.dataset.count)animateCount(en.target);
+  io.unobserve(en.target)}});
+},{threshold:.15});
+$$('.reveal').forEach(function(el){io.observe(el)});
+$$('.hero-stats [data-count]').forEach(animateCount);
+</script>
+</body>
+</html>

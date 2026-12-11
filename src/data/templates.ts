@@ -469,4 +469,40 @@ export const TEMPLATES: TemplateEntry[] = [
     cover: "/templates/covers/grainhouse-cover.jpg",
     href: "/templates/grainhouse",
   },
+  {
+    slug: "plumb",
+    name: "Plumb — Design-Build Renovations",
+    category: "Renovation & Design-Build",
+    niche: "renovation",
+    tagline: "Renovations, drawn true.",
+    description:
+      "A design-build renovation website template drawn like an architectural sheet: a working cost estimator, a before-and-after slider, an animated drawing process, six projects with budgets and build times, a priced schedule of services and a site-visit booking flow.",
+    image: "/templates/plumb/img-05.jpg",
+    cover: "/templates/covers/plumb-cover.jpg",
+    href: "/templates/plumb",
+  },
+  {
+    slug: "renover",
+    name: "Renover — Renovation Contractors",
+    category: "Renovation & Construction",
+    niche: "renovation",
+    tagline: "Your home, renovated right.",
+    description:
+      "A warm, editorial home-renovation website template built around before-and-after sliders: extensions, bathrooms, kitchens and full-home renovations, case studies, a budget guide, a project gallery, testimonials, FAQs and a free-quote flow.",
+    image: "/templates/renover/img-01.jpg",
+    cover: "/templates/covers/renover-cover.jpg",
+    href: "/templates/renover",
+  },
+  {
+    slug: "harlow-birch",
+    name: "Harlow & Birch — Carpentry & Renovation",
+    category: "Carpentry & Renovation",
+    niche: "renovation",
+    tagline: "Built by hand. Built to last.",
+    description:
+      "A premium carpentry and renovation website template: kitchens, bathrooms, built-ins, hardwood flooring, decks and whole-home renovations with prices, a before-and-after transformation, team, projects, reviews, careers, guides and a multi-step free-estimate form.",
+    image: "/templates/harlow-birch/img-01.jpg",
+    cover: "/templates/covers/harlow-birch-cover.jpg",
+    href: "/templates/harlow-birch",
+  },
 ];

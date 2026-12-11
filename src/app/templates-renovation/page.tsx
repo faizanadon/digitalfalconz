@@ -41,16 +41,18 @@ export default function TemplatesRenovationPage() {
         }
       >
         <p className="lede">
-          <strong>One renovation template live, with more on the way.</strong>
+          <strong>Four renovation templates, four ways to win the job.</strong>
         </p>
         <p className="plain-p">
-          Beamhurst is a complete website for a design-and-build general
-          contractor — new homes, extensions and whole-house renovations
-          under one contract, at a fixed price and on a written programme.
-          Finished projects carry their timelines and prices, a live
-          programme shows every week accounted for, and a free site visit
-          starts the conversation. More renovation templates are coming
-          to this niche.
+          Beamhurst is a design-and-build general contractor — new homes,
+          extensions and whole-house renovations under one contract, at a
+          fixed price and on a written programme. Plumb is a Toronto
+          design-build studio drawn like an architectural sheet, with a
+          working cost estimator and priced schedule of services. Renover
+          sells the transformation itself, with before-and-after sliders
+          through extensions, kitchens and bathrooms. And Harlow &amp; Birch
+          is a carpentry-led renovation firm — built-ins, flooring, decks
+          and whole homes, with a multi-step free-estimate form.
         </p>
         <p>
           <Link className="btn" href="/contact">
@@ -67,9 +69,9 @@ export default function TemplatesRenovationPage() {
           <Reveal>
             <h2>The renovation templates</h2>
             <p className="plain-p">
-              One template live in this niche today — Beamhurst. A complete,
-              working site you can walk through before you commit, with more
-              renovation templates on the way.
+              Four templates live in this niche today — Beamhurst, Plumb,
+              Renover and Harlow &amp; Birch. Each one a complete, working
+              site you can walk through before you commit.
             </p>
           </Reveal>
           <Stagger className="card-grid">

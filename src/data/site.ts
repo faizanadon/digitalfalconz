@@ -1088,6 +1088,45 @@ export const pageMeta = {
     "words": 600,
     "source_file": "templates/grainhouse",
     "publication_priority": "Core"
+  },
+  "/templates/plumb": {
+    "page_type": "main",
+    "url_path": "/templates/plumb",
+    "canonical": "https://www.digitalfalconz.com/templates/plumb",
+    "seo_title": "Plumb — Renovation Website Template | DigitalFalconz",
+    "title_chars": 52,
+    "meta_description": "A design-build renovation website template drawn like an architectural sheet: cost estimator, before-and-after slider, projects with budgets, priced services and site-visit booking.",
+    "description_chars": 181,
+    "h1": "Plumb — renovations, drawn true",
+    "words": 600,
+    "source_file": "templates/plumb",
+    "publication_priority": "Core"
+  },
+  "/templates/renover": {
+    "page_type": "main",
+    "url_path": "/templates/renover",
+    "canonical": "https://www.digitalfalconz.com/templates/renover",
+    "seo_title": "Renover — Renovation Website Template | DigitalFalconz",
+    "title_chars": 54,
+    "meta_description": "A home-renovation contractor website template built around before-and-after sliders: extensions, bathrooms, kitchens, full-home renovations, case studies, gallery and free quotes.",
+    "description_chars": 179,
+    "h1": "Renover — your home, renovated right",
+    "words": 600,
+    "source_file": "templates/renover",
+    "publication_priority": "Core"
+  },
+  "/templates/harlow-birch": {
+    "page_type": "main",
+    "url_path": "/templates/harlow-birch",
+    "canonical": "https://www.digitalfalconz.com/templates/harlow-birch",
+    "seo_title": "Harlow & Birch — Renovation Website Template | DigitalFalconz",
+    "title_chars": 61,
+    "meta_description": "A carpentry and renovation website template: kitchens, bathrooms, built-ins, flooring, decks and whole-home renovations with prices, projects, reviews and a free-estimate form.",
+    "description_chars": 176,
+    "h1": "Harlow & Birch — built by hand, built to last",
+    "words": 600,
+    "source_file": "templates/harlow-birch",
+    "publication_priority": "Core"
   }
 };
 export const orgJsonLd = {

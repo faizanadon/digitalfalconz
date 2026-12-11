@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:,">
+<title>Harlow &amp; Birch | Carpentry &amp; Renovation in Portland</title>
+<meta name="description" content="Kitchens, bathrooms, built-ins and whole-home renovations in Portland, planned and built by our own team of 14 carpenters.">
+<style>
+@font-face{font-family:'Inter';src:url(/templates/harlow-birch/font-1.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url(/templates/harlow-birch/font-1.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Inter';src:url(/templates/harlow-birch/font-1.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Inter';src:url(/templates/harlow-birch/font-1.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/templates/harlow-birch/font-2.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/templates/harlow-birch/font-2.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--ink:#171513;--ink2:#26221f;--amber:#f2b35f;--amber2:#f6c47f;--brown:#7a5238;--cream:#f5f3f0;--cream2:#ece4da;--mut:#57524d;--line:#e2ddd6;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.02;margin:0;font-weight:600}
+h2{font-size:clamp(38px,4.2vw,58px)}p{line-height:1.55}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--brown);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.eyebrow:before{content:"";width:26px;height:1px;background:var(--brown)}
+.eyebrow.light{color:var(--amber)}.eyebrow.light:before{background:var(--amber)}
+.lead{font-size:clamp(18px,1.6vw,22px);color:var(--mut);line-height:1.55}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 24px;border-radius:9px;font-weight:600;font-size:16px;text-decoration:none;transition:.2s}
+.btn-amber{background:var(--amber);color:var(--ink)}.btn-amber:hover{background:var(--amber2)}
+.btn-ghost{border:1px solid rgba(255,255,255,.65);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:var(--ink2)}
+.ulink{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+section{padding:clamp(72px,8vw,128px) 0}
+.sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:52px}
+.sec-head .lead{margin:0 0 6px}
+/* topbar + header */
+.topbar{background:#86582f;color:#fff;font-family:'JetBrains Mono',monospace;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:40px}
+.topbar a{text-decoration:none;display:inline-flex;gap:10px;align-items:center;min-height:40px}
+.news-tag{border:1px solid rgba(255,255,255,.55);border-radius:4px;padding:1px 6px;font-size:12px}
+.topbar .right{display:flex;align-items:center;gap:14px}
+.topbar .x{min-width:36px;min-height:36px;color:#fff;font-size:16px}
+header{position:sticky;top:0;z-index:60;transition:.25s}
+.header-in{max-width:1288px;margin:0 auto;padding:16px 24px 0}
+.navpill{display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 16px 12px 24px;color:#fff;background:rgba(23,21,19,.28);backdrop-filter:blur(10px);transition:.25s}
+header.scrolled{background:#fff;border-bottom:1px solid var(--line)}
+header.scrolled .header-in{padding:0 24px;max-width:1288px}
+header.scrolled .navpill{border:0;border-radius:0;background:#fff;color:var(--ink);backdrop-filter:none;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;min-height:44px;white-space:nowrap}
+.logo-mark{width:17px;height:17px;background:currentColor;clip-path:polygon(0 0,72% 0,100% 28%,100% 100%,0 100%)}
+nav.main{display:flex;gap:6px;align-items:center}
+nav.main>a,nav.main .drop>button{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500;font-size:16px;border-radius:8px}
+nav.main>a:hover,nav.main .drop>button:hover{background:rgba(128,128,128,.14)}
+.drop{position:relative}.menu{position:absolute;top:calc(100% + 10px);left:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:260px;box-shadow:0 24px 50px rgba(0,0,0,.18);display:none}
+.drop.open .menu{display:block}
+.menu a{display:flex;justify-content:space-between;gap:16px;padding:11px 12px;border-radius:9px;text-decoration:none;font-weight:500;min-height:44px;align-items:center}
+.menu a:hover{background:var(--cream)}.menu a span{color:var(--mut);font-size:13.5px;font-weight:400}
+.head-right{display:flex;align-items:center;gap:18px}
+.phone{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-weight:600;min-height:44px;white-space:nowrap}
+.head-cta{background:var(--amber);color:var(--ink);font-weight:600;padding:13px 20px;border-radius:9px;min-height:48px}
+.burger{display:none;width:46px;height:46px;border:1px solid rgba(140,140,140,.5);border-radius:9px;font-size:20px}
+.mobile-menu{display:none;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:14px 24px 22px}
+.mobile-menu.open{display:block}.mobile-menu a{display:flex;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;min-height:50px;align-items:center}
+/* hero */
+.hero{margin-top:-92px;background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:0}
+.hero-bg{position:absolute;inset:0}.hero-bg img{width:100%;height:112%;object-fit:cover;object-position:center 38%}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,13,11,.94) 0%,rgba(15,13,11,.82) 38%,rgba(15,13,11,.34) 68%,rgba(15,13,11,.45) 100%),linear-gradient(0deg,rgba(15,13,11,.88),transparent 42%)}
+.hero .wrap{position:relative;z-index:2;padding-top:clamp(170px,19vw,258px)}
+.rating{display:inline-flex;align-items:center;gap:10px;background:rgba(23,21,19,.55);border:1px solid rgba(255,255,255,.12);padding:8px 16px 8px 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:13px;backdrop-filter:blur(6px)}
+.g-badge{width:28px;height:28px;border-radius:50%;background:#fff;color:#4285f4;display:grid;place-items:center;font-family:Inter;font-weight:700;font-size:17px}
+.stars{color:var(--amber);letter-spacing:2px;font-size:14px}.rating b{font-family:Inter;font-size:16px}
+.hero h1{font-size:clamp(50px,5.6vw,84px);margin:30px 0 26px;max-width:720px}
+.hero .sub{font-size:clamp(18px,1.55vw,22px);line-height:1.55;color:#e9e4dd;max-width:740px;margin:0 0 36px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-proof{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;border-top:1px solid rgba(255,255,255,.28);margin-top:clamp(64px,8vw,118px);padding:30px 0 38px}
+.proof{display:flex;gap:16px;align-items:flex-start}
+.proof .ic{width:46px;height:46px;flex:none;border:1px solid rgba(255,255,255,.4);border-radius:50%;display:grid;place-items:center}
+.proof b{font-size:18px;display:block;margin:2px 0 4px}.proof span{color:#cfc8bf;font-size:15px}
+.proof a{text-decoration:none}
+/* marquee */
+.marquee{background:var(--ink);color:#fff;border-top:1px solid rgba(255,255,255,.14);overflow:hidden;padding:20px 0}
+.mq-track{display:flex;gap:56px;width:max-content;animation:mq 34s linear infinite}
+.mq-track span{display:inline-flex;gap:12px;align-items:center;font-weight:600;white-space:nowrap;font-size:16px}
+.mq-track i{color:var(--amber);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* stats */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.manifesto{font-size:clamp(30px,3.1vw,45px);line-height:1.18;letter-spacing:-.03em;font-weight:600;margin:0}
+.stat-cells{display:grid;grid-template-columns:1fr 1fr}
+.stat{padding:24px 24px 28px 0;border-top:1px solid var(--line)}
+.stat:nth-child(even){border-left:1px solid var(--line);padding-left:24px}
+.stat:nth-child(3),.stat:nth-child(4){border-bottom:1px solid var(--line)}
+.stat small{color:var(--mut);font-size:15px;display:block;margin-bottom:8px}
+.stat b{font-size:clamp(52px,5vw,76px);letter-spacing:-.04em;font-weight:600;line-height:1}
+/* services */
+.cream{background:var(--cream)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:.94;text-align:left;padding:0;color:#fff;width:100%}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.svc:hover img{transform:scale(1.05)}
+.svc:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,13,11,.82),rgba(15,13,11,.08) 52%)}
+.svc .svc-in{position:absolute;z-index:2;left:24px;right:24px;bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-size:13.5px;font-weight:600;border:1px solid rgba(255,255,255,.45);background:rgba(23,21,19,.42);backdrop-filter:blur(5px);padding:5px 12px;border-radius:999px}
+.svc h3{font-size:clamp(23px,2vw,29px)}
+.svc .go{position:absolute;z-index:2;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:18px;opacity:0;transform:translateY(-6px);transition:.25s}
+.svc:hover .go,.svc:focus-visible .go{opacity:1;transform:none}
+/* transformation */
+.trans-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:center}
+.ba{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1.28;background:#ddd;touch-action:none;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#fff;z-index:3}
+.ba .knob{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;z-index:4;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:15px}
+.ba .tag{position:absolute;top:16px;z-index:4;background:#fff;border-radius:999px;padding:7px 14px;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.ba .tag.b{left:16px}.ba .tag.a{right:16px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:5;cursor:ew-resize;margin:0}
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-imgs{position:relative;padding-bottom:110px}
+.about-imgs .main{width:86%;aspect-ratio:.82;object-fit:cover;border-radius:16px}
+.about-imgs .small{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:1.08;object-fit:cover;border-radius:14px;border:8px solid var(--cream)}
+.visit-tag{position:absolute;top:16px;left:16px;background:#fff;border-radius:999px;padding:8px 15px;font-family:'JetBrains Mono',monospace;font-size:12.5px;z-index:2}
+.values{margin:36px 0;display:grid;gap:26px}
+.value{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.value .ic{color:var(--brown);font-size:21px;line-height:1.2}
+.value b{font-size:18px;display:block;margin-bottom:4px}.value span{color:var(--mut);font-size:15.5px;line-height:1.5}
+/* team */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.member{text-align:left;padding:0;width:100%}
+.member .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:.83;background:var(--cream2)}
+.member img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.member:hover img{transform:scale(1.04)}
+.member .plus{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;transition:.25s}
+.member:hover .plus{background:var(--amber);transform:rotate(90deg)}
+.member h3{font-size:22px;margin:18px 0 5px}.member p{color:var(--mut);margin:0;font-size:15.5px}
+/* projects */
+.proj-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
+.arrows{display:flex;gap:10px}
+.arrow{width:52px;height:52px;border:1px solid #c9c2b8;border-radius:50%;display:grid;place-items:center;font-size:19px;transition:.2s;background:transparent}
+.arrow:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.proj-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/2.55);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.proj-track::-webkit-scrollbar{display:none}
+.proj{scroll-snap-align:start;text-align:left;padding:0;width:100%}
+.proj .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1.18;background:var(--cream2)}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.proj:hover img{transform:scale(1.04)}
+.proj .ptag{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:999px;padding:7px 14px;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.proj-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px}
+.proj h3{font-size:23px;margin-bottom:6px}
+.proj .meta{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mut)}
+.proj .pgo{width:48px;height:48px;flex:none;border:1px solid #c9c2b8;border-radius:50%;display:grid;place-items:center;transition:.2s}
+.proj:hover .pgo{background:var(--ink);color:#fff}
+.progress{height:2px;background:#ddd6cc;margin:34px 0 26px;position:relative}
+.progress i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:40%;transition:width .3s}
+/* how */
+.dark{background:var(--ink);color:#fff}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.how-img{border-radius:16px;aspect-ratio:1.45;object-fit:cover;width:100%;margin-top:44px}
+.steps{position:relative}
+.steps:before{content:"";position:absolute;left:28px;top:30px;bottom:60px;width:1px;background:rgba(255,255,255,.22)}
+.step{display:grid;grid-template-columns:57px 1fr;gap:26px;padding:0 0 52px;position:relative}
+.step:last-child{padding-bottom:0}
+.step .num{width:57px;height:57px;border-radius:50%;background:var(--amber);color:var(--ink);display:grid;place-items:center;font-weight:600;font-size:16px;z-index:1}
+.step:last-child .num{background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.step h3{font-size:24px;margin:12px 0 10px}
+.step p{color:#c9c2b8;margin:0 0 16px;font-size:17px;max-width:560px}
+.step .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:8px 15px;font-weight:600;font-size:14.5px}
+.step .pill i{color:var(--amber);font-style:normal}
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:.85fr repeat(3,1fr);gap:20px;align-items:stretch}
+.rev-score{padding:8px 20px 8px 0}
+.rev-score .big{font-size:clamp(64px,6vw,92px);letter-spacing:-.05em;font-weight:600;line-height:1}
+.rev-card{background:var(--cream);border-radius:16px;padding:30px;display:flex;flex-direction:column;gap:18px}
+.rev-card .stars{font-size:17px}
+.rev-card blockquote{margin:0;font-size:18.5px;line-height:1.55;letter-spacing:-.01em;flex:1}
+.rev-who{display:flex;gap:13px;align-items:center}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--amber);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.rev-who b{display:block}.rev-who span{color:var(--mut);font-size:14px}
+/* partners */
+.partner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.partner{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px;display:flex;gap:18px;align-items:center;background:#fff}
+.partner .ic{width:52px;height:52px;flex:none;border-radius:50%;background:var(--cream2);display:grid;place-items:center;font-size:21px;color:var(--brown)}
+.partner b{font-size:18px;display:block;margin-bottom:3px}.partner span{color:var(--mut);font-size:14.5px}
+/* promise */
+.promise{background:var(--amber);color:var(--ink);padding:clamp(64px,7vw,100px) 0}
+.promise h2{max-width:900px}
+.promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:52px 0 44px}
+.promise .item{border-top:2px solid rgba(23,21,19,.75);padding-top:22px}
+.promise .item b{font-size:20px;display:block;margin-bottom:8px;letter-spacing:-.02em}
+.promise .item p{margin:0;color:#4a3a22;font-size:16.5px}
+.promise-ctas{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.promise .phone{font-size:19px}
+/* careers / news */
+.career-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.career-img{border-radius:16px;aspect-ratio:1.25;object-fit:cover;width:100%;margin-top:36px}
+.role{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;text-align:left;padding:26px 4px;border-bottom:1px solid var(--line);min-height:84px}
+.role:first-child{border-top:1px solid var(--line)}
+.role b{font-size:22px;letter-spacing:-.02em;display:block;margin-bottom:5px}
+.role span{color:var(--mut);font-size:15px}
+.role .pay{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--brown);white-space:nowrap}
+.role .rgo{width:46px;height:46px;flex:none;border:1px solid #c9c2b8;border-radius:50%;display:grid;place-items:center}
+.role:hover .rgo{background:var(--ink);color:#fff}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.article{text-align:left;padding:0;width:100%}
+.article .ph{border-radius:14px;overflow:hidden;aspect-ratio:1.35;background:var(--cream2)}
+.article img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.article:hover img{transform:scale(1.04)}
+.article .am{display:flex;gap:12px;align-items:center;margin:20px 0 10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mut)}
+.article .cat{color:var(--brown);border:1px solid #d8c6b4;padding:4px 11px;border-radius:999px}
+.article h3{font-size:23px;line-height:1.22}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
+.areas{margin-top:44px;background:var(--cream);border-radius:16px;padding:28px}
+.areas h3{font-size:20px;margin-bottom:16px}
+.area-chips{display:flex;flex-wrap:wrap;gap:9px}
+.area-chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:500;font-size:15px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:first-child{border-top:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:26px 2px;font-size:20px;font-weight:600;letter-spacing:-.02em;min-height:76px}
+.faq-q .fx{width:42px;height:42px;flex:none;border:1px solid #c9c2b8;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:400;transition:.25s}
+.faq-item.open .fx{background:var(--amber);border-color:var(--amber);transform:rotate(45deg)}
+.faq-a{display:none;padding:0 60px 28px 2px;color:var(--mut);font-size:17px;line-height:1.6}
+.faq-item.open .faq-a{display:block}
+/* estimate */
+.est-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:70px;align-items:start}
+.contact-rows{margin-top:40px;display:grid;gap:0}
+.crow{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line);align-items:flex-start}
+.crow:last-child{border-bottom:1px solid var(--line)}
+.crow .ic{width:46px;height:46px;flex:none;border-radius:50%;background:var(--cream);display:grid;place-items:center;color:var(--brown)}
+.crow small{color:var(--mut);display:block;font-size:14px;margin-bottom:3px}
+.crow b{font-size:17.5px}.crow a{text-decoration:none}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,40px);box-shadow:0 24px 60px rgba(23,21,19,.08)}
+.form-card h3{font-size:26px;margin-bottom:22px}
+.step-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:30px}
+.step-tab{border-top:3px solid var(--line);padding-top:10px;font-size:13.5px;font-weight:600;color:var(--mut);text-align:left;min-height:44px}
+.step-tab.on{border-color:var(--amber);color:var(--ink)}
+.fstep{display:none}.fstep.on{display:block}
+.fstep h4{font-size:21px;letter-spacing:-.02em;margin:0 0 18px}
+.opt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:16px 13px;text-align:left;min-height:78px;transition:.15s;background:#fff}
+.opt b{display:block;font-size:15.5px;margin-bottom:3px}.opt span{color:var(--mut);font-size:13px;line-height:1.35;display:block}
+.opt.sel{border-color:var(--ink);background:var(--cream);box-shadow:inset 0 0 0 1px var(--ink)}
+.field{margin-bottom:18px}.field label{display:block;font-weight:600;font-size:15px;margin-bottom:9px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #cfc8bd;border-radius:10px;padding:14px 15px;font:inherit;font-size:16px;background:#fff;min-height:52px;color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill-opt{border:1px solid #cfc8bd;border-radius:999px;padding:11px 17px;font-weight:500;min-height:46px;background:#fff}
+.pill-opt.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.err{color:#a3261a;font-size:14.5px;font-weight:500;min-height:22px;margin:8px 0}
+.form-nav{display:flex;justify-content:space-between;gap:14px;margin-top:24px;align-items:center}
+.btn-back{border:1px solid #cfc8bd;border-radius:9px;padding:13px 22px;font-weight:600;min-height:52px;background:#fff}
+.form-note{color:var(--mut);font-size:14px;text-align:center;margin-top:18px}
+.summary{background:var(--cream);border-radius:14px;padding:22px;font-size:15.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:20px 0;font-size:15px;line-height:1.5;color:var(--mut)}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ink)}
+/* cta + footer */
+.cta{background:var(--ink);color:#fff;text-align:left}
+.cta-grid{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.cta h2{font-size:clamp(40px,5vw,68px)}
+.cta p{color:#c9c2b8;font-size:19px;margin:16px 0 0}
+footer{background:var(--ink);color:#fff;border-top:1px solid rgba(255,255,255,.14);padding:76px 0 0;overflow:hidden}
+.foot-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr .7fr 1.1fr;gap:44px;padding-bottom:64px}
+.foot-grid h4{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:var(--amber);margin:0 0 18px}
+.foot-grid a{display:flex;align-items:center;min-height:38px;color:#ddd6cc;text-decoration:none;font-size:15.5px}
+.foot-grid a:hover{color:#fff}
+.foot-addr{color:#ddd6cc;line-height:1.65;font-size:15.5px}
+.hours{margin-top:20px;display:grid;gap:7px;font-size:15px;color:#c9c2b8}
+.hours div{display:flex;justify-content:space-between;gap:16px;max-width:300px}
+.news-form{display:flex;gap:9px;margin-top:16px}
+.news-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:13px 15px;color:#fff;font:inherit;min-height:50px}
+.news-form input::placeholder{color:#a89f94}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials a{width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.giant{font-size:clamp(58px,11.4vw,168px);font-weight:700;letter-spacing:-.05em;line-height:.92;text-align:center;white-space:nowrap;color:#fff}
+.foot-base{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding:22px 0 calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#a89f94;font-size:14px}
+.foot-base a{color:#ddd6cc;min-height:36px;display:inline-flex;align-items:center}
+/* dialog */
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,calc(100vw - 32px));width:100%;color:var(--ink);box-shadow:0 40px 100px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(15,13,11,.62);backdrop-filter:blur(4px)}
+.dlg-in{padding:clamp(26px,4vw,42px);position:relative;max-height:86vh;overflow:auto}
+.dlg-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:18px;z-index:2}
+.dlg-in img.hero-img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:14px;margin-bottom:24px}
+.dlg-in h3{font-size:32px;margin-bottom:14px;padding-right:44px}
+.dlg-in p{color:var(--mut);font-size:17px}
+.dlg-meta{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.dlg-meta span{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.dlg-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:15px 24px;border-radius:999px;font-weight:600;z-index:99;transition:.35s;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.ic svg,[data-icon] svg{width:20px;height:20px;display:block}
+.phone [data-icon] svg,.crow .ic svg{width:19px;height:19px}
+.value .ic svg{width:23px;height:23px}
+.partner .ic svg{width:24px;height:24px}
+.mq-track i svg{width:19px;height:19px}
+.step .pill i svg{width:16px;height:16px}
+.stars{display:inline-flex;gap:2px}.stars svg{width:17px;height:17px;fill:var(--amber)}
+.rev-score .stars svg,.rev-card .stars svg{width:20px;height:20px}
+.g-badge svg{width:19px;height:19px}
+#progressBar{position:fixed;top:0;left:0;height:3px;background:var(--amber);width:0;z-index:90}
+header.scrolled{box-shadow:0 10px 30px rgba(23,21,19,.10)}
+.marquee:hover .mq-track{animation-play-state:paused}
+dialog[open]{animation:dlgPop .32s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes dlgPop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.hero .rating,.hero h1,.hero .sub,.hero-ctas{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .sub{animation-delay:.18s}.hero-ctas{animation-delay:.28s}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+.svc-grid .reveal:nth-child(2),.team-grid .reveal:nth-child(2),.news-grid .reveal:nth-child(2){animation-delay:.07s}
+.svc-grid .reveal:nth-child(3),.team-grid .reveal:nth-child(3),.news-grid .reveal:nth-child(3){animation-delay:.14s}
+.svc-grid .reveal:nth-child(5){animation-delay:.07s}.svc-grid .reveal:nth-child(6){animation-delay:.14s}
+.reveal{opacity:1}
+.reveal.in{animation:fadeUp .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes fadeUp{from{opacity:.25;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(max-width:1080px){
+ nav.main,.head-right .phone{display:none}.burger{display:grid;place-items:center}
+ .svc-grid,.news-grid,.partner-grid{grid-template-columns:repeat(2,1fr)}
+ .team-grid{grid-template-columns:repeat(2,1fr)}
+ .rev-grid{grid-template-columns:1fr 1fr}.rev-score{grid-column:1/-1}
+ .foot-grid{grid-template-columns:1fr 1fr 1fr}
+ .opt-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ .wrap{padding:0 18px}.header-in{padding:12px 18px 0}header.scrolled .header-in{padding:0 18px}
+ .topbar .right span{display:none}.topbar{font-size:12px}
+ .head-cta{display:none}
+ .hero{margin-top:-82px}.hero .wrap{padding-top:158px}
+ .hero-proof{grid-template-columns:1fr;gap:20px}
+ .sec-head,.stats-grid,.trans-grid,.about-grid,.how-grid,.career-grid,.faq-grid,.est-grid{grid-template-columns:1fr;gap:40px}
+ .svc-grid,.news-grid,.partner-grid,.promise-grid,.rev-grid{grid-template-columns:1fr}
+ .rev-score{padding-right:0}
+ .proof b{white-space:normal}
+ .svc{aspect-ratio:1.15}
+ .proj-track{grid-auto-columns:86%}
+ .f2{grid-template-columns:1fr}
+ .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 20px}.foot-grid>*{min-width:0}.news-form{flex-wrap:wrap}.news-form input{flex:1 1 140px}
+ .giant{white-space:normal}
+ .step-tabs{grid-template-columns:repeat(2,1fr)}
+ .about-imgs{padding-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}.mq-track{animation:none}.hero .rating,.hero h1,.hero .sub,.hero-ctas,dialog[open]{animation:none}
+}
+</style></head>
+<body>
+<div id="progressBar" aria-hidden="true"></div>
+<div class="topbar" id="topbar"><div class="wrap">
+<a href="#news"><span class="news-tag">News</span><span>Our new showroom on SE Alder Mill Rd is open. Come see finished samples, Mon–Sat.</span><span aria-hidden="true">→</span></a>
+<div class="right"><span>Licensed, bonded &amp; insured – Mon–Fri 7am–5pm</span><button class="x" id="topbarX" aria-label="Dismiss announcement">✕</button></div>
+</div></div>
+
+<header id="header"><div class="header-in"><div class="navpill">
+<a class="logo" href="#top"><span class="logo-mark"></span>Harlow &amp; Birch</a>
+<nav class="main" aria-label="Main">
+<div class="drop" id="dropSvc"><button aria-haspopup="true" aria-expanded="false">Services <span aria-hidden="true">▾</span></button>
+<div class="menu">
+<a href="#services">Kitchen remodels <span>From $28k</span></a><a href="#services">Bathroom renovations <span>From $18k</span></a><a href="#services">Built-ins &amp; joinery <span>From $4k</span></a><a href="#services">Hardwood flooring <span>From $9 / sq ft</span></a><a href="#services">Decks &amp; outdoor living <span>From $14k</span></a><a href="#services">Whole-home renovations <span>Custom quote</span></a>
+</div></div>
+<a href="#projects">Projects</a>
+<div class="drop" id="dropCo"><button aria-haspopup="true" aria-expanded="false">Company <span aria-hidden="true">▾</span></button>
+<div class="menu">
+<a href="#about">About us</a><a href="#team">Team</a><a href="#careers">Careers</a><a href="#news">News</a><a href="#reviews">Reviews</a>
+</div></div>
+<a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+</nav>
+<div class="head-right">
+<a class="phone" href="tel:+15035550148"><span data-icon="phone"></span> (503) 555-0148</a>
+<button class="head-cta" data-estimate>Free estimate</button>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+</div></div></div>
+<div class="mobile-menu" id="mobileMenu">
+<a href="#services">Services <span>→</span></a><a href="#projects">Projects <span>→</span></a><a href="#about">About us <span>→</span></a><a href="#team">Team <span>→</span></a><a href="#reviews">Reviews <span>→</span></a><a href="#careers">Careers <span>→</span></a><a href="#news">News <span>→</span></a><a href="#contact">Contact <span>→</span></a>
+<a href="tel:+15035550148"><span data-icon="phone"></span> (503) 555-0148 <span>Mon–Fri 7am–5pm</span></a>
+<button class="btn btn-amber" style="width:100%;justify-content:center;margin-top:16px" data-estimate>Get a free estimate →</button>
+</div></header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+<div class="hero-bg"><img id="heroImg" src="/templates/harlow-birch/img-01.jpg" alt="Carpenter cutting a board by hand in a dim workshop, sawdust in the light"></div>
+<div class="wrap">
+<div class="rating"><span class="g-badge" data-google></span><b>4.9</b><span class="stars" data-stars aria-label="5 stars"></span><span>212 Google reviews</span></div>
+<h1>Built by hand.<br>Built to last.</h1>
+<p class="sub">Kitchens, bathrooms, built-ins and whole-home renovations in Portland, planned and built by our own team of 14 carpenters. Fixed-price quotes, clean job sites and a five-year warranty on every project.</p>
+<div class="hero-ctas"><button class="btn btn-amber" data-estimate>Get a free estimate <span>→</span></button><a class="btn btn-ghost" href="#projects">See our projects <span>→</span></a></div>
+<div class="hero-proof">
+<div class="proof"><span class="ic" data-icon="hammer"></span><div><b>640+ projects since 2011</b><span>Built by our own team</span></div></div>
+<div class="proof"><span class="ic" data-icon="shield"></span><div><b>5-year warranty</b><span>On all workmanship, in writing</span></div></div>
+<div class="proof"><span class="ic" data-icon="phone"></span><div><b><a href="tel:+15035550148">(503) 555-0148</a></b><span>Mon–Fri 7am–5pm</span></div></div>
+</div></div></div>
+<div class="marquee" aria-label="Credentials"><div class="mq-track" id="mqTrack"></div></div>
+
+<!-- STATS -->
+<section><div class="wrap"><div class="stats-grid">
+<p class="manifesto reveal">We design, build and finish everything in-house, so the people who measure your kitchen are the same people who build it.</p>
+<div class="stat-cells reveal">
+<div class="stat"><small>Years building in Portland</small><b data-count="15">15</b></div>
+<div class="stat"><small>Projects completed</small><b><span data-count="640">640</span>+</b></div>
+<div class="stat"><small>Carpenters on our own payroll</small><b data-count="14">14</b></div>
+<div class="stat"><small>Finished on the agreed date</small><b><span data-count="98">98</span>%</b></div>
+</div></div></div></section>
+
+<!-- SERVICES -->
+<section class="cream" id="services"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">Services</div><h2>Six things we do really well</h2></div>
+<div><p class="lead">From a single built-in to a full gut renovation. Every project gets a site visit, a fixed-price quote and one project lead from start to finish.</p>
+<button class="ulink" id="costGuideBtn">All services &amp; cost guide <span>→</span></button></div></div>
+<div class="svc-grid" id="svcGrid"></div>
+</div></section>
+
+<!-- TRANSFORMATION -->
+<section><div class="wrap"><div class="trans-grid">
+<div class="reveal"><div class="eyebrow">Transformation</div><h2>From bare studs to a room you live in</h2>
+<p class="lead" style="margin:24px 0">Drag the handle to compare. This 1950s ranch house in Milwaukie got a new layout, insulation, oak paneling and built-in seating in eleven weeks.</p>
+<button class="ulink" id="caseBtn">Read the full case study <span>→</span></button></div>
+<div class="ba reveal" id="ba" style="--pos:50%">
+<img src="/templates/harlow-birch/img-02.jpg" alt="Before: dark bare studs and framing during renovation">
+<div class="after-wrap"><img src="/templates/harlow-birch/img-03.jpg" alt="After: finished oak-panelled living room with dining chairs and sofa"></div>
+<span class="tag b">Before</span><span class="tag a">After</span>
+<div class="handle"></div><div class="knob">‹›</div>
+<input type="range" id="baRange" min="2" max="98" value="50" aria-label="Drag to compare before and after">
+</div></div></div></section>
+
+<!-- ABOUT -->
+<section class="cream" id="about"><div class="wrap"><div class="about-grid">
+<div class="about-imgs reveal"><span class="visit-tag">Workshop open for visits</span>
+<img class="main" src="/templates/harlow-birch/img-04.jpg" alt="Carpenter in a plaid shirt and leather apron planing wood in the workshop">
+<img class="small" src="/templates/harlow-birch/img-05.jpg" alt="Hands marking timber with a pencil among wood shavings"></div>
+<div class="reveal"><div class="eyebrow">About us</div><h2>A small team with a big workshop</h2>
+<p class="lead" style="margin:24px 0 0">Daniel Harlow and Maya Birch started the company in 2011 with one truck and a table saw. Today we run a 6,000 sq ft workshop in Southeast Portland, where we build cabinets, stairs and trim before they ever reach your home.</p>
+<div class="values">
+<div class="value"><span class="ic" data-icon="user"></span><div><b>One project lead, start to finish</b><span>One familiar face and a direct number, from measuring to handover.</span></div></div>
+<div class="value"><span class="ic" data-icon="sparkles"></span><div><b>Clean job sites, every evening</b><span>Floors protected, tools put away and dust cleared before we leave.</span></div></div>
+<div class="value"><span class="ic" data-icon="shield"></span><div><b>Five-year workmanship warranty</b><span>Our promise is in writing, with a check-up after your first year.</span></div></div>
+</div>
+<a class="btn btn-dark" href="#team">Our story &amp; team <span>→</span></a></div>
+</div></div></section>
+
+<!-- TEAM -->
+<section id="team"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">The people</div><h2>Faces you’ll see on site</h2></div>
+<div><p class="lead">No subcontracted crews. The carpenters who visit, build and clean up are all Harlow &amp; Birch.</p>
+<button class="ulink" id="wholeTeamBtn">Meet the whole team <span>→</span></button></div></div>
+<div class="team-grid" id="teamGrid"></div>
+</div></section>
+
+<!-- PROJECTS -->
+<section class="cream" id="projects"><div class="wrap">
+<div class="proj-head reveal"><div><div class="eyebrow">Recent projects</div><h2>Work we’re proud of</h2></div>
+<div class="arrows"><button class="arrow" id="projPrev" aria-label="Previous projects">←</button><button class="arrow" id="projNext" aria-label="Next projects">→</button></div></div>
+<div class="proj-track" id="projTrack"></div>
+<div class="progress"><i id="projBar"></i></div>
+<button class="ulink" id="allProjBtn">See all 48 projects <span>→</span></button>
+</div></section>
+
+<!-- HOW -->
+<section class="dark"><div class="wrap"><div class="how-grid">
+<div class="reveal"><div class="eyebrow light">How it works</div><h2>Four steps, no surprises</h2>
+<p class="lead" style="color:#c9c2b8;margin:24px 0 0">You get a fixed price before we start and a weekly update while we build.</p>
+<img class="how-img" src="/templates/harlow-birch/img-06.jpg" alt="Carpenter marking a timber beam at a miter saw"></div>
+<div class="steps reveal" id="steps"></div>
+</div></div></section>
+
+<!-- REVIEWS -->
+<section id="reviews"><div class="wrap">
+<div class="eyebrow reveal">Google reviews</div>
+<div class="rev-grid">
+<div class="rev-score reveal"><div class="big">4.9</div><div class="stars" data-stars style="margin:14px 0"></div>
+<p class="lead" style="font-size:18px">Average from 212 reviews on Google</p>
+<button class="ulink" id="allReviewsBtn">Read all reviews <span>→</span></button></div>
+<div id="revCards" style="display:contents"></div>
+</div></div></section>
+
+<!-- PARTNERS -->
+<section style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">Memberships &amp; partners</div><h2>Certified, insured, connected</h2></div>
+<p class="lead">We work with local suppliers and keep our licences and certifications current, so you never have to check.</p></div>
+<div class="partner-grid reveal" id="partnerGrid"></div>
+</div></section>
+
+<!-- PROMISE -->
+<div class="promise"><div class="wrap">
+<h2 class="reveal">Fixed price. Clean site. Five-year warranty.</h2>
+<div class="promise-grid reveal">
+<div class="item"><b>The price you sign is the price you pay</b><p>Changes only happen when you ask for them, in writing.</p></div>
+<div class="item"><b>Your home stays livable</b><p>Dust barriers, daily cleanup and a set end time for noise.</p></div>
+<div class="item"><b>We stand behind it for five years</b><p>Written warranty on all workmanship, at no extra cost.</p></div>
+</div>
+<div class="promise-ctas"><button class="btn btn-dark" data-estimate>Get a free estimate <span>→</span></button><a class="phone" href="tel:+15035550148"><span data-icon="phone"></span> (503) 555-0148</a></div>
+</div></div>
+
+<!-- CAREERS -->
+<section id="careers"><div class="wrap"><div class="career-grid">
+<div class="reveal"><div class="eyebrow">Careers</div><h2>We’re hiring carpenters</h2>
+<p class="lead" style="margin:24px 0 0">Good work starts with people who care. Join a small, experienced crew, learn in our workshop and build things you’ll be proud to put your name on.</p>
+<img class="career-img" src="/templates/harlow-birch/img-07.jpg" alt="Carpenters working together in the Harlow and Birch workshop"></div>
+<div class="reveal"><div id="roleList"></div>
+<button class="ulink" id="lifeBtn" style="margin-top:22px">Life at Harlow &amp; Birch <span>→</span></button></div>
+</div></div></section>
+
+<!-- NEWS -->
+<section class="cream" id="news"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">News &amp; guides</div><h2>From the workshop</h2></div>
+<div><p class="lead">Cost guides, maintenance tips and what we’ve been building lately.</p>
+<button class="ulink" id="allArticlesBtn">All articles <span>→</span></button></div></div>
+<div class="news-grid" id="newsGrid"></div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap"><div class="faq-grid">
+<div class="reveal"><div class="eyebrow">FAQ</div><h2>Good questions</h2>
+<p class="lead" style="margin:22px 0 0">More answers on our FAQ page, or call <a href="tel:+15035550148">(503) 555-0148</a>.</p>
+<div class="areas"><h3>Where we work</h3><div class="area-chips" id="areaChips"></div>
+<button class="ulink" id="areasBtn" style="margin-top:14px">All service areas <span>→</span></button></div></div>
+<div class="reveal" id="faqList"></div>
+</div></div></section>
+
+<!-- ESTIMATE / CONTACT -->
+<section class="cream" id="contact"><div class="wrap"><div class="est-grid">
+<div class="reveal"><div class="eyebrow">Free estimate</div><h2>Tell us about your project</h2>
+<p class="lead" style="margin:22px 0 0">We reply within one business day. No cost, no obligation.</p>
+<div class="contact-rows">
+<div class="crow"><span class="ic" data-icon="phone"></span><div><small>Phone</small><b><a href="tel:+15035550148">(503) 555-0148</a></b></div></div>
+<div class="crow"><span class="ic" data-icon="mail"></span><div><small>Email</small><b><a href="mailto:hello@harlowandbirch.example">hello@harlowandbirch.example</a></b></div></div>
+<div class="crow"><span class="ic" data-icon="pin"></span><div><small>Workshop &amp; showroom</small><b>1880 SE Alder Mill Rd, Portland, OR 97214</b></div></div>
+<div class="crow"><span class="ic" data-icon="alert"></span><div><small>Emergency repairs, 24/7</small><b><a href="tel:+15035550199">(503) 555-0199</a></b></div></div>
+</div>
+<button class="ulink" id="contactOptsBtn" style="margin-top:18px">All contact options &amp; opening hours <span>→</span></button></div>
+
+<div class="form-card reveal" id="estimateCard">
+<h3>Request a free estimate</h3>
+<div class="step-tabs" id="stepTabs"></div>
+<form id="estForm" novalidate>
+<div class="fstep" data-step="0"><h4>What would you like to build or renovate?</h4><div class="opt-grid" id="projOpts"></div></div>
+<div class="fstep" data-step="1"><h4>Tell us about the project</h4>
+<div class="field"><label>Property type</label><div class="pills" data-group="property"></div></div>
+<div class="f2"><div class="field"><label for="budget">Budget (optional)</label><select id="budget"><option>Not sure yet</option><option>Under $10k</option><option>$10k–$30k</option><option>$30k–$75k</option><option>$75k–$150k</option><option>$150k and up</option></select></div>
+<div class="field"><label for="when">When would you like to start?</label><select id="when"><option>In 1–3 months</option><option>As soon as possible</option><option>In 3–6 months</option><option>Just planning for now</option></select></div></div>
+<div class="field"><label for="details">What do you have in mind?</label><textarea id="details" placeholder="Rough size, what should stay, and anything that worries you."></textarea></div>
+<div class="field"><label for="photos">Photos or plans (optional)</label><input type="file" id="photos" accept="image/*,.pdf" multiple><p style="color:var(--mut);font-size:14px;margin:8px 0 0" id="photoNote">Add a photo of your space or a sketch of your idea.</p></div>
+</div>
+<div class="fstep" data-step="2"><h4>How can we reach you?</h4>
+<div class="f2"><div class="field"><label for="fname">Name</label><input id="fname" autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label for="fphone">Phone</label><input id="fphone" type="tel" autocomplete="tel" placeholder="(503) 555-0100"></div></div>
+<div class="f2"><div class="field"><label for="femail">Email</label><input id="femail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="fzip">ZIP code</label><input id="fzip" inputmode="numeric" autocomplete="postal-code" placeholder="97214"></div></div>
+<div class="field"><label>Best way to reach you</label><div class="pills" data-group="reach"></div></div>
+<div class="f2"><div class="field"><label for="besttime">Best time (optional)</label><select id="besttime"><option>Any time</option><option>Mornings</option><option>Afternoons</option><option>Evenings after 5pm</option></select></div>
+<div class="field"><label for="hear">How did you hear about us? (optional)</label><select id="hear"><option>Choose one</option><option>Google</option><option>A friend or neighbour</option><option>Saw a job site or truck</option><option>Instagram / Facebook</option><option>Other</option></select></div></div>
+</div>
+<div class="fstep" data-step="3"><h4>Check and send</h4>
+<div class="summary" id="summary">Your answers appear here.</div>
+<label class="consent"><input type="checkbox" id="consent"><span>I agree that Harlow &amp; Birch may contact me about this request. See our <button type="button" class="ulink" id="privacyLink" style="min-height:32px;padding:0">privacy policy</button>.</span></label>
+<div class="dlg-actions" style="margin-top:6px"><button type="button" class="btn-back" id="copyBtn">Copy summary</button><a class="btn btn-dark" id="mailBtn" href="mailto:hello@harlowandbirch.example">Send by email →</a></div>
+</div>
+<p class="err" id="formErr" role="alert"></p>
+<div class="form-nav"><button type="button" class="btn-back" id="backBtn">Back</button><button type="button" class="btn btn-amber" id="nextBtn">Continue <span>→</span></button></div>
+<p class="form-note">Takes about two minutes · Free and no obligation</p>
+</form></div>
+</div></div></section>
+
+<!-- CTA -->
+<section class="cta"><div class="wrap"><div class="cta-grid reveal">
+<div><h2>Planning a project?</h2><p>Free site visit and a fixed-price quote within five business days.</p></div>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn btn-amber" data-estimate>Get a free estimate <span>→</span></button><a class="phone" href="tel:+15035550148" style="font-size:19px">(503) 555-0148</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="#top" style="color:#fff"><span class="logo-mark"></span>Harlow &amp; Birch</a>
+<p class="foot-addr" style="margin:20px 0 0">1880 SE Alder Mill Rd<br>Portland, OR 97214</p>
+<div class="hours"><div><span>Mon–Fri</span><b>7:00 – 17:00</b></div><div><span>Saturday</span><b>By appointment</b></div><div><span>Emergency</span><b><a href="tel:+15035550199" style="display:inline;min-height:32px">(503) 555-0199</a></b></div></div></div>
+<div><h4>Services</h4><a href="#services">Kitchen remodels</a><a href="#services">Bathroom renovations</a><a href="#services">Built-ins &amp; joinery</a><a href="#services">Hardwood flooring</a><a href="#services">Decks &amp; outdoor</a><a href="#services">Whole-home renovations</a></div>
+<div><h4>Company</h4><a href="#about">About us</a><a href="#team">Team</a><a href="#careers">Careers</a><a href="#news">News</a><a href="#reviews">Reviews</a><a href="#projects">Projects</a></div>
+<div><h4>Help</h4><a href="#contact">Contact</a><a href="#faq">FAQ</a><button class="foot-link" data-dialog="cost" style="display:flex;align-items:center;min-height:38px;color:#ddd6cc;font-size:15.5px;padding:0">Cost guide</button><a href="#faq">Service areas</a><button class="foot-link" data-dialog="privacy" style="display:flex;align-items:center;min-height:38px;color:#ddd6cc;font-size:15.5px;padding:0">Privacy policy</button><button class="foot-link" data-dialog="terms" style="display:flex;align-items:center;min-height:38px;color:#ddd6cc;font-size:15.5px;padding:0">Terms</button></div>
+<div><h4>Project ideas, twice a year</h4><p style="color:#c9c2b8;margin:0;line-height:1.6">Finished projects, seasonal maintenance tips and open booking dates. No spam.</p>
+<form class="news-form" id="newsForm" novalidate><input type="email" id="newsEmail" placeholder="Your email" aria-label="Email for newsletter"><button class="btn btn-amber" style="min-height:50px;padding:12px 20px" type="submit">Subscribe</button></form>
+<p id="newsMsg" style="font-size:14px;color:var(--amber);min-height:20px;margin:10px 0 0"></p>
+<div class="socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">FB</a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">YT</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">IN</a></div></div>
+</div>
+<div class="giant" aria-hidden="true">Harlow &amp; Birch</div>
+<div class="foot-base"><span>© 2026 Harlow &amp; Birch Carpentry LLC · <button data-dialog="privacy" style="color:#ddd6cc;text-decoration:underline;min-height:36px">Privacy</button> · <button data-dialog="terms" style="color:#ddd6cc;text-decoration:underline;min-height:36px">Terms</button></span>
+<span>Demo content: Harlow &amp; Birch is a fictional company. Photos: Unsplash.</span></div>
+</div></footer>
+
+<dialog id="dlg"><div class="dlg-in"><button class="dlg-x" id="dlgX" aria-label="Close">✕</button><div id="dlgBody"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* drawn line icons */
+var P={hammer:'<path d="m14 5 5 5M11 3l7 7-3 3-7-7zM11 10 3 18l3 3 8-8"/>',
+shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+check:'<path d="m4 12.5 5 5L20 6.5"/>',
+home:'<path d="M4 11 12 4l8 7M6 10v10h12V10"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+tree:'<path d="M12 3 6 12h3.5L5 18h14l-4.5-6H18zM12 18v3"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+sparkles:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+pin:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+alert:'<path d="M12 4 2.5 20h19zM12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>'};
+function icon(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||'')+'</svg>'}
+var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+var GOOGLE='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+function fillIcons(root){$$('[data-icon]',root).forEach(function(el){if(!el.innerHTML)el.innerHTML=icon(el.dataset.icon)});
+ $$('[data-stars]',root).forEach(function(el){if(!el.innerHTML)el.innerHTML=STAR+STAR+STAR+STAR+STAR});
+ $$('[data-google]',root).forEach(function(el){if(!el.innerHTML)el.innerHTML=GOOGLE})}
+
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},3400)}
+/* data */
+var trust=[['shield','Licensed, bonded & insured'],['target','Lead-safe certified renovator'],['check','Fixed-price written quotes'],['home','Member, Cascade Builders Guild'],['clock','98% of projects finished on schedule'],['tree','FSC-certified hardwoods']];
+$('#mqTrack').innerHTML=[0,1].map(function(){return trust.map(function(t){return '<span><i>'+icon(t[0])+'</i>'+t[1]+'</span><i>•</i>'}).join('')}).join('');
+var services=[
+{name:'Kitchen remodels',time:'6–10 weeks',price:'From $28k',img:'/templates/harlow-birch/img-08.jpg',alt:'Angled wood kitchen with black island and stainless hood',desc:'Custom cabinets built in our own workshop, stone and tile set by our crew, and one project lead from demolition to the final walkthrough.',est:'Kitchen'},
+{name:'Bathroom renovations',time:'3–5 weeks',price:'From $18k',img:'/templates/harlow-birch/img-09.jpg',alt:'Wide grey stone bathroom with backlit mirror, vessel sink and toilet',desc:'Walk-in showers, heated floors, custom vanities and tile work — waterproofed properly and finished clean, every evening.',est:'Bathroom'},
+{name:'Built-ins & joinery',time:'2–4 weeks',price:'From $4k',img:'/templates/harlow-birch/img-10.jpg',alt:'Wooden chair beside a long apothecary drawer bank',desc:'Bookcases, window seats, wardrobes and mudroom storage, drawn by Maya and built in Southeast Portland before they reach your home.',est:'Built-ins'},
+{name:'Hardwood flooring',time:'1–2 weeks',price:'From $9 / sq ft',img:'/templates/harlow-birch/img-11.jpg',alt:'Wood-panelled corridor with vaulted ceiling and polished hardwood floor',desc:'Solid and engineered hardwood supplied, laid, sanded and finished — FSC-certified boards and dust-controlled sanding as standard.',est:'Flooring'},
+{name:'Decks & outdoor living',time:'2–3 weeks',price:'From $14k',img:'/templates/harlow-birch/img-12.jpg',alt:'Green A-frame cabin with a wooden deck among evergreen trees',desc:'Cedar and composite decks, pergolas and garden studios, framed to code and built for Portland winters.',est:'Deck & outdoor'},
+{name:'Whole-home renovations',time:'3–6 months',price:'Custom quote',img:'/templates/harlow-birch/img-13.jpg',alt:'Whole-home renovation with dark exposed framing and work lights',desc:'Layout changes, additions and full gut renovations, with a fixed price before we start and a Friday photo report while we build.',est:'Whole home'}];
+$('#svcGrid').innerHTML=services.map(function(s,i){return '<button class="svc reveal" data-svc="'+i+'"><img src="'+s.img+'" alt="'+s.alt+'" loading="lazy"><span class="go">↗</span><span class="svc-in"><span class="chips"><span class="chip">'+s.time+'</span><span class="chip">'+s.price+'</span></span><h3>'+s.name+'</h3></span></button>'}).join('');
+var team=[
+{name:'Daniel Harlow',role:'Co-founder · Estimates',img:'/templates/harlow-birch/img-14.jpg',alt:'Daniel Harlow in the workshop',bio:'Trained cabinetmaker who visits every new project in person and writes every quote himself.',meta:['Since 2011','Kitchens & estimates','Known for: Dovetailed drawers']},
+{name:'Maya Birch',role:'Co-founder · Design & workshop',img:'/templates/harlow-birch/img-15.jpg',alt:'Maya Birch in the workshop',bio:'Spent ten years restoring Victorian homes. Runs the workshop and draws every built-in we make.',meta:['Since 2011','Design & joinery','Known for: Window seats']},
+{name:'Marcus Webb',role:'Project lead',img:'/templates/harlow-birch/img-16.jpg',alt:'Marcus Webb on a renovation site',bio:'Your single point of contact from the first visit to the final walkthrough. Sends the Friday photo report.',meta:['Since 2016','Whole-home projects','Known for: A clean punch list']},
+{name:'Luis Ortega',role:'Lead carpenter',img:'/templates/harlow-birch/img-17.jpg',alt:'Luis Ortega smiling',bio:'Twenty years on job sites. Leads our renovation crews and trains the apprentices on site.',meta:['Since 2014','Framing & finish carpentry','Known for: Staircases']}];
+$('#teamGrid').innerHTML=team.map(function(m,i){return '<button class="member reveal" data-member="'+i+'"><span class="ph" style="display:block"><img src="'+m.img+'" alt="'+m.alt+'" loading="lazy"><span class="plus">+</span></span><h3>'+m.name+'</h3><p>'+m.role+'</p></button>'}).join('');
+var projects=[
+{name:'Fireside living room',tag:'Built-ins & paneling',meta:'Laurelhurst · 2026 · 7 weeks',img:'/templates/harlow-birch/img-18.jpg',alt:'Traditional wood-panelled library living room with fireplace and sofa',desc:'Floor-to-ceiling oak bookcases, paneling and a fireside seat, built in the workshop and fitted in seven weeks.'},
+{name:'Oak & marble kitchen',tag:'Kitchen remodel',meta:'Sellwood · 2025 · 9 weeks',img:'/templates/harlow-birch/img-19.jpg',alt:'Oak kitchen with marble island and brown leather stools',desc:'White oak cabinetry, a marble island and dovetailed drawers throughout — finished exactly as quoted, in nine weeks.'},
+{name:'Garden studio & deck',tag:'Deck & cladding',meta:'Hawthorne · 2025 · 5 weeks',img:'/templates/harlow-birch/img-20.jpg',alt:'Red-clad garden studio wall beside a wooden deck',desc:'Cedar cladding, a wide deck and a garden studio that turned a sloping yard into the most-used room of the house.'},
+{name:'Walnut dining room',tag:'Wall paneling',meta:'Pearl District · 2024 · 4 weeks',img:'/templates/harlow-birch/img-21.jpg',alt:'Walnut-panelled dining room',desc:'Book-matched walnut paneling and a built-in sideboard, drawn, built and finished by our own joiners.'}];
+$('#projTrack').innerHTML=projects.map(function(p,i){return '<button class="proj" data-proj="'+i+'"><span class="ph" style="display:block"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"><span class="ptag">'+p.tag+'</span></span><span class="proj-meta"><span><h3>'+p.name+'</h3><span class="meta">'+p.meta+'</span></span><span class="pgo">→</span></span></button>'}).join('');
+var steps=[
+['01','Tell us about your project','Call, or send the form with a few photos. We reply within one business day and book a visit that suits you.',['clock','Reply within 1 business day']],
+['02','Site visit & measuring','Your project lead walks the space with you, takes measurements and talks through options and budget.',['clock','Free, about one hour']],
+['03','Fixed-price proposal','A written quote with drawings, materials and a start date. The price you sign is the price you pay.',['clock','Within 5 business days']],
+['04','Build, clean up, hand over','We build to schedule, clean every evening and finish with a walkthrough and your warranty papers.',['shield','5-year warranty included']]];
+$('#steps').innerHTML=steps.map(function(s){return '<div class="step"><span class="num">'+s[0]+'</span><div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><span class="pill"><i>'+icon(s[3][0])+'</i>'+s[3][1]+'</span></div></div>'}).join('');
+var reviews=[
+{q:'They rebuilt our kitchen in nine weeks, exactly as quoted. The crew covered every floor each morning and swept up each night.',n:'Megan R.',w:'Sellwood · Kitchen',ini:'MR'},
+{q:'Daniel spotted a rotten joist in the first walkthrough that two other contractors missed. The built-ins they made for our living room are the best thing in the house. Worth every dollar.',n:'Priya & David K.',w:'Laurelhurst · Built-ins',ini:'PK'},
+{q:'We manage 30 rental units and use Harlow & Birch for every bathroom refresh. Clear quotes, on-time crews and invoices that match the estimate.',n:'Tom H.',w:'Property manager · Bathrooms',ini:'TH'}];
+$('#revCards').innerHTML=reviews.map(function(r){return '<article class="rev-card reveal"><span class="stars" data-stars></span><blockquote>“'+r.q+'”</blockquote><div class="rev-who"><span class="avatar">'+r.ini+'</span><div><b>'+r.n+'</b><span>'+r.w+'</span></div></div></article>'}).join('');
+var partners=[['home','Cascade Builders Guild','Member since 2013'],['target','Lead-Safe Certified','Renovation firm'],['tree','FSC Chain of Custody','Certified wood'],['hammer','Pacific Timber Alliance','Supplier partner'],['shield','Licensed & Bonded','State of Oregon'],['sparkles','Fine Joinery Society','Craft member']];
+$('#partnerGrid').innerHTML=partners.map(function(p){return '<div class="partner"><span class="ic">'+icon(p[0])+'</span><div><b>'+p[1]+'</b><span>'+p[2]+'</span></div></div>'}).join('');
+var roles=[['Lead carpenter','Full-time','$38–$46 / hour','Run a crew of two to four on kitchens and whole-home renovations. Ten years on the tools, a clean driving licence and pride in a tidy site.'],
+['Finish carpenter','Full-time','$32–$38 / hour','Trim, stairs, built-ins and cabinet fitting, split between our Southeast Portland workshop and site.'],
+['Carpentry apprentice (2027)','Apprenticeship · 4 years','Paid from day one','A four-year paid apprenticeship rotating through the workshop and our renovation crews, with a mentor from day one.']];
+$('#roleList').innerHTML=roles.map(function(r,i){return '<button class="role" data-role="'+i+'"><span><b>'+r[0]+'</b><span>'+r[1]+'</span></span><span class="pay">'+r[2]+'</span><span class="rgo">→</span></button>'}).join('');
+var articles=[['Company','October 2','Our new showroom on SE Alder Mill Rd is open','/templates/harlow-birch/img-22.jpg','Finished samples of cabinets, stairs and trim, Mon–Sat. Come and open the drawers — that is rather the point of a showroom.'],
+['Guides','September 18','What a kitchen remodel really costs in Portland in 2026','/templates/harlow-birch/img-23.jpg','Our kitchens start from $28k and most land between $45k and $85k. Here is where the money goes, line by line.'],
+['Guides','August 27','Oak, walnut or cherry? Choosing wood for built-ins','/templates/harlow-birch/img-24.jpg','Grain, colour, hardness and how each species ages in a Portland living room — with samples from the workshop.']];
+$('#newsGrid').innerHTML=articles.map(function(a,i){return '<button class="article reveal" data-article="'+i+'"><span class="ph" style="display:block"><img src="'+a[3]+'" alt="" loading="lazy"></span><span class="am"><span class="cat">'+a[0]+'</span><span>'+a[1]+'</span></span><h3>'+a[2]+'</h3></button>'}).join('');
+var areas=['Portland','Lake Oswego','Beaverton','Milwaukie','Tigard','West Linn','Vancouver WA'];
+$('#areaChips').innerHTML=areas.map(function(a){return '<span>'+a+'</span>'}).join('');
+var faqs=[['Which areas do you serve?','Portland and towns within about 40 miles, including Lake Oswego, Beaverton, Milwaukie, Tigard, West Linn and Vancouver, WA. See all areas.'],
+['Do you take on small jobs?','Yes — repairs, a single built-in or a door that will not close. Small jobs get the same fixed-price quote and the same crew. Send the estimate form and choose “Repair”.'],
+['Do you work with architects and designers?','Happily. We build from your architect’s drawings, or Maya can draw built-ins and kitchens in-house. Either way you get one project lead and a written price before we start.'],
+['Are you licensed and insured?','Licensed, bonded and insured in the State of Oregon, and a lead-safe certified renovation firm. Our five-year workmanship warranty is in writing on every project.']];
+$('#faqList').innerHTML=faqs.map(function(f,i){return '<div class="faq-item'+(i===0?' open':'')+'"><button class="faq-q" aria-expanded="'+(i===0)+'">'+f[0]+'<span class="fx">+</span></button><div class="faq-a">'+f[1]+'</div></div>'}).join('');
+$$('.faq-q').forEach(function(b){b.addEventListener('click',function(){var it=b.parentElement,was=it.classList.contains('open');$$('.faq-item').forEach(function(x){x.classList.remove('open');$('.faq-q',x).setAttribute('aria-expanded','false')});if(!was){it.classList.add('open');b.setAttribute('aria-expanded','true')}})});
+/* dialog */
+var dlg=$('#dlg');
+function openDlg(html){$('#dlgBody').innerHTML=html;fillIcons($('#dlgBody'));if(!dlg.open)dlg.showModal()}
+$('#dlgX').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+function estBtn(label){return '<div class="dlg-actions"><button class="btn btn-amber" data-estimate-close>'+(label||'Get a free estimate')+' →</button><a class="btn" style="border:1px solid #cfc8bd" href="tel:+15035550148"><span data-icon="phone"></span> (503) 555-0148</a></div>'}
+document.addEventListener('click',function(e){
+ var c=e.target.closest('[data-estimate-close]');if(c){dlg.close();goEstimate(state.project)}
+ var s=e.target.closest('[data-svc]');if(s){var v=services[+s.dataset.svc];state.project=v.est;openDlg('<img class="hero-img" src="'+v.img+'" alt="'+v.alt+'"><h3>'+v.name+'</h3><p>'+v.desc+'</p><div class="dlg-meta"><span>'+v.time+'</span><span>'+v.price+'</span><span>5-year warranty</span></div>'+estBtn())}
+ var m=e.target.closest('[data-member]');if(m){var p=team[+m.dataset.member];openDlg('<img class="hero-img" src="'+p.img+'" alt="'+p.alt+'"><h3>'+p.name+'</h3><p><b style="color:var(--ink)">'+p.role+'</b></p><p>'+p.bio+'</p><div class="dlg-meta">'+p.meta.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'+estBtn('Start a project with us'))}
+ var pr=e.target.closest('[data-proj]');if(pr){var j=projects[+pr.dataset.proj];openDlg('<img class="hero-img" src="'+j.img+'" alt="'+j.alt+'"><h3>'+j.name+'</h3><p>'+j.desc+'</p><div class="dlg-meta"><span>'+j.tag+'</span><span>'+j.meta+'</span></div>'+estBtn('Plan something similar'))}
+ var r=e.target.closest('[data-role]');if(r){var ro=roles[+r.dataset.role];openDlg('<div class="eyebrow">Careers</div><h3>'+ro[0]+'</h3><p>'+ro[3]+'</p><div class="dlg-meta"><span>'+ro[1]+'</span><span>'+ro[2]+'</span><span>Portland, OR</span></div><div class="dlg-actions"><a class="btn btn-amber" href="mailto:hello@harlowandbirch.example?subject='+encodeURIComponent('Application: '+ro[0])+'">Apply by email →</a></div>')}
+ var a=e.target.closest('[data-article]');if(a){var ar=articles[+a.dataset.article];openDlg('<img class="hero-img" src="'+ar[3]+'" alt=""><div class="eyebrow">'+ar[0]+' · '+ar[1]+'</div><h3>'+ar[2]+'</h3><p>'+ar[4]+'</p>'+estBtn())}
+ var d=e.target.closest('[data-dialog]');if(d){var k=d.dataset.dialog;
+  if(k==='cost')openDlg('<div class="eyebrow">Cost guide</div><h3>All services &amp; cost guide</h3>'+services.map(function(v){return '<p style="display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:12px 0;margin:0"><b style="color:var(--ink)">'+v.name+'</b><span>'+v.time+' · '+v.price+'</span></p>'}).join('')+'<p>Every project gets a site visit and a fixed-price written quote within five business days.</p>'+estBtn());
+  if(k==='privacy')openDlg('<h3>Privacy policy</h3><p>We only use the details you send us to reply to your estimate request and, if you subscribe, to send project ideas twice a year. We never sell your details. Email hello@harlowandbirch.example to ask us to delete them.</p>');
+  if(k==='terms')openDlg('<h3>Terms</h3><p>Quotes are fixed-price and valid for 30 days. Changes happen only when you ask for them, in writing. All workmanship carries a five-year written warranty.</p>');}
+});
+$('#costGuideBtn').addEventListener('click',function(){document.querySelector('[data-dialog="cost"]').click()});
+$('#caseBtn').addEventListener('click',function(){openDlg('<img class="hero-img" src="/templates/harlow-birch/img-03.jpg" alt="Finished oak-panelled living room"><div class="eyebrow">Case study · Milwaukie</div><h3>From bare studs to a room you live in</h3><p>This 1950s ranch house in Milwaukie got a new layout, insulation, oak paneling and built-in seating in eleven weeks. Drag the handle in the Transformation section to compare before and after.</p><div class="dlg-meta"><span>11 weeks</span><span>Whole-home renovation</span><span>5-year warranty</span></div>'+estBtn('Plan your renovation'))});
+$('#wholeTeamBtn').addEventListener('click',function(){openDlg('<div class="eyebrow">The people</div><h3>Meet the whole team</h3><p>Fourteen carpenters on our own payroll — no subcontracted crews. The faces you will see most:</p>'+team.map(function(p){return '<p style="border-bottom:1px solid var(--line);padding:12px 0;margin:0"><b style="color:var(--ink)">'+p.name+'</b> — '+p.role+'</p>'}).join('')+estBtn())});
+$('#allProjBtn').addEventListener('click',function(){openDlg('<div class="eyebrow">Recent projects</div><h3>See all 48 projects</h3><p>640+ projects since 2011, 48 of them photographed. Start with the four we are proudest of:</p>'+projects.map(function(p){return '<p style="border-bottom:1px solid var(--line);padding:12px 0;margin:0"><b style="color:var(--ink)">'+p.name+'</b> — '+p.meta+'</p>'}).join('')+estBtn('Start yours'))});
+$('#allReviewsBtn').addEventListener('click',function(){openDlg('<div class="eyebrow">Google reviews</div><h3>4.9 from 212 reviews</h3>'+reviews.map(function(r){return '<p style="border-bottom:1px solid var(--line);padding:14px 0;margin:0"><span class="stars" data-stars></span><br>“'+r.q+'”<br><b style="color:var(--ink)">'+r.n+'</b> · '+r.w+'</p>'}).join(''))});
+$('#lifeBtn').addEventListener('click',function(){openDlg('<img class="hero-img" src="/templates/harlow-birch/img-07.jpg" alt="Carpenters in the workshop"><div class="eyebrow">Careers</div><h3>Life at Harlow &amp; Birch</h3><p>A small, experienced crew, a 6,000 sq ft workshop in Southeast Portland, clean sites every evening and work you will be proud to put your name on. Apprentices are paid from day one.</p>'+estBtn('See open roles'))});
+$('#allArticlesBtn').addEventListener('click',function(){openDlg('<div class="eyebrow">News &amp; guides</div><h3>All articles</h3>'+articles.map(function(a){return '<p style="border-bottom:1px solid var(--line);padding:12px 0;margin:0"><b style="color:var(--ink)">'+a[2]+'</b><br>'+a[0]+' · '+a[1]+'</p>'}).join(''))});
+$('#areasBtn').addEventListener('click',function(){openDlg('<div class="eyebrow">Where we work</div><h3>All service areas</h3><p>Portland and towns within about 40 miles:</p><div class="dlg-meta">'+areas.map(function(a){return '<span>'+a+'</span>'}).join('')+'</div>'+estBtn())});
+$('#contactOptsBtn').addEventListener('click',function(){openDlg('<div class="eyebrow">Contact</div><h3>All contact options &amp; opening hours</h3><p><b style="color:var(--ink)">Phone</b> (503) 555-0148<br><b style="color:var(--ink)">Email</b> hello@harlowandbirch.example<br><b style="color:var(--ink)">Workshop &amp; showroom</b> 1880 SE Alder Mill Rd, Portland, OR 97214<br><b style="color:var(--ink)">Emergency repairs, 24/7</b> (503) 555-0199</p><div class="dlg-meta"><span>Mon–Fri 7:00 – 17:00</span><span>Saturday by appointment</span></div>'+estBtn())});
+$('#privacyLink').addEventListener('click',function(){document.querySelector('[data-dialog="privacy"]').click()});
+/* header */
+var header=$('#header');
+addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>window.innerHeight*.72);
+ var dh=document.documentElement.scrollHeight-innerHeight;$('#progressBar').style.width=(dh>0?scrollY/dh*100:0)+'%';
+ if(!reduced&&scrollY<window.innerHeight)$('#heroImg').style.transform='translateY('+(scrollY*.14)+'px)'},{passive:true});
+$('#topbarX').addEventListener('click',function(){$('#topbar').style.display='none'});
+$$('.drop').forEach(function(d){var b=$('button',d);b.addEventListener('click',function(e){e.stopPropagation();var was=d.classList.contains('open');$$('.drop').forEach(function(x){x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});if(!was){d.classList.add('open');b.setAttribute('aria-expanded','true')}})});
+document.addEventListener('click',function(){$$('.drop').forEach(function(x){x.classList.remove('open')})});
+var burger=$('#burger'),mm=$('#mobileMenu');
+burger.addEventListener('click',function(){var o=mm.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'✕':'☰'});
+$$('a',mm).forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');burger.textContent='☰'})});
+/* before/after */
+var ba=$('#ba'),range=$('#baRange');
+range.addEventListener('input',function(){ba.style.setProperty('--pos',range.value+'%')});
+/* projects carousel */
+var track=$('#projTrack');
+function projScroll(dir){track.scrollBy({left:dir*track.clientWidth*.62,behavior:reduced?'auto':'smooth'})}
+$('#projPrev').addEventListener('click',function(){projScroll(-1)});
+$('#projNext').addEventListener('click',function(){projScroll(1)});
+track.addEventListener('scroll',function(){var max=track.scrollWidth-track.clientWidth;var p=max>0?track.scrollLeft/max:0;$('#projBar').style.width=(40+p*60)+'%'},{passive:true});
+/* estimate form */
+var state={project:'',property:'House',reach:'Phone call'};
+var projOpts=[['Kitchen','Remodel or new'],['Bathroom','Shower, tile, vanity'],['Built-ins','Shelves, wardrobes'],['Flooring','Install or refinish'],['Deck & outdoor','Decks, pergolas'],['Whole home','Layout, additions'],['Repair','Small jobs, fixes'],['Something else','Tell us more']];
+$('#projOpts').innerHTML=projOpts.map(function(o){return '<button type="button" class="opt" data-proj-opt="'+o[0]+'"><b>'+o[0]+'</b><span>'+o[1]+'</span></button>'}).join('');
+$$('[data-proj-opt]').forEach(function(b){b.addEventListener('click',function(){state.project=b.dataset.projOpt;$$('[data-proj-opt]').forEach(function(x){x.classList.toggle('sel',x===b)});$('#formErr').textContent=''})});
+var groups={property:['House','Condo / apartment','Rental property','Commercial'],reach:['Phone call','Text message','Email']};
+$$('.pills').forEach(function(g){var key=g.dataset.group;g.innerHTML=groups[key].map(function(v){return '<button type="button" class="pill-opt'+(state[key]===v?' sel':'')+'" data-v="'+v+'">'+v+'</button>'}).join('');
+ $$('.pill-opt',g).forEach(function(b){b.addEventListener('click',function(){state[key]=b.dataset.v;$$('.pill-opt',g).forEach(function(x){x.classList.toggle('sel',x===b)})})})});
+$('#photos').addEventListener('change',function(e){var n=e.target.files.length;$('#photoNote').textContent=n?n+' file'+(n>1?'s':'')+' attached — mention them in your email so we can match them up.':'Add a photo of your space or a sketch of your idea.'});
+var step=0,stepNames=['1 · Project','2 · Details','3 · Contact','4 · Review'];
+$('#stepTabs').innerHTML=stepNames.map(function(n,i){return '<button type="button" class="step-tab" data-tab="'+i+'">'+n+'</button>'}).join('');
+function summaryText(){var v=function(id){return $(id).value.trim()};
+ return 'Free estimate request — Harlow & Birch\nProject: '+(state.project||'—')+'\nProperty: '+state.property+'\nBudget: '+$('#budget').value+'\nStart: '+$('#when').value+'\nDetails: '+(v('#details')||'—')+'\nName: '+(v('#fname')||'—')+'\nPhone: '+(v('#fphone')||'—')+'\nEmail: '+(v('#femail')||'—')+'\nZIP: '+(v('#fzip')||'—')+'\nReach me by: '+state.reach+' · '+$('#besttime').value+'\nHeard via: '+$('#hear').value}
+function showStep(n){step=Math.max(0,Math.min(3,n));
+ $$('.fstep').forEach(function(s){s.classList.toggle('on',+s.dataset.step===step)});
+ $$('.step-tab').forEach(function(t,i){t.classList.toggle('on',i<=step)});
+ $('#backBtn').style.display=step===0?'none':'';$('#nextBtn').style.marginLeft=step===0?'auto':'';
+ $('#nextBtn').innerHTML=step===3?'Send request →':'Continue →';
+ $('#formErr').textContent='';
+ if(step===3){$('#summary').textContent=summaryText();
+  $('#mailBtn').href='mailto:hello@harlowandbirch.example?subject='+encodeURIComponent('Free estimate: '+(state.project||'project'))+'&body='+encodeURIComponent(summaryText())}}
+$$('.step-tab').forEach(function(t){t.addEventListener('click',function(){if(+t.dataset.tab<step)showStep(+t.dataset.tab)})});
+$('#backBtn').addEventListener('click',function(){showStep(step-1)});
+$('#nextBtn').addEventListener('click',function(){
+ if(step===0&&!state.project){$('#formErr').textContent='Choose what you would like to build or renovate.';return}
+ if(step===2){var name=$('#fname').value.trim(),email=$('#femail').value.trim(),phone=$('#fphone').value.trim();
+  if(!name){$('#formErr').textContent='Please add your name.';$('#fname').focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('#formErr').textContent='Please add a valid email address.';$('#femail').focus();return}
+  if(phone.replace(/\D/g,'').length<7){$('#formErr').textContent='Please add a phone number we can reach you on.';$('#fphone').focus();return}}
+ if(step===3){if(!$('#consent').checked){$('#formErr').textContent='Please tick the consent box so we can contact you about this request.';return}
+  $('#mailBtn').click();toast('Your email app should open with your request — we reply within one business day.');return}
+ showStep(step+1)});
+$('#copyBtn').addEventListener('click',function(){var t=summaryText();
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Summary copied — paste it into an email to hello@harlowandbirch.example')},function(){toast(t)});
+ else toast('Copy the summary text above and email it to us.')});
+function goEstimate(proj){if(proj){state.project=proj;$$('[data-proj-opt]').forEach(function(x){x.classList.toggle('sel',x.dataset.projOpt===proj)})}
+ mm.classList.remove('open');burger.textContent='☰';
+ $('#contact').scrollIntoView({behavior:reduced?'auto':'smooth'});showStep(state.project?1:0)}
+$$('[data-estimate]').forEach(function(b){b.addEventListener('click',function(){goEstimate(state.project)})});
+showStep(0);
+/* newsletter */
+$('#newsForm').addEventListener('submit',function(e){e.preventDefault();var em=$('#newsEmail').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#newsMsg').textContent='Please add a valid email address.';return}
+ $('#newsMsg').innerHTML='Almost there — <a style="color:#fff;text-decoration:underline" href="mailto:hello@harlowandbirch.example?subject='+encodeURIComponent('Subscribe: project ideas')+'&body='+encodeURIComponent('Please subscribe '+em+' to project ideas, twice a year.')+'">tap to confirm by email</a>.'});
+/* reveal + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);
+ $$('[data-count]',en.target).concat(en.target.hasAttribute&&en.target.hasAttribute('data-count')?[en.target]:[]).forEach(function(el){
+  var end=+el.dataset.count;if(reduced){el.textContent=end;return}var t0=performance.now();
+  (function tick(t){var p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0)})}})},{threshold:.14});
+$$('.reveal').forEach(function(el){io.observe(el)});
+fillIcons(document);
+</script></body></html>

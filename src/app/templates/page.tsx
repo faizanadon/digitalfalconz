@@ -174,10 +174,13 @@ export default function TemplatesPage() {
             <Reveal>
               <h2>Renovation</h2>
               <p className="plain-p">
-                A design-and-build contractor template — Beamhurst, with new
-                homes, extensions and whole-house renovations under one
-                contract, a live build programme, finished projects with
-                prices and a free site-visit request.
+                Four renovation templates — Beamhurst, a design-and-build
+                contractor with a live build programme and projects with
+                prices; Plumb, a design-build studio drawn like an
+                architectural sheet, with a cost estimator; Renover, built
+                around before-and-after sliders; and Harlow &amp; Birch, a
+                carpentry-led renovation firm with a multi-step estimate
+                form.
               </p>
             </Reveal>
             <Stagger className="card-grid">
