@@ -851,7 +851,6 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
         <button type="button" data-legal="design">Design System</button>
         <button type="button" data-legal="terms">Terms &amp; Conditions</button>
         <button type="button" data-legal="privacy">Privacy Policy</button>
-        <button type="button" data-legal="404">404 Page</button>
       </div>
     </div>
     <div class="giant" aria-hidden="true">PaveStone</div>
@@ -1006,8 +1005,7 @@ $("#viewAllProjects").addEventListener("click",function(){
 var legal={
  design:{t:"Design System",x:"PaveStone’s visual system: near-black architectural surfaces, warm off-white stone tones, and a single safety-orange accent reserved for action — set in Inter with tight, engineered tracking.",p:["Near-black #0A0B0C + stone #EEF0EA","Safety orange for calls to action","22–30px engineered corner radii","Inter, tight display tracking"]},
  terms:{t:"Terms & Conditions",x:"Every installation is delivered to the fixed-price written specification agreed before excavation, and covered by the transferable 15-year structural, base-settling and hot-tire adhesion warranty.",p:["Fixed-price spec before work begins","15-year transferable warranty","HOA packet prepared by PaveStone","Final laser check on completion"]},
- privacy:{t:"Privacy Policy",x:"Estimate requests are used only to prepare your on-site consultation and fixed-price specification. We never sell homeowner details.",p:["Used only for your estimate","No sale of personal details","Swatch & spec follow-up by request"]},
- "404":{t:"404 Page",x:"That surface has not been poured yet. Head back to the portfolio, or price your project live in the planning suite.",p:["Browse recent projects","Open the cost calculator","Book a free on-site estimate"]}
+ privacy:{t:"Privacy Policy",x:"Estimate requests are used only to prepare your on-site consultation and fixed-price specification. We never sell homeowner details.",p:["Used only for your estimate","No sale of personal details","Swatch & spec follow-up by request"]}
 };
 $$("[data-legal]").forEach(function(btn){
   btn.addEventListener("click",function(){
