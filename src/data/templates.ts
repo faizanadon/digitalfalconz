@@ -11,7 +11,7 @@ export interface TemplateEntry {
   name: string;
   category: string;
   /** Niche this template belongs to (used to group the index page). */
-  niche: "retreats" | "lev" | "barbershops" | "electrical" | "plumbing" | "renovation" | "roofing";
+  niche: "retreats" | "lev" | "barbershops" | "electrical" | "plumbing" | "renovation" | "roofing" | "flooring";
   tagline: string;
   description: string;
   /** Hero image (Unsplash photo), used by the index/niche page heroes. */
@@ -432,5 +432,41 @@ export const TEMPLATES: TemplateEntry[] = [
     image: "/templates/roofora/img-07.jpg",
     cover: "/templates/covers/roofora-cover.jpg",
     href: "/templates/roofora",
+  },
+  {
+    slug: "plankwell",
+    name: "Plankwell — Flooring Installers",
+    category: "Flooring",
+    niche: "flooring",
+    tagline: "Measured twice. Finished once.",
+    description:
+      "An owner-run flooring-installer website template: hardwood, LVP, tile, refinishing and stairs, selected projects, upfront pricing, a four-step process, testimonials, FAQs, a journal and a free-measure booking flow.",
+    image: "/templates/plankwell/img-01.jpg",
+    cover: "/templates/covers/plankwell-cover.jpg",
+    href: "/templates/plankwell",
+  },
+  {
+    slug: "pavestone",
+    name: "PaveStone — Pavers, Concrete & Epoxy",
+    category: "Pavers, Concrete & Epoxy Flooring",
+    niche: "flooring",
+    tagline: "Surfaces engineered to outlast.",
+    description:
+      "A premium hardscape and coatings website template: interlocking pavers, architectural concrete, pool decks and one-day polyaspartic epoxy floors, with projects, a before-and-after slider, cost calculator, finish studio and surface matcher.",
+    image: "/templates/pavestone/img-01.jpg",
+    cover: "/templates/covers/pavestone-cover.jpg",
+    href: "/templates/pavestone",
+  },
+  {
+    slug: "grainhouse",
+    name: "Grainhouse — Flooring Showroom & Fitters",
+    category: "Flooring Showroom & Installation",
+    niche: "flooring",
+    tagline: "The flooring showroom that fits what it sells.",
+    description:
+      "A rich flooring-showroom website template: hardwood, engineered wood, vinyl, laminate, tile and carpet ranges, priced products, shop-by-room guidance, selected work, free samples, fitting prices, an estimator, reviews and FAQs.",
+    image: "/templates/grainhouse/img-01.jpg",
+    cover: "/templates/covers/grainhouse-cover.jpg",
+    href: "/templates/grainhouse",
   },
 ];

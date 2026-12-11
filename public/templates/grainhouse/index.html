@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Grainhouse — Flooring showroom &amp; fitters in Portland</title>
+<meta name="description" content="Hardwood, engineered, vinyl, laminate, tile and carpet, laid out full size on Alder Street. Free samples, a free measure and one written price for floor and fitting.">
+<style>
+@font-face{font-family:"Inter Tight";src:url(/templates/grainhouse/font-1.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+--bg:#efede5;--bg2:#e7e4d8;--card:#f5f3ec;--ink:#161410;--muted:#4c473c;--line:#d5d0c2;
+--brown:#7a5527;--brown-d:#65461f;--dark:#171410;--dark2:#221e18;--cream:#f3f0e7;--green:#2e7d46;
+--r:14px;--pad:clamp(20px,7vw,110px);--max:1560px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter Tight",-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);
+-webkit-font-smoothing:antialiased;letter-spacing:-.01em;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;min-height:40px}
+a{color:inherit}
+input,select,textarea{font:inherit}
+::selection{background:var(--brown);color:#fff}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+h1,h2,h3{font-weight:540;letter-spacing:-.038em;line-height:.98}
+h2{font-size:clamp(44px,5.6vw,84px)}
+h2 .b,h1 .b{color:var(--brown)}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brown);flex:none}
+.lede{color:var(--muted);font-size:17px;line-height:1.45;letter-spacing:-.015em}
+.sec{padding:clamp(76px,9vw,140px) 0}
+.sec-head{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:end;margin-bottom:clamp(36px,4.5vw,64px)}
+.sec-head .eyebrow{margin-bottom:22px}
+.sec-head .lede{max-width:430px;justify-self:end;padding-bottom:10px}
+.pill{display:inline-flex;align-items:center;gap:14px;border-radius:999px;padding:7px 7px 7px 24px;font-weight:560;font-size:16px;transition:transform .25s,background .25s;text-decoration:none}
+.pill .arr{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex:none;transition:transform .25s}
+.pill:hover .arr{transform:translateX(3px)}
+.pill-light{background:var(--cream);color:var(--ink)}.pill-light .arr{background:var(--ink);color:var(--cream)}
+.pill-dark{background:var(--ink);color:var(--cream)}.pill-dark .arr{background:var(--cream);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:520;background:transparent;transition:all .2s}
+button.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.reveal.in{animation:revealIn .85s cubic-bezier(.2,.6,.2,1) both}
+@keyframes revealIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* header */
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--brown);width:0;z-index:120}
+header{position:fixed;inset:0 0 auto;z-index:110;color:#fff;mix-blend-mode:difference;transition:background .35s,color .35s}
+header .bar{max-width:var(--max);margin:0 auto;padding:22px var(--pad);display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:650;letter-spacing:-.04em;text-decoration:none;padding:8px 0}
+header.scrolled{background:transparent;color:#fff}
+.menu-btn{display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 5px 5px 18px;font-weight:560;font-size:15px;transition:all .3s}
+.menu-btn .plus{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:19px;font-weight:400;transition:transform .3s}
+header.scrolled .menu-btn{border-color:rgba(255,255,255,.45)}
+header.scrolled .menu-btn .plus{background:#fff;color:var(--ink)}
+.menu-btn:hover .plus{transform:rotate(90deg)}
+/* menu overlay */
+#menu{position:fixed;inset:0;z-index:130;background:var(--dark);color:var(--cream);display:none;flex-direction:column}
+#menu.open{display:flex}
+#menu .bar{max-width:var(--max);width:100%;margin:0 auto;padding:22px var(--pad);display:flex;justify-content:space-between;align-items:center}
+#menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:var(--max);width:100%;margin:0 auto;padding:0 var(--pad)}
+#menu nav a{font-size:clamp(38px,6vw,68px);font-weight:540;letter-spacing:-.04em;text-decoration:none;padding:8px 0;display:flex;gap:18px;align-items:baseline;border-bottom:1px solid #33302a}
+#menu nav a small{font-size:14px;color:#c2bba8;letter-spacing:0}
+#menu nav a:hover{color:#d8b98a}
+#menu .foot{max-width:var(--max);width:100%;margin:0 auto;padding:26px var(--pad) calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:28px;flex-wrap:wrap;color:#c9c1ae;font-size:15px}
+#menu .foot a{color:var(--cream)}
+.close-x{width:46px;height:46px;border-radius:50%;border:1px solid #4a463d;display:grid;place-items:center;font-size:20px;color:var(--cream)}
+/* hero */
+.hero{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column;overflow:hidden;background:#3a2a1e}
+.hero-bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:50% 42%;animation:heroZoom 9s ease-out both;will-change:transform}
+@keyframes heroZoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.34),transparent 30%,transparent 55%,rgba(18,12,7,.62))}
+.hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;max-width:var(--max);width:100%;margin:0 auto;padding:120px var(--pad) 0}
+.hero-eyebrow{font-size:15px;font-weight:540;opacity:.92}
+.hero-bottom{margin-top:auto;display:grid;grid-template-columns:1.95fr .85fr;gap:40px;align-items:end;padding-bottom:44px}
+.hero h1{font-size:clamp(48px,4.7vw,94px)}
+.hero-copy{max-width:400px;justify-self:end}
+.hero-copy p{font-size:19px;line-height:1.42;font-weight:500;margin-bottom:26px;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hero-strip{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.35)}
+.hero-strip .in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(5,1fr)}
+.hero-strip button{text-align:left;color:#fff;padding:20px 14px 24px 0;font-size:15.5px;font-weight:560;display:flex;gap:10px;align-items:baseline;transition:opacity .2s}
+.hero-strip button span{opacity:.65;font-weight:450;font-size:13.5px}
+.hero-strip button:hover{opacity:.75}
+.mask{overflow:hidden;display:block}
+.mask>span{display:block;animation:rise 1s cubic-bezier(.2,.65,.2,1) both}
+.mask:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+.fadein{animation:fadein 1.1s .35s both}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 2.1fr;gap:40px;margin-bottom:clamp(48px,6vw,84px)}
+.about-grid .status{margin-top:16px;color:var(--muted);font-size:15.5px;display:flex;gap:9px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 0 rgba(46,125,70,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(46,125,70,0)}100%{box-shadow:0 0 0 0 rgba(46,125,70,0)}}
+.manifesto{font-size:clamp(26px,2.9vw,42px);font-weight:520;letter-spacing:-.032em;line-height:1.28;max-width:1020px}
+.manifesto .dim{color:inherit}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.stat{padding:26px 26px 30px;min-height:290px;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat .top{display:flex;justify-content:space-between;color:var(--muted);font-size:14.5px}
+.stat .top svg{width:21px;height:21px;stroke:var(--brown);fill:none;stroke-width:1.6}
+.stat .num{margin-top:auto;font-size:clamp(52px,4.6vw,74px);font-weight:540;letter-spacing:-.045em;line-height:1}
+.stat .lab{font-size:21px;font-weight:560;letter-spacing:-.025em;margin-top:10px}
+.stat .sub{color:var(--muted);font-size:14.5px;margin-top:7px}
+/* ranges */
+.ranges{display:flex;gap:10px;height:640px}
+.range{position:relative;flex:1;border-radius:var(--r);overflow:hidden;cursor:pointer;transition:flex .75s cubic-bezier(.25,.7,.2,1);min-width:0;text-align:left;padding:0}
+.range.active{flex:3.9}
+.range img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s,filter .6s}
+.range:nth-child(2) img{filter:brightness(.72) saturate(.85)}
+.range:nth-child(3) img{filter:brightness(.78) saturate(.9)}
+.range:nth-child(2).active img,.range:nth-child(3).active img{filter:brightness(.92)}
+.range.active img{transform:scale(1.04)}
+.range::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,8,.18),transparent 40%,rgba(15,12,8,.72));transition:opacity .5s}
+.range:not(.active)::after{background:linear-gradient(180deg,rgba(15,12,8,.42),rgba(15,12,8,.42) 55%,rgba(15,12,8,.78))}
+.range .letter{position:absolute;z-index:2;top:20px;left:20px;background:var(--cream);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
+.range .body{position:absolute;z-index:2;left:20px;right:16px;bottom:22px;color:#fff}
+.range h3{font-size:26px;line-height:1.05}
+.range.active h3{font-size:clamp(40px,3.6vw,56px)}
+.range .desc,.range .meta{opacity:0;max-height:0;overflow:hidden;transition:opacity .45s .15s,max-height .5s}
+.range.active .desc{opacity:1;max-height:90px;margin-top:12px;font-size:16.5px;line-height:1.45;max-width:480px}
+.range.active .meta{opacity:1;max-height:70px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.4);display:flex;justify-content:space-between;gap:16px;font-size:14.5px;font-weight:540}
+.range .explore{white-space:nowrap}
+/* products */
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 18px}
+.product{text-align:left;padding:0;width:100%}
+.product .ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1/.94;background:var(--bg2)}
+.product .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.product:hover .ph img{transform:scale(1.06)}
+.badge{position:absolute;top:14px;left:14px;background:var(--cream);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;z-index:2}
+.go{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:16px;z-index:2;transition:all .25s}
+.product:hover .go,.work:hover .go{background:var(--ink);color:var(--cream);transform:rotate(45deg)}
+.product .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px}
+.product h3{font-size:24px}
+.price{color:var(--muted);font-size:15px;white-space:nowrap}
+.product .spec{color:var(--muted);font-size:15px;margin-top:7px}
+.product .chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.center-cta{display:flex;justify-content:center;margin-top:52px}
+/* shop by room */
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.tab{min-height:46px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;font-weight:560;font-size:15.5px;transition:all .25s;background:transparent}
+.tab:hover{border-color:var(--ink)}
+.tab.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.room{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:stretch}
+.room .big{position:relative;border-radius:var(--r);overflow:hidden;min-height:520px}
+.room .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.room .big .tag{position:absolute;left:20px;bottom:20px;background:var(--cream);border-radius:999px;padding:10px 18px;font-weight:560;font-size:15px;z-index:2}
+.room-list{display:flex;flex-direction:column;gap:14px}
+.room-item{display:flex;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;width:100%;transition:border-color .25s,transform .25s}
+.room-item:hover{border-color:var(--brown);transform:translateX(4px)}
+.room-item img{width:128px;height:128px;object-fit:cover;border-radius:9px;flex:none}
+.room-item h3{font-size:25px}
+.room-item .spec{color:var(--muted);margin-top:6px;font-size:15px}
+.room-item .p{margin-top:9px;font-weight:560}
+.see-all{align-self:flex-start;font-weight:600;font-size:16px;padding:12px 4px;display:inline-flex;gap:10px;align-items:center}
+.see-all span{color:var(--brown)}
+/* work */
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:44px 20px}
+.work:nth-child(1){grid-column:1/8}.work:nth-child(2){grid-column:8/13;grid-row:span 2}
+.work:nth-child(3){grid-column:1/4}.work:nth-child(4){grid-column:4/8}
+.work:nth-child(5){grid-column:4/12}
+.work:nth-child(2) .ph{height:calc(100% - 150px);min-height:640px}
+.work:nth-child(2) .ph img{height:100%}
+.works .work:nth-child(2){transition-delay:.08s}.works .work:nth-child(3){transition-delay:.05s}
+.works .work:nth-child(4){transition-delay:.12s}.works .work:nth-child(5){transition-delay:.06s}
+.work{text-align:left;padding:0;width:100%}
+.work .ph{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.work .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.6,.2,1)}
+.work:hover .ph img{transform:scale(1.045)}
+.w7{grid-column:span 7}.w5{grid-column:span 5}.w12{grid-column:span 12}
+.ar-wide{aspect-ratio:16/9.4}.ar-tall{aspect-ratio:4/4.65}.ar-mid{aspect-ratio:4/3.1}.ar-pano{aspect-ratio:21/8.5}
+.work .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;gap:14px}
+.work h3{font-size:clamp(26px,2.4vw,36px)}
+.work .yr{color:var(--muted);font-size:15px}
+.work .desc{color:var(--muted);font-size:16px;line-height:1.45;margin-top:9px;max-width:560px}
+.work .chips{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+/* showroom */
+.showroom{background:var(--dark);color:var(--cream);border-radius:26px;margin:0 clamp(8px,1.4vw,22px);padding:clamp(70px,8vw,120px) 0}
+.showroom .lede{color:#c2bba8}
+.showroom h2 .b{color:#c99e67}
+.show-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px}
+.show-photos{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:14px;min-height:560px}
+.show-photos figure{border-radius:var(--r);overflow:hidden}
+.show-photos figure:first-child{grid-row:span 2}
+.show-photos img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.show-photos figure:hover img{transform:scale(1.05)}
+.visit-card{background:var(--dark2);border:1px solid #38332a;border-radius:var(--r);padding:32px;display:flex;flex-direction:column}
+.open-now{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600}
+.visit-card .addr{color:#c2bba8;line-height:1.5;margin-top:12px;font-size:15.5px}
+.hours{margin-top:26px;border-top:1px solid #38332a}
+.hours div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #38332a;font-size:15.5px}
+.hours div span:first-child{color:#c2bba8}
+.hours .today{color:#e8c491;font-weight:650}
+.visit-card .pill{margin-top:auto;align-self:flex-start}
+.visit-card .spacer{height:28px}
+/* samples */
+.sample-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sample-step .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.sample-step img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.sample-step:hover img{transform:scale(1.05)}
+.sample-step .n{font-size:15px;color:var(--brown-d);font-weight:650;margin-top:20px}
+.sample-step p{font-size:19px;line-height:1.42;font-weight:520;letter-spacing:-.02em;margin-top:8px;max-width:360px}
+/* process */
+.process{background:var(--bg2);border-radius:26px;margin:0 clamp(8px,1.4vw,22px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.step .ph{aspect-ratio:16/10;overflow:hidden}
+.step img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.step:hover img{transform:scale(1.06)}
+.step .body{padding:22px 22px 26px;display:flex;flex-direction:column;flex:1}
+.step .n{color:var(--brown-d);font-weight:650;font-size:15px;display:flex;justify-content:space-between}
+.step .n span:last-child{color:var(--muted)}
+.step h3{font-size:26px;margin-top:12px}
+.step p{color:var(--muted);line-height:1.48;margin-top:9px;font-size:15.5px}
+.step.cta{background:var(--ink);color:var(--cream);padding:28px;justify-content:space-between;min-height:100%}
+.step.cta h3{font-size:32px;line-height:1.05}
+.step.cta p{color:#c2bba8}
+/* pricing */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 32px;display:flex;flex-direction:column;position:relative}
+.tier.dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.tier .tag{position:absolute;top:-15px;left:32px;background:var(--brown);color:#fff;border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:650}
+.tier h3{font-size:27px}
+.tier .amount{font-size:clamp(38px,3.4vw,52px);font-weight:550;letter-spacing:-.04em;margin-top:22px;line-height:1}
+.tier .amount small{font-size:16px;color:var(--muted);letter-spacing:-.01em;font-weight:500}
+.tier.dark .amount small{color:#c2bba8}
+.tier .blurb{color:var(--muted);line-height:1.5;margin-top:16px;font-size:15.5px}
+.tier.dark .blurb{color:#c2bba8}
+.tier ul{list-style:none;margin:26px 0 32px;border-top:1px solid var(--line)}
+.tier.dark ul{border-color:#38332a}
+.tier li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:11px;font-size:15.5px;align-items:baseline}
+.tier.dark li{border-color:#38332a}
+.tier li::before{content:"✓";color:var(--brown);font-weight:700}
+.tier .pill{margin-top:auto;align-self:flex-start}
+.tier:not(.dark) .pill{border:1px solid var(--ink)}
+.estimator{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:28px;align-items:end}
+.estimator h3{font-size:26px;margin-bottom:8px}
+.estimator p{color:var(--muted);font-size:15px;line-height:1.45}
+.field label{display:block;font-size:13.5px;font-weight:650;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.field select,.field input[type=text],.field input[type=email],.field input[type=tel],.field input[type=date],.field textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;font-size:16px;color:var(--ink)}
+.field textarea{min-height:96px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brown);min-height:40px}
+.est-out{text-align:right}
+.est-out .total{font-size:clamp(34px,3vw,46px);font-weight:560;letter-spacing:-.04em;line-height:1}
+.est-out .per{color:var(--muted);font-size:14.5px;margin-top:8px}
+/* reviews */
+.review{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,4vw,64px);align-items:center}
+.review .ph{border-radius:18px;overflow:hidden;aspect-ratio:4/3.15;position:relative}
+.review .ph img{width:100%;height:100%;object-fit:cover}
+.review blockquote{font-size:clamp(25px,2.6vw,37px);font-weight:520;letter-spacing:-.03em;line-height:1.28}
+.review .who{margin-top:26px;font-size:18px;font-weight:620}
+.review .meta{color:var(--muted);margin-top:5px;font-size:15.5px}
+.review .count{color:var(--brown-d);font-weight:650;font-size:15px;margin-bottom:18px}
+.thumbs{display:flex;gap:9px;margin-top:30px;flex-wrap:wrap}
+.thumb{width:72px;height:56px;border-radius:9px;overflow:hidden;padding:0;opacity:.55;transition:all .25s;border:2px solid transparent}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.on{opacity:1;border-color:var(--brown)}
+.review-nav{display:flex;gap:10px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.nav-btn{min-height:48px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;font-weight:580;transition:all .2s}
+.nav-btn:hover{background:var(--ink);color:var(--cream)}
+.stars{color:var(--brown);letter-spacing:3px;font-size:17px}
+.rating{margin-left:auto;color:var(--muted);font-size:15.5px}
+.rating b{color:var(--ink)}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(36px,5vw,90px)}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;text-align:left;padding:26px 4px 26px 2px;font-size:clamp(19px,2vw,26px);font-weight:550;letter-spacing:-.028em;line-height:1.32;min-height:64px;overflow:visible}
+.faq-q .ic{width:36px;height:36px;flex:none;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:400;transition:all .3s}
+.faq-item.open .ic{transform:rotate(45deg);background:var(--ink);color:var(--cream)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.6,.2,1)}
+.faq-a p{color:var(--muted);line-height:1.58;font-size:16.5px;padding:0 60px 26px 4px;max-width:720px}
+.mail-link{display:inline-flex;gap:10px;align-items:center;font-weight:620;font-size:17px;margin-top:24px;padding:10px 0;text-decoration:none;border-bottom:2px solid var(--brown)}
+/* footer */
+footer{background:var(--dark);color:var(--cream);border-radius:26px 26px 0 0;margin:0 clamp(8px,1.4vw,22px);overflow:hidden}
+.foot-cta{padding:clamp(70px,8vw,115px) 0 60px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:44px;align-items:end}
+.foot-cta>*{min-width:0}
+.news form{width:100%}
+.foot-cta h2 .b{color:#c99e67}
+.news p{color:#c2bba8;line-height:1.5;margin-bottom:20px;font-size:16px}
+.news form{display:flex;background:#26221b;border:1px solid #3a352b;border-radius:999px;padding:6px}
+.news input{flex:1;min-width:0;background:none;border:0;color:var(--cream);padding:10px 18px;font-size:16px;outline:none;min-height:44px}
+.news input::placeholder{color:#b0a892}
+.news button{background:var(--cream);color:var(--ink);border-radius:999px;padding:10px 24px;font-weight:620;min-height:46px}
+.form-msg{margin-top:14px;font-size:15px;min-height:22px}
+.form-msg.ok{color:#9fd3ae}.form-msg.err{color:#f0a08e}
+.foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding:54px 0;border-top:1px solid #33302a}
+.foot-cols h4{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#b0a892;margin-bottom:18px;font-weight:650}
+.foot-cols a,.foot-cols button{display:block;color:var(--cream);text-decoration:none;padding:7px 0;font-size:16px;text-align:left;min-height:38px}
+.foot-cols a:hover,.foot-cols button:hover{color:#d8b98a}
+.foot-cols .blurb{color:#c2bba8;line-height:1.55;max-width:320px;font-size:15.5px}
+.giant{font-size:clamp(72px,14.5vw,228px);font-weight:620;letter-spacing:-.055em;line-height:.86;text-align:center;color:#4d473a;user-select:none;padding-top:10px}
+.foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid #33302a;color:#b0a892;font-size:14.5px}
+.foot-base button{color:#c2bba8;padding:8px 0}
+/* sample tray */
+#tray{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:105;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 8px 8px 24px;display:flex;gap:18px;align-items:center;box-shadow:0 18px 44px rgba(20,15,8,.35);transition:transform .45s cubic-bezier(.2,.7,.2,1);max-width:calc(100vw - 28px)}
+#tray.show{transform:translate(-50%,0)}
+#tray b{white-space:nowrap}
+#tray button{background:var(--cream);color:var(--ink);border-radius:999px;padding:11px 20px;font-weight:620;white-space:nowrap}
+/* dialogs */
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,calc(100vw - 28px));width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(15,10,5,.4)}
+dialog::backdrop{background:rgba(18,14,9,.62);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.dlg-in{padding:34px}
+.dlg-in .x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.dlg-in h3{font-size:34px;padding-right:52px}
+.dlg-in .sub{color:var(--muted);line-height:1.55;margin-top:12px;font-size:16px}
+.dlg-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:24px}
+.dlg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.dlg-grid .full{grid-column:span 2}
+.dlg-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn-dark{background:var(--ink);color:var(--cream);border-radius:999px;padding:14px 26px;font-weight:620;min-height:52px}
+.btn-line{border:1px solid var(--line);border-radius:999px;padding:14px 24px;font-weight:580;min-height:52px;background:#fff}
+.summary{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;white-space:pre-wrap;line-height:1.6;font-size:15.5px;margin-top:20px}
+.browse-list{margin-top:22px;border-top:1px solid var(--line)}
+.browse-list button{width:100%;display:flex;justify-content:space-between;gap:16px;text-align:left;padding:16px 4px;border-bottom:1px solid var(--line);font-size:17px;font-weight:560;min-height:54px;align-items:center}
+.browse-list span{color:var(--muted);font-weight:480;font-size:15px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--dark);color:var(--cream);padding:14px 24px;border-radius:999px;z-index:140;opacity:0;pointer-events:none;transition:all .35s;font-weight:560;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1080px){
+.products{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:repeat(2,1fr)}
+.stats{grid-template-columns:repeat(2,1fr)}
+.stat{min-height:230px;border-top:1px solid var(--line)}
+.stat:nth-child(-n+2){border-top:0}.stat:nth-child(3){border-left:0}
+.estimator{grid-template-columns:1fr 1fr}.est-out{text-align:left}
+.ranges{height:540px}
+}
+@media(max-width:760px){
+.sec-head,.about-grid,.room,.show-grid,.review,.faq-grid,.foot-cta{grid-template-columns:minmax(0,1fr)}
+.sec-head .lede{justify-self:start}
+.hero-in{padding-top:104px}.hero-bg{object-position:22% 42%}
+.hero-bottom{grid-template-columns:1fr;gap:24px;padding-bottom:34px}
+.hero h1{font-size:clamp(42px,11.5vw,58px)}
+.hero-copy{justify-self:start}.hero-copy p{font-size:17px}
+.hero-strip .in{grid-template-columns:repeat(2,1fr)}
+.hero-strip button{padding:14px 8px 14px 0;font-size:14.5px}
+.hero-strip button:last-child{grid-column:span 2}
+.ranges{flex-direction:column;height:auto}
+.range{flex:none;height:118px}
+.range.active{flex:none;height:430px}
+.range h3{font-size:25px}.range.active h3{font-size:40px}
+.products{grid-template-columns:1fr 1fr;gap:26px 12px}
+.product h3{font-size:19px}.product .spec{font-size:13.5px}
+.room .big{min-height:340px}
+.room-item img{width:92px;height:92px}
+.w7,.w5,.w12{grid-column:span 12}.works .work{grid-column:1/-1!important;grid-row:auto!important}.work:nth-child(2) .ph{height:auto;min-height:0}
+.ar-tall{aspect-ratio:4/3.4}.ar-pano{aspect-ratio:4/3}
+.show-photos{min-height:420px}
+.sample-steps,.tiers{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr}
+.estimator{grid-template-columns:1fr;padding:26px}
+.foot-cols{grid-template-columns:1fr 1fr}
+.dlg-grid{grid-template-columns:1fr}.dlg-grid .full{grid-column:span 1}
+.dlg-in{padding:24px 20px}.dlg-grid{gap:12px;margin-top:18px}.dlg-in h3{font-size:30px}.field textarea{min-height:72px}
+.thumb{width:56px;height:44px}
+.rating{margin-left:0;width:100%}
+.stats{grid-template-columns:1fr 1fr}
+.stat{padding:20px;min-height:205px}
+.manifesto{font-size:26px}
+}
+@media(max-width:430px){.products{grid-template-columns:1fr}.product .ph{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.reveal.in{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header id="header">
+  <div class="bar">
+    <a class="logo" href="#top">Grainhouse</a>
+    <button class="menu-btn" id="menuOpen" aria-haspopup="true">Menu <span class="plus">+</span></button>
+  </div>
+</header>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="bar"><span class="logo">Grainhouse</span><button class="close-x" id="menuClose" aria-label="Close menu">✕</button></div>
+  <nav>
+    <a href="#ranges"><small>01</small>Ranges</a>
+    <a href="#floors"><small>02</small>On the showroom floor</a>
+    <a href="#work"><small>03</small>Selected work</a>
+    <a href="#showroom"><small>04</small>The showroom</a>
+    <a href="#process"><small>05</small>How we work</a>
+    <a href="#pricing"><small>06</small>Fitting prices</a>
+    <a href="#faq"><small>07</small>FAQ</a>
+  </nav>
+  <div class="foot"><span>Alder Street, Portland, OR 97205</span><a href="mailto:hello@grainhouse.com">hello@grainhouse.com</a><span>Mon–Fri 9–6 · Sat 9–5 · Sun 11–4</span></div>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-bg" src="/templates/grainhouse/img-01.jpg" alt="Inside the Grainhouse showroom on Alder Street — brick walls and frosted grid windows">
+  <div class="hero-in">
+    <p class="hero-eyebrow fadein">Flooring showroom &amp; installation · Portland</p>
+    <div class="hero-bottom">
+      <h1><span class="mask"><span>The flooring showroom</span></span><span class="mask"><span>that fits what it sells.</span></span></h1>
+      <div class="hero-copy fadein">
+        <p>Hardwood, engineered, vinyl, laminate, tile and carpet, laid out full size on Alder Street. Free samples, a free measure and one written price for floor and fitting.</p>
+        <button class="pill pill-light" data-visit>Plan a visit <span class="arr">→</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-strip"><div class="in">
+    <button data-range="0"><span>01</span>Solid hardwood</button>
+    <button data-range="1"><span>02</span>Engineered wood</button>
+    <button data-range="2"><span>03</span>Vinyl plank</button>
+    <button data-range="2"><span>04</span>Laminate</button>
+    <button data-range="2"><span>05</span>Tile &amp; stone</button>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about"><div class="wrap">
+  <div class="about-grid reveal">
+    <div><p class="eyebrow" style="--x:0">About Grainhouse</p><p class="status"><span class="dot"></span>Booking floors for spring 2027</p></div>
+    <p class="manifesto">We lay floors for the moments you notice without looking — <span class="dim">warm oak underfoot at 6am, a stair that never creaks, a hallway that still looks new after ten winters.</span></p>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><div class="top"><span>01</span><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></div><div class="num" data-count="2008" data-from="1990">2008</div><div class="lab">Year founded</div><div class="sub">Eighteen years of floors</div></div>
+    <div class="stat"><div class="top"><span>02</span><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></div><div class="num" data-count="1892" data-suffix="+">1892+</div><div class="lab">Floors finished</div><div class="sub">Homes, rentals and small shops</div></div>
+    <div class="stat"><div class="top"><span>03</span><svg viewBox="0 0 24 24"><path d="M12 20.5C6 16.5 3.5 13.3 3.5 9.9A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 3.3c0 3.4-2.5 6.6-8.5 10.6z"/></svg></div><div class="num" data-count="91" data-suffix="%">91%</div><div class="lab">Work from referrals</div><div class="sub">Most jobs come by word of mouth</div></div>
+    <div class="stat"><div class="top"><span>04</span><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg></div><div class="num" data-count="12">12</div><div class="lab">Booked this month</div><div class="sub">Floors in the next four weeks</div></div>
+  </div>
+</div></section>
+
+<!-- RANGES -->
+<section class="sec" id="ranges" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">What we do</p><h2>Four ranges,<br>done <span class="b">properly.</span></h2></div>
+    <p class="lede">Four ranges on the showroom floor. Hover to look closer at each one.</p>
+  </div>
+  <div class="ranges reveal" id="rangePanels"></div>
+</div></section>
+
+<!-- PRODUCTS -->
+<section class="sec" id="floors" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">On the showroom floor</p><h2>Floors people <span class="b">take<br>home.</span></h2></div>
+    <p class="lede">Every price is per square foot for the floor alone. Fitting is quoted separately, always.</p>
+  </div>
+  <div class="products" id="productGrid"></div>
+  <div class="center-cta reveal"><button class="pill pill-dark" id="browseAll">Browse all 18 floors <span class="arr">→</span></button></div>
+</div></section>
+
+<!-- SHOP BY ROOM -->
+<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">Shop by how you live</p><h2>Start with the room, <span class="b">not<br>the wood.</span></h2></div>
+    <p class="lede">Tell us what the floor has to survive. We&rsquo;ll narrow 18 floors down to the few that can.</p>
+  </div>
+  <div class="tabs reveal" id="roomTabs" role="tablist"></div>
+  <div class="room reveal">
+    <div class="big"><img id="roomImg" src="/templates/grainhouse/img-02.jpg" alt="Wood floor fitted by Grainhouse"><span class="tag" id="roomTag"></span></div>
+    <div class="room-list" id="roomList"></div>
+  </div>
+</div></section>
+
+<!-- WORK -->
+<section class="sec" id="work" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">Selected work</p><h2>Floors with <span class="b">a story.</span></h2></div>
+    <p class="lede">Each job starts with a moisture reading and ends with a walk-through, barefoot.</p>
+  </div>
+  <div class="works" id="workGrid"></div>
+</div></section>
+
+<!-- SHOWROOM -->
+<section class="showroom" id="showroom"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">The showroom</p><h2>Come and<br><span class="b">stand on it.</span></h2></div>
+    <p class="lede">Every floor we sell is laid out full size, not stuck to a board. Bring a cushion, a paint chip or the dog.</p>
+  </div>
+  <div class="show-grid">
+    <div class="show-photos reveal">
+      <figure><img src="/templates/grainhouse/img-03.jpg" alt="Inside the Grainhouse showroom on Alder Street"></figure>
+      <figure><img src="/templates/grainhouse/img-04.jpg" alt="Inside the Grainhouse showroom on Alder Street"></figure>
+      <figure><img src="/templates/grainhouse/img-05.jpg" alt="Inside the Grainhouse showroom on Alder Street"></figure>
+    </div>
+    <aside class="visit-card reveal">
+      <p class="open-now"><span class="dot" id="openDot"></span><span id="openNow">Open today until 6pm</span></p>
+      <p class="addr">Alder Street, Portland, OR 97205 · free parking for 12 cars behind the building</p>
+      <div class="hours" id="hours">
+        <div data-days="1,2,3,4,5"><span>Monday – Friday</span><span>9am – 6pm</span></div>
+        <div data-days="6"><span>Saturday</span><span>9am – 5pm</span></div>
+        <div data-days="0"><span>Sunday</span><span>11am – 4pm</span></div>
+        <div><span>Specialist hour</span><span>Book ahead, free</span></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="pill pill-light" data-visit>Book a specialist hour <span class="arr">→</span></button>
+    </aside>
+  </div>
+</div></section>
+
+<!-- SAMPLES -->
+<section class="sec" id="samples"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">Free samples</p><h2>Take the floor<br><span class="b">home first.</span></h2></div>
+    <p class="lede">Real cut pieces, not printed swatches. Order online or take them home from the showroom tonight.</p>
+  </div>
+  <div class="sample-steps">
+    <div class="sample-step reveal"><div class="ph"><img src="/templates/grainhouse/img-06.jpg" alt="Floor samples ready to take home"></div><p class="n">01</p><p>Add samples from any floor page, or grab them off the showroom wall.</p></div>
+    <div class="sample-step reveal"><div class="ph"><img src="/templates/grainhouse/img-07.jpg" alt="Floor samples ready to take home"></div><p class="n">02</p><p>8 × 10 in cut pieces, posted free anywhere in Oregon.</p></div>
+    <div class="sample-step reveal"><div class="ph"><img src="/templates/grainhouse/img-08.jpg" alt="Floor samples ready to take home"></div><p class="n">03</p><p>Keep the samples. We take $25 off your fitted price.</p></div>
+  </div>
+  <div class="center-cta reveal"><button class="pill pill-dark" id="orderSamplesBtn">Order free samples <span class="arr">→</span></button></div>
+</div></section>
+
+<!-- PROCESS -->
+<section class="sec process" id="process"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">How we work</p><h2>Seven steps,<br><span class="b">one fixed price.</span></h2></div>
+    <p class="lede">Seven steps, one crew and one fixed price — agreed before a single board comes up.</p>
+  </div>
+  <div class="steps" id="stepGrid"></div>
+</div></section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">Fitting prices</p><h2>As much help<br><span class="b">as you want.</span></h2></div>
+    <p class="lede">Take it home and fit it yourself, or let our crew handle as much as you want. Prices are per square foot, on top of the floor.</p>
+  </div>
+  <div class="tiers">
+    <article class="tier reveal">
+      <h3>Supply only</h3><p class="amount">Floor price only</p>
+      <p class="blurb">You collect or we deliver. Fit it yourself or bring your own installer.</p>
+      <ul><li>Free samples and advice</li><li>Next-day delivery in Portland</li><li>30-day unopened returns</li></ul>
+      <button class="pill" data-tier="Supply only">Start with samples <span class="arr" style="background:var(--ink);color:var(--cream)">→</span></button>
+    </article>
+    <article class="tier dark reveal">
+      <span class="tag">Most chosen</span>
+      <h3>Supply &amp; fit</h3><p class="amount">+$2.90 <small>/ sq ft fitting</small></p>
+      <p class="blurb">Our own crew measures, preps and lays the floor. Most rooms in a day.</p>
+      <ul><li>Free laser measure</li><li>Underlay and trims</li><li>Furniture moved</li><li>10-year fitting warranty</li></ul>
+      <button class="pill pill-light" data-tier="Supply &amp; fit">Book a free measure <span class="arr">→</span></button>
+    </article>
+    <article class="tier reveal">
+      <h3>Supply, fit &amp; finish</h3><p class="amount">+$4.60 <small>/ sq ft fitting</small></p>
+      <p class="blurb">Everything in Supply &amp; fit, plus the jobs most people forget.</p>
+      <ul><li>Old floor lifted and recycled</li><li>Subfloor levelled</li><li>New skirting, painted</li><li>Free 12-month check visit</li></ul>
+      <button class="pill" data-tier="Supply, fit &amp; finish">Book a free measure <span class="arr" style="background:var(--ink);color:var(--cream)">→</span></button>
+    </article>
+  </div>
+
+  <div class="estimator reveal">
+    <div><h3>Rough it out</h3><p>Pick a floor, drag the room size, add fitting. The written quote after your free measure is the one that counts.</p></div>
+    <div class="field"><label for="estFloor">Floor</label><select id="estFloor"></select></div>
+    <div class="field"><label for="estTier">Fitting</label><select id="estTier">
+      <option value="0">Supply only — floor price only</option>
+      <option value="2.9" selected>Supply &amp; fit — +$2.90 / sq ft</option>
+      <option value="4.6">Supply, fit &amp; finish — +$4.60 / sq ft</option>
+    </select></div>
+    <div class="est-out"><div class="total" id="estTotal">$0</div><div class="per" id="estPer"></div></div>
+    <div class="field" style="grid-column:1/-1"><label for="estArea">Room size — <span id="estAreaLab">380 sq ft</span></label>
+    <input type="range" id="estArea" min="60" max="2000" step="10" value="380"></div>
+  </div>
+</div></section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">Kind words</p><h2>Barefoot<br><span class="b">approved.</span></h2></div>
+    <p class="lede">Six of our favourite fits from last year, and what the owners said about them.</p>
+  </div>
+  <div class="review reveal">
+    <div class="ph"><img id="revImg" src="/templates/grainhouse/img-09.jpg" alt="A living room floored by Grainhouse"></div>
+    <div>
+      <p class="count" id="revCount">01 / 06 · Irvington front room, restored</p>
+      <div class="stars" aria-label="Rated 4.9 out of 5">★★★★★</div>
+      <blockquote id="revQuote" style="margin-top:16px"></blockquote>
+      <p class="who" id="revWho"></p><p class="meta" id="revMeta"></p>
+      <div class="thumbs" id="revThumbs"></div>
+      <div class="review-nav">
+        <button class="nav-btn" id="revPrev">← Previous</button>
+        <button class="nav-btn" id="revNext">Next →</button>
+        <span class="rating"><b>4.9</b> from 612 Google reviews</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:20px"><div class="wrap">
+  <div class="faq-grid">
+    <div class="reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 style="margin-top:22px">Questions,<br><span class="b">answered.</span></h2>
+      <p class="lede" style="margin-top:24px;max-width:400px">The things homeowners ask us most. Anything else — Daniel reads every message himself.</p>
+      <a class="mail-link" href="mailto:hello@grainhouse.com">hello@grainhouse.com <span>→</span></a>
+    </div>
+    <div class="reveal" id="faqList"></div>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cta">
+      <div class="reveal"><p class="eyebrow" style="color:#c99e67">Free samples, first</p>
+      <h2 style="margin-top:20px">Start with a sample<br><span class="b">on your floor.</span></h2></div>
+      <div class="news reveal">
+        <p>One email a month: new floors on the showroom floor, fitting slots as they open, and the odd before-and-after. No noise.</p>
+        <form id="newsForm" novalidate>
+          <input type="email" id="newsEmail" placeholder="Your email" aria-label="Your email" autocomplete="email">
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="form-msg" id="newsMsg" role="status"></p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><div class="logo" style="margin-bottom:16px">Grainhouse</div>
+      <p class="blurb">Flooring showroom &amp; fitters on Alder Street, Portland. Every floor laid out full size, every price written down.</p></div>
+      <div><h4>Floors</h4>
+        <button data-range="0">Solid hardwood</button><button data-range="1">Engineered wood</button>
+        <button data-range="2">Vinyl plank</button><button data-range="2">Laminate</button><button data-range="2">Tile &amp; stone</button>
+        <button data-range="3">Carpet &amp; runners</button></div>
+      <div><h4>Shop</h4>
+        <a href="#floors">On the showroom floor</a><a href="#samples">Free samples</a>
+        <a href="#pricing">Fitting prices</a><a href="#work">Selected work</a><button data-visit>Plan a visit</button></div>
+      <div><h4>Company</h4>
+        <a href="#about">About Grainhouse</a><a href="#showroom">The showroom</a>
+        <a href="#process">How we work</a><a href="#reviews">Kind words</a><a href="#faq">FAQ</a>
+        <a href="mailto:hello@grainhouse.com">hello@grainhouse.com</a></div>
+    </div>
+    <div class="giant" aria-hidden="true">Grainhouse</div>
+    <div class="foot-base">
+      <span>© 2026 Grainhouse Flooring · Alder Street, Portland, OR 97205</span>
+      <span>Mon–Fri 9–6 · Sat 9–5 · Sun 11–4</span>
+      <button id="toTop">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+<div id="tray" role="status"><b id="trayText">0 samples</b><button id="trayBtn">Order free samples</button></div>
+<div id="toast" role="status"></div>
+
+<dialog id="infoDlg"><div class="dlg-in">
+  <button class="x" data-close aria-label="Close">✕</button>
+  <img class="dlg-img" id="infoImg" alt="">
+  <h3 id="infoTitle"></h3><p class="sub" id="infoBody"></p>
+  <div class="dlg-actions" id="infoActions"></div>
+</div></dialog>
+
+<dialog id="browseDlg"><div class="dlg-in">
+  <button class="x" data-close aria-label="Close">✕</button>
+  <h3>On the showroom floor</h3>
+  <p class="sub">The eight floors people take home most. All 18 are laid out full size on Alder Street — come and stand on the rest.</p>
+  <div class="browse-list" id="browseList"></div>
+</div></dialog>
+
+<dialog id="bookDlg"><div class="dlg-in">
+  <button class="x" data-close aria-label="Close">✕</button>
+  <h3 id="bookTitle">Plan a visit</h3>
+  <p class="sub" id="bookSub">Tell us what you&rsquo;re flooring and we&rsquo;ll have the right boards out when you arrive.</p>
+  <form id="bookForm" novalidate>
+    <div class="dlg-grid">
+      <div class="field"><label for="bkName">Name</label><input type="text" id="bkName" autocomplete="name" placeholder="Your name" aria-label="Name"></div>
+      <div class="field"><label for="bkEmail">Email</label><input type="email" id="bkEmail" autocomplete="email" placeholder="you@example.com" aria-label="Email"></div>
+      <div class="field"><label for="bkPhone">Phone (optional)</label><input type="tel" id="bkPhone" autocomplete="tel" placeholder="(503) 555-0100"></div>
+      <div class="field"><label for="bkDate">Preferred day</label><input type="date" id="bkDate" aria-label="Preferred day"></div>
+      <div class="field full"><label for="bkInterest">I&rsquo;m interested in</label>
+        <select id="bkInterest">
+          <option>Visiting the showroom</option><option>A free measure at home</option>
+          <option>Supply only</option><option>Supply &amp; fit</option><option>Supply, fit &amp; finish</option>
+          <option>Free samples by post</option><option>Restoring an existing floor</option>
+        </select></div>
+      <div class="field full"><label for="bkNotes">About the room</label><textarea id="bkNotes" placeholder="Room, rough size, what the floor has to survive…"></textarea></div>
+    </div>
+    <p class="form-msg err" id="bookMsg" role="alert"></p>
+    <div class="dlg-actions"><button type="submit" class="btn-dark" id="bookSubmit">Send request</button>
+    <button type="button" class="btn-line" data-close>Not yet</button></div>
+  </form>
+  <div id="bookDone" hidden>
+    <div class="summary" id="bookSummary"></div>
+    <p class="sub">Daniel reads every message himself — expect a reply within one working day. Want it in your sent folder too?</p>
+    <div class="dlg-actions">
+      <a class="btn-dark" id="bookMail" href="mailto:hello@grainhouse.com" style="text-decoration:none;display:inline-flex;align-items:center">Email this to Grainhouse</a>
+      <button class="btn-line" id="bookCopy">Copy summary</button>
+      <button class="btn-line" data-close>Done</button>
+    </div>
+  </div>
+</div></dialog>
+
+<script>
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var money=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+var toastT;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2800)}
+
+/* ---------- data ---------- */
+var RANGES=[
+ {letter:"(A)",name:"Hardwood",img:"/templates/grainhouse/img-10.jpg",desc:"Solid oak, walnut and maple in every width we stock, laid out full size.",meta:"Solid · Herringbone · Chevron",
+  body:"Solid oak, walnut and maple in every width we stock, laid out full size on the showroom floor. It can be sanded and refinished for decades — the floor you fit once and hand on. Herringbone, chevron and straight plank, finished in hardwax oil or matt lacquer."},
+ {letter:"(B)",name:"Engineered",img:"/templates/grainhouse/img-11.jpg",desc:"Real oak over a stable core — wide planks that stay flat over underfloor heating.",meta:"Wide plank · Matt lacquer · 7.5–9 in",
+  body:"A real oak wear layer over a stable core, so wide planks stay flat through Portland winters and over underfloor heating. Natural oil, white oil and matt lacquer finishes, most of them laid out full size in the showroom."},
+ {letter:"(C)",name:"Vinyl & Tile",img:"/templates/grainhouse/img-12.jpg",desc:"Waterproof planks and porcelain for kitchens, baths and basements.",meta:"100% waterproof · R10 tile · Click-fit",
+  body:"100% waterproof vinyl plank and porcelain tile with an R10 slip rating, for kitchens, baths and basements. Rigid-core click-fit planks, chevron included, and terrazzo-look porcelain in 24 × 24 in."},
+ {letter:"(D)",name:"Carpet & Runners",img:"/templates/grainhouse/img-13.jpg",desc:"Wool loop pile and stair runners, cut and bound in the shop.",meta:"Wool loop · Stairs · Bound runners",
+  body:"Wool loop pile on 13 ft rolls, cut and bound in the shop — quiet underfoot in bedrooms and landings, and made to measure as stair runners with matching nosing."}
+];
+var PRODUCTS=[
+ {name:"Halden Oak",price:6.40,spec:"Engineered oak · natural oil · 7.5 in",img:"/templates/grainhouse/img-14.jpg",badge:"Bestseller"},
+ {name:"Fjord Ash",price:8.90,spec:"Herringbone · white oil · 4.7 in",img:"/templates/grainhouse/img-15.jpg"},
+ {name:"Coastline Sand",price:3.80,spec:"Waterproof vinyl plank · 9 in",img:"/templates/grainhouse/img-16.jpg",badge:"Waterproof"},
+ {name:"Terrazzo Bianco",price:7.20,spec:"Porcelain tile · 24 × 24 in",img:"/templates/grainhouse/img-17.jpg"},
+ {name:"Smoked Walnut",price:11.50,spec:"Solid walnut · hard wax · 5 in",img:"/templates/grainhouse/img-18.jpg"},
+ {name:"Milo Chevron",price:10.20,spec:"Engineered oak · 45° chevron",img:"/templates/grainhouse/img-19.jpg"},
+ {name:"Linen Loop",price:3.40,spec:"Wool loop pile · 13 ft roll",img:"/templates/grainhouse/img-20.jpg"},
+ {name:"Nordic White Oak",price:7.80,spec:"Wide plank · matt lacquer · 9 in",img:"/templates/grainhouse/img-21.jpg"}
+];
+var ROOMS=[
+ {tab:"Waterproof",img:"/templates/grainhouse/img-02.jpg",tag:"Waterproof · kitchens, baths and basements",see:"See all 96 waterproof floors",
+  items:[{name:"Coastline Sand",spec:"Vinyl plank · 100% waterproof",price:3.80,img:"/templates/grainhouse/img-22.jpg"},
+         {name:"Terrazzo Sole",spec:"Porcelain tile · R10 slip rating",price:6.10,img:"/templates/grainhouse/img-23.jpg"},
+         {name:"Milo Chevron Aqua",spec:"Rigid-core vinyl · chevron",price:4.60,img:"/templates/grainhouse/img-24.jpg"}]},
+ {tab:"Pets & kids",img:"/templates/grainhouse/img-25.jpg",tag:"Hard-wearing · claws, scooters and spilt everything",see:"See all 42 hard-wearing floors",
+  items:[{name:"Coastline Sand",spec:"Vinyl plank · 100% waterproof",price:3.80,img:"/templates/grainhouse/img-22.jpg"},
+         {name:"Halden Oak",spec:"Engineered oak · natural oil · 7.5 in",price:6.40,img:"/templates/grainhouse/img-14.jpg"},
+         {name:"Linen Loop",spec:"Wool loop pile · 13 ft roll",price:3.40,img:"/templates/grainhouse/img-20.jpg"}]},
+ {tab:"Quiet underfoot",img:"/templates/grainhouse/img-26.jpg",tag:"Quiet · bedrooms, landings and upstairs flats",see:"See all 28 quiet floors",
+  items:[{name:"Linen Loop",spec:"Wool loop pile · 13 ft roll",price:3.40,img:"/templates/grainhouse/img-20.jpg"},
+         {name:"Nordic White Oak",spec:"Wide plank · matt lacquer · 9 in",price:7.80,img:"/templates/grainhouse/img-21.jpg"},
+         {name:"Milo Chevron",spec:"Engineered oak · 45° chevron",price:10.20,img:"/templates/grainhouse/img-19.jpg"}]},
+ {tab:"Old houses",img:"/templates/grainhouse/img-27.jpg",tag:"Restoration · craftsman, foursquare and 1910 loft",see:"See all 31 restoration floors",
+  items:[{name:"Fjord Ash",spec:"Herringbone · white oil · 4.7 in",price:8.90,img:"/templates/grainhouse/img-15.jpg"},
+         {name:"Smoked Walnut",spec:"Solid walnut · hard wax · 5 in",price:11.50,img:"/templates/grainhouse/img-18.jpg"},
+         {name:"Halden Oak",spec:"Engineered oak · natural oil · 7.5 in",price:6.40,img:"/templates/grainhouse/img-14.jpg"}]}
+];
+var WORKS=[
+ {name:"Laurelhurst Craftsman",yr:"2025",desc:"Wide-plank white oak laid through a 1912 craftsman, finished in hardwax oil.",chips:["Install","Laurelhurst","1,140 sq ft"],img:"/templates/grainhouse/img-28.jpg",cls:"w7",ar:"ar-wide"},
+ {name:"Alameda Kitchen",yr:"2024",desc:"Engineered oak run straight from the kitchen into the dining room.",chips:["Install","Alameda","610 sq ft"],img:"/templates/grainhouse/img-29.jpg",cls:"w5",ar:"ar-fill"},
+ {name:"Sellwood Hallway",yr:"2025",desc:"A herringbone hallway sanded back to bare wood and sealed in natural matte.",chips:["Refinish","Sellwood","420 sq ft"],img:"/templates/grainhouse/img-30.jpg",cls:"w5",ar:"ar-mid"},
+ {name:"Eastmoreland Stair",yr:"2023",desc:"Sixteen curved oak treads with matching nosing and landing.",chips:["Stairs","Eastmoreland","16 steps"],img:"/templates/grainhouse/img-31.jpg",cls:"w5",ar:"ar-tall"},
+ {name:"Pearl District Loft",yr:"2023",desc:"Warm, quiet LVP over concrete in a 1910 warehouse loft.",chips:["LVP","Pearl District","1,600 sq ft"],img:"/templates/grainhouse/img-32.jpg",cls:"w7",ar:"ar-wide"}
+];
+var STEPS=[
+ {n:"01.",t:"Free visit",d:"We measure every room, check moisture and look under the carpet.",img:"/templates/grainhouse/img-33.jpg"},
+ {n:"02.",t:"Samples",d:"Boards and stain samples laid on your floor, in your light.",img:"/templates/grainhouse/img-34.jpg"},
+ {n:"03.",t:"Fixed quote",d:"One itemised written price — no surprises on day three.",img:"/templates/grainhouse/img-35.jpg"},
+ {n:"04.",t:"Prep",d:"Furniture moved, doorways sealed, subfloor levelled.",img:"/templates/grainhouse/img-36.jpg"},
+ {n:"05.",t:"Install",d:"Boards laid room by room, with the owner on site.",img:"/templates/grainhouse/img-37.jpg"},
+ {n:"06.",t:"Finish",d:"Dustless sanding, stain and three low-VOC coats.",img:"/templates/grainhouse/img-38.jpg"},
+ {n:"07.",t:"Walk-through",d:"We walk it barefoot with you, then bring the furniture back.",img:"/templates/grainhouse/img-39.jpg"}
+];
+var REVIEWS=[
+ {img:"/templates/grainhouse/img-09.jpg",thumb:"/templates/grainhouse/img-40.jpg",count:"01 / 06 · Irvington front room, restored",who:"Ruth & Ian M., Irvington",meta:"Restore · 380 sq ft · 4 days",
+  q:"“The front room floor is older than the house is meant to be, and they treated it that way. Sanded back, patched where the old stove sat, and it looks like it was always this colour.”"},
+ {img:"/templates/grainhouse/img-41.jpg",count:"02 / 06 · Alameda kitchen, engineered oak",who:"Priya S., Alameda",meta:"Install · 610 sq ft · 3 days",
+  q:"“One price, written down, and that was the price. The oak runs from the kitchen into the dining room without a single threshold strip.”"},
+ {img:"/templates/grainhouse/img-42.jpg",count:"03 / 06 · Sellwood hallway, herringbone",who:"Marcus T., Sellwood",meta:"Refinish · 420 sq ft · 2 days",
+  q:"“I expected dust everywhere. There was almost none, and the herringbone came back to bare wood looking better than the day it was laid.”"},
+ {img:"/templates/grainhouse/img-43.jpg",count:"04 / 06 · Eastmoreland stair, curved oak",who:"Helen D., Eastmoreland",meta:"Stairs · 16 steps · 5 days",
+  q:"“Sixteen curved treads and not one of them creaks. I still walk down in bare feet just to feel it.”"},
+ {img:"/templates/grainhouse/img-44.jpg",count:"05 / 06 · Pearl District loft, LVP",who:"Jordan K., Pearl District",meta:"LVP · 1,600 sq ft · 4 days",
+  q:"“Warm and quiet over concrete, which I did not think was possible. The dog has tested it thoroughly since.”"},
+ {img:"/templates/grainhouse/img-45.jpg",count:"06 / 06 · Irvington bath, porcelain tile",who:"Ana & Rob L., Irvington",meta:"Tile · 140 sq ft · 3 days",
+  q:"“They talked us out of the pricier tile and into the one with the better slip rating. That is the whole review, really.”"}
+];
+var FAQS=[
+ {q:"How dusty is sanding, really?",a:"Very little. Our sanders connect straight to HEPA extraction that captures about 99% of dust at the source."},
+ {q:"What does a new floor cost?",a:"The floor itself runs from $3.40 to $11.50 per square foot on the showroom floor right now. Fitting adds $2.90 per square foot for supply & fit, or $4.60 if we lift the old floor, level the subfloor and fit new skirting too. Your free measure ends with one itemised written price — that number does not move."},
+ {q:"Do you work outside Portland?",a:"Most of our work is in Portland, and we regularly fit in Lake Oswego, Beaverton, Tigard and Vancouver, WA. Samples post free anywhere in Oregon. For a bigger job further out, ask — if the crew can do it justice, we will say so."},
+ {q:"Do we need to move out?",a:"Almost never. We work room by room, move the furniture as we go, and seal doorways during prep and sanding. Most rooms are laid in a day; a full floor is usually three to five days, and you can sleep at home throughout."},
+ {q:"Is the finish safe for pets and kids?",a:"Yes. We finish with hardwax oil or low-VOC water-based coats, and the room is walkable in socks the same evening. Pets can come back once the final coat has cured — usually 24 hours, and we will tell you exactly when."},
+ {q:"How do we get started?",a:"Take free samples home first and live with them in your light. Then book a free measure — we check moisture, look under the carpet, and leave you one written price. No deposit until you say go."}
+];
+
+/* ---------- header / menu / progress ---------- */
+var header=$("#header");
+var heroBg=document.querySelector(".hero-bg");
+function onScroll(){
+  header.classList.toggle("scrolled",window.scrollY>window.innerHeight-90);
+  if(heroBg&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&window.scrollY<window.innerHeight)
+    heroBg.style.transform="translateY("+(window.scrollY*.16)+"px)";
+  var h=document.documentElement;
+  var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  $("#progress").style.width=(p*100)+"%";
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+var menu=$("#menu");
+$("#menuOpen").addEventListener("click",function(){menu.classList.add("open");document.body.style.overflow="hidden";$("#menuClose").focus()});
+function closeMenu(){menu.classList.remove("open");document.body.style.overflow=""}
+$("#menuClose").addEventListener("click",closeMenu);
+$$("#menu nav a").forEach(function(a){a.addEventListener("click",closeMenu)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
+$("#toTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+
+/* ---------- reveal + counters ---------- */
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.05,rootMargin:"0px 0px 8% 0px"});
+function watchReveal(el){io.observe(el)}
+$$(".reveal").forEach(watchReveal);
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  var el=e.target,end=+el.dataset.count,from=+(el.dataset.from||0),suf=el.dataset.suffix||"";
+  if(reduced){el.textContent=end.toLocaleString()+suf;return}
+  var t0=null;
+  function tick(t){if(!t0)t0=t;var p=Math.min((t-t0)/1500,1);p=1-Math.pow(1-p,3);
+    el.textContent=Math.round(from+(end-from)*p).toLocaleString()+suf;
+    if(p<1)requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+})},{threshold:.5});
+$$("[data-count]").forEach(function(el){cio.observe(el)});
+
+/* ---------- dialogs ---------- */
+function openDlg(id){var d=$(id);if(!d.open)d.showModal()}
+$$("dialog").forEach(function(d){
+  d.addEventListener("click",function(e){if(e.target===d)d.close()});
+  $$("[data-close]",d).forEach(function(b){b.addEventListener("click",function(){d.close()})});
+});
+var samples=new Set();
+function refreshTray(){
+  var n=samples.size;
+  $("#trayText").textContent=n+(n===1?" free sample":" free samples");
+  $("#tray").classList.toggle("show",n>0);$("#trayBtn").tabIndex=n>0?0:-1;
+  $$("[data-sample]").forEach(function(b){
+    var on=samples.has(b.dataset.sample);
+    b.classList.toggle("on",on);b.textContent=on?"✓ Sample added":"Free sample";
+  });
+}
+function toggleSample(name){
+  if(samples.has(name)){samples.delete(name);toast(name+" sample removed")}
+  else{samples.add(name);toast(name+" sample added — posted free in Oregon")}
+  refreshTray();
+}
+function showInfo(img,title,body,actions){
+  $("#infoImg").src=img;$("#infoImg").alt=title;
+  $("#infoTitle").textContent=title;$("#infoBody").textContent=body;
+  var box=$("#infoActions");box.innerHTML="";
+  (actions||[]).forEach(function(a){
+    var b=document.createElement("button");b.className=a.primary?"btn-dark":"btn-line";b.textContent=a.label;
+    b.addEventListener("click",function(){$("#infoDlg").close();a.fn()});box.appendChild(b);
+  });
+  openDlg("#infoDlg");
+}
+
+/* ---------- ranges ---------- */
+var rangeBox=$("#rangePanels");
+RANGES.forEach(function(r,i){
+  var b=document.createElement("button");
+  b.className="range"+(i===0?" active":"");b.setAttribute("aria-label",r.name+" range");
+  b.innerHTML='<img src="'+r.img+'" alt="'+r.name+' flooring"><span class="letter">'+r.letter+'</span>'+
+    '<span class="body"><h3>'+r.name+'</h3><span class="desc">'+r.desc+'</span>'+
+    '<span class="meta"><span>'+r.meta+'</span><span class="explore">Explore →</span></span></span>';
+  function act(){$$(".range",rangeBox).forEach(function(x){x.classList.remove("active")});b.classList.add("active")}
+  b.addEventListener("mouseenter",act);b.addEventListener("focus",act);
+  b.addEventListener("click",function(){
+    if(!b.classList.contains("active")){act();return}
+    showInfo(r.img,r.name,r.body,[
+      {label:"Plan a visit",primary:true,fn:function(){openBook("Visiting the showroom","Plan a visit")}},
+      {label:"See floors & prices",fn:function(){document.getElementById("floors").scrollIntoView({behavior:"smooth"})}}
+    ]);
+  });
+  rangeBox.appendChild(b);
+});
+$$("[data-range]").forEach(function(b){b.addEventListener("click",function(){
+  closeMenu();
+  document.getElementById("ranges").scrollIntoView({behavior:"smooth"});
+  var panels=$$(".range",rangeBox);
+  setTimeout(function(){panels.forEach(function(x){x.classList.remove("active")});
+    panels[+b.dataset.range].classList.add("active")},450);
+})});
+
+/* ---------- products ---------- */
+var grid=$("#productGrid");
+PRODUCTS.forEach(function(p){
+  var card=document.createElement("div");card.className="product reveal";
+  card.innerHTML='<button class="ph" style="width:100%;padding:0" aria-label="About '+p.name+'">'+
+    (p.badge?'<span class="badge">'+p.badge+'</span>':'')+'<span class="go">↗</span>'+
+    '<img src="'+p.img+'" alt="'+p.name+' floor"></button>'+
+    '<div class="row"><h3>'+p.name+'</h3><span class="price">$'+p.price.toFixed(2)+' / sq ft</span></div>'+
+    '<p class="spec">'+p.spec+'</p>'+
+    '<div class="chips"><button class="chip" data-sample="'+p.name+'">Free sample</button>'+
+    '<span class="chip">In showroom</span></div>';
+  $(".ph",card).addEventListener("click",function(){
+    showInfo(p.img,p.name+" — $"+p.price.toFixed(2)+" / sq ft",
+      p.spec+". Laid out full size on Alder Street, so you can stand on it before you decide. The price is for the floor alone; fitting is quoted separately, always — supply & fit adds $2.90 / sq ft.",
+      [{label:samples.has(p.name)?"Sample added ✓":"Add a free sample",primary:true,fn:function(){if(!samples.has(p.name))toggleSample(p.name)}},
+       {label:"Book a free measure",fn:function(){openBook("A free measure at home","Book a free measure",p.name)}}]);
+  });
+  $("[data-sample]",card).addEventListener("click",function(){toggleSample(p.name)});
+  grid.appendChild(card);watchReveal(card);
+});
+var browseList=$("#browseList");
+PRODUCTS.forEach(function(p){
+  var b=document.createElement("button");
+  b.innerHTML="<span style='color:var(--ink);font-size:17px'>"+p.name+"</span><span>$"+p.price.toFixed(2)+" / sq ft →</span>";
+  b.addEventListener("click",function(){$("#browseDlg").close();
+    showInfo(p.img,p.name+" — $"+p.price.toFixed(2)+" / sq ft",p.spec+". Laid out full size on Alder Street. Fitting quoted separately, always.",
+    [{label:"Add a free sample",primary:true,fn:function(){if(!samples.has(p.name))toggleSample(p.name)}},
+     {label:"Book a free measure",fn:function(){openBook("A free measure at home","Book a free measure",p.name)}}])});
+  browseList.appendChild(b);
+});
+$("#browseAll").addEventListener("click",function(){openDlg("#browseDlg")});
+
+/* ---------- shop by room ---------- */
+var tabsBox=$("#roomTabs");
+function setRoom(i){
+  var r=ROOMS[i];
+  $$(".tab",tabsBox).forEach(function(t,j){t.classList.toggle("on",j===i);t.setAttribute("aria-selected",j===i)});
+  var img=$("#roomImg");img.src=r.img;img.alt=r.tag;
+  $("#roomTag").textContent=r.tag;
+  var list=$("#roomList");list.innerHTML="";
+  r.items.forEach(function(it){
+    var b=document.createElement("button");b.className="room-item";
+    b.innerHTML='<img src="'+it.img+'" alt="'+it.name+'"><span><h3>'+it.name+'</h3>'+
+      '<span class="spec" style="display:block">'+it.spec+'</span>'+
+      '<span class="p" style="display:block">$'+it.price.toFixed(2)+' / sq ft</span></span>';
+    b.addEventListener("click",function(){
+      showInfo(it.img,it.name+" — $"+it.price.toFixed(2)+" / sq ft",it.spec+". "+r.tag+". Take a free 8 × 10 in cut piece home and live with it in your light first.",
+      [{label:"Add a free sample",primary:true,fn:function(){if(!samples.has(it.name))toggleSample(it.name)}},
+       {label:"Book a free measure",fn:function(){openBook("A free measure at home","Book a free measure",it.name)}}]);
+    });
+    list.appendChild(b);
+  });
+  var see=document.createElement("button");see.className="see-all";
+  see.innerHTML=r.see+" <span>→</span>";
+  see.addEventListener("click",function(){openDlg("#browseDlg")});
+  list.appendChild(see);
+}
+ROOMS.forEach(function(r,i){
+  var t=document.createElement("button");t.className="tab";t.textContent=r.tab;t.setAttribute("role","tab");
+  t.addEventListener("click",function(){setRoom(i)});tabsBox.appendChild(t);
+});
+setRoom(0);
+
+/* ---------- work ---------- */
+var workGrid=$("#workGrid");
+WORKS.forEach(function(w){
+  var b=document.createElement("button");b.className="work reveal "+w.cls;
+  b.innerHTML='<span class="ph '+w.ar+'" style="display:block"><span class="go">↗</span><img src="'+w.img+'" alt="'+w.name+'"></span>'+
+    '<span class="row"><h3>'+w.name+'</h3><span class="yr">'+w.yr+'</span></span>'+
+    '<span class="desc" style="display:block">'+w.desc+'</span>'+
+    '<span class="chips">'+w.chips.map(function(c){return '<span class="chip">'+c+'</span>'}).join("")+'</span>';
+  b.addEventListener("click",function(){
+    showInfo(w.img,w.name+" · "+w.yr,w.desc+" "+w.chips.join(" · ")+". Each job starts with a moisture reading and ends with a walk-through, barefoot.",
+    [{label:"Book a free measure",primary:true,fn:function(){openBook("A free measure at home","Book a free measure")}},
+     {label:"Order free samples",fn:function(){openBook("Free samples by post","Order free samples")}}]);
+  });
+  workGrid.appendChild(b);watchReveal(b);
+});
+
+/* ---------- steps ---------- */
+var stepGrid=$("#stepGrid");
+STEPS.forEach(function(s){
+  var d=document.createElement("article");d.className="step reveal";
+  d.innerHTML='<div class="ph"><img src="'+s.img+'" alt="'+s.t+'"></div><div class="body">'+
+    '<p class="n"><span>'+s.n+'</span><span>→</span></p><h3>'+s.t+'</h3><p>'+s.d+'</p></div>';
+  stepGrid.appendChild(d);watchReveal(d);
+});
+var cta=document.createElement("article");cta.className="step cta reveal";
+cta.innerHTML='<div><p class="n" style="color:#c99e67;font-weight:650">Start at step one</p>'+
+  '<h3 style="margin-top:14px">The visit is free.<br>The price is fixed.</h3>'+
+  '<p style="margin-top:14px">We measure, check moisture and look under the carpet — then one itemised written price.</p></div>'+
+  '<button class="pill pill-light" style="align-self:flex-start;margin-top:30px" id="stepCta">Book a free visit <span class="arr">→</span></button>';
+stepGrid.appendChild(cta);watchReveal(cta);
+$("#stepCta").addEventListener("click",function(){openBook("A free measure at home","Book a free visit")});
+
+/* ---------- estimator ---------- */
+var estFloor=$("#estFloor");
+PRODUCTS.forEach(function(p,i){
+  var o=document.createElement("option");o.value=p.price;o.textContent=p.name+" — $"+p.price.toFixed(2)+" / sq ft";
+  if(i===0)o.selected=true;estFloor.appendChild(o);
+});
+function estimate(){
+  var area=+$("#estArea").value,floor=+estFloor.value,tier=+$("#estTier").value;
+  $("#estAreaLab").textContent=area.toLocaleString()+" sq ft";
+  var total=area*(floor+tier);
+  $("#estTotal").textContent=money(total);
+  $("#estPer").textContent="$"+(floor+tier).toFixed(2)+" / sq ft all-in · floor "+money(area*floor)+(tier?" + fitting "+money(area*tier):" · fitting not included");
+}
+["estArea","estFloor","estTier"].forEach(function(id){$("#"+id).addEventListener("input",estimate)});
+estimate();
+
+/* ---------- reviews ---------- */
+var revI=0,revTimer;
+var thumbs=$("#revThumbs");
+REVIEWS.forEach(function(r,i){
+  var b=document.createElement("button");b.className="thumb";b.setAttribute("aria-label","Review "+(i+1));
+  b.innerHTML='<img src="'+(r.thumb||r.img)+'" alt="">';
+  b.addEventListener("click",function(){setReview(i);restartRev()});
+  thumbs.appendChild(b);
+});
+function setReview(i){
+  revI=(i+REVIEWS.length)%REVIEWS.length;var r=REVIEWS[revI];
+  $("#revImg").src=r.img;$("#revCount").textContent=r.count;
+  $("#revQuote").textContent=r.q;$("#revWho").textContent=r.who;$("#revMeta").textContent=r.meta;
+  $$(".thumb",thumbs).forEach(function(t,j){t.classList.toggle("on",j===revI)});
+}
+function restartRev(){clearInterval(revTimer);if(!reduced)revTimer=setInterval(function(){setReview(revI+1)},7000)}
+$("#revPrev").addEventListener("click",function(){setReview(revI-1);restartRev()});
+$("#revNext").addEventListener("click",function(){setReview(revI+1);restartRev()});
+setReview(0);restartRev();
+
+/* ---------- faq ---------- */
+var faqList=$("#faqList");
+FAQS.forEach(function(f,i){
+  var item=document.createElement("div");item.className="faq-item"+(i===0?" open":"");
+  item.innerHTML='<button class="faq-q" aria-expanded="'+(i===0)+'"><span>'+f.q+'</span><span class="ic">+</span></button>'+
+    '<div class="faq-a"><p>'+f.a+'</p></div>';
+  var btn=$(".faq-q",item),ans=$(".faq-a",item);
+  if(i===0)requestAnimationFrame(function(){ans.style.maxHeight=ans.scrollHeight+"px"});
+  btn.addEventListener("click",function(){
+    var open=item.classList.contains("open");
+    $$(".faq-item",faqList).forEach(function(x){x.classList.remove("open");$(".faq-a",x).style.maxHeight="0";$(".faq-q",x).setAttribute("aria-expanded","false")});
+    if(!open){item.classList.add("open");ans.style.maxHeight=ans.scrollHeight+"px";btn.setAttribute("aria-expanded","true")}
+  });
+  faqList.appendChild(item);
+});
+
+/* ---------- open now ---------- */
+(function(){
+  var now=new Date(),day=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+  var open,close,label;
+  if(day===0){open=11*60;close=16*60;label="4pm"}
+  else if(day===6){open=9*60;close=17*60;label="5pm"}
+  else{open=9*60;close=18*60;label="6pm"}
+  var el=$("#openNow");
+  if(mins>=open&&mins<close)el.textContent="Open today until "+label;
+  else if(mins<open)el.textContent="Opens today at "+(day===0?"11am":"9am");
+  else el.textContent="Closed now — opens "+(day===6?"Sunday 11am":day===0?"Monday 9am":"tomorrow 9am");
+  $$("#hours div[data-days]").forEach(function(d){
+    if(d.dataset.days.split(",").indexOf(String(day))>-1)d.classList.add("today");
+  });
+})();
+
+/* ---------- booking / samples ---------- */
+function openBook(interest,title,floorName){
+  $("#bookTitle").textContent=title||"Plan a visit";
+  $("#bookSub").textContent=interest==="Free samples by post"
+    ?"8 × 10 in cut pieces, posted free anywhere in Oregon. Keep them — we take $25 off your fitted price."
+    :"Tell us what you\u2019re flooring and we\u2019ll have the right boards out when you arrive.";
+  $("#bkInterest").value=interest;
+  if(floorName&&!$("#bkNotes").value)$("#bkNotes").value="Interested in "+floorName+". ";
+  if(interest==="Free samples by post"&&samples.size)
+    $("#bkNotes").value="Samples please: "+Array.from(samples).join(", ")+".";
+  $("#bookForm").hidden=false;$("#bookDone").hidden=true;$("#bookMsg").textContent="";
+  openDlg("#bookDlg");
+}
+$$("[data-visit]").forEach(function(b){b.addEventListener("click",function(){openBook("Visiting the showroom","Plan a visit")})});
+$$("[data-tier]").forEach(function(b){b.addEventListener("click",function(){
+  var t=b.dataset.tier;
+  openBook(t==="Supply only"?"Free samples by post":t,t==="Supply only"?"Start with samples":"Book a free measure");
+})});
+$("#orderSamplesBtn").addEventListener("click",function(){openBook("Free samples by post","Order free samples")});
+$("#trayBtn").addEventListener("click",function(){openBook("Free samples by post","Order free samples")});
+$("#bkDate").min=new Date().toISOString().slice(0,10);
+$("#bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("#bkName").value.trim(),email=$("#bkEmail").value.trim();
+  var msg=$("#bookMsg");
+  if(!name){msg.textContent="Please add your name so we know who to expect.";$("#bkName").focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Please add a valid email — that is where the reply goes.";$("#bkEmail").focus();return}
+  msg.textContent="";
+  var lines=["Grainhouse — "+$("#bookTitle").textContent,"",
+    "Name: "+name,"Email: "+email];
+  if($("#bkPhone").value.trim())lines.push("Phone: "+$("#bkPhone").value.trim());
+  lines.push("Interested in: "+$("#bkInterest").value);
+  if($("#bkDate").value)lines.push("Preferred day: "+new Date($("#bkDate").value+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}));
+  if($("#bkNotes").value.trim())lines.push("About the room: "+$("#bkNotes").value.trim());
+  if(samples.size)lines.push("Samples in tray: "+Array.from(samples).join(", "));
+  var summary=lines.join("\n");
+  $("#bookSummary").textContent=summary;
+  $("#bookMail").href="mailto:hello@grainhouse.com?subject="+encodeURIComponent("Grainhouse — "+$("#bookTitle").textContent)+"&body="+encodeURIComponent(summary);
+  $("#bookForm").hidden=true;$("#bookDone").hidden=false;
+  toast("Request ready — Daniel reads every message himself");
+});
+$("#bookCopy").addEventListener("click",function(){
+  var txt=$("#bookSummary").textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(txt).then(function(){toast("Summary copied")},function(){toast("Copy failed — select the text instead")});
+  else toast("Select the summary text to copy it");
+});
+
+/* ---------- newsletter ---------- */
+$("#newsForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("#newsEmail").value.trim(),m=$("#newsMsg");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.className="form-msg err";m.textContent="That email doesn\u2019t look complete — mind checking it?";return}
+  m.className="form-msg ok";m.textContent="You\u2019re in. First email lands when the next floors hit the showroom floor.";
+  $("#newsEmail").value="";toast("Subscribed — one email a month, no noise");
+});
+refreshTray();
+</script>
+</body>
+</html>

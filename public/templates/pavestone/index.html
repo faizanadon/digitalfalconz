@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>PaveStone — Luxury Pavers, Concrete &amp; Epoxy Flooring | Austin, TX</title>
+<meta name="description" content="Precision interlocking pavers, 4,500 PSI architectural concrete, travertine pool decks, outdoor kitchens, and commercial-grade polyaspartic epoxy flooring engineered for Central Texas soil.">
+<style>
+@font-face{font-family:Inter;src:url(/templates/pavestone/font-1.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/templates/pavestone/font-2.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/templates/pavestone/font-3.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(/templates/pavestone/font-4.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(/templates/pavestone/font-5.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+--black:#0a0b0c;--ink:#14161a;--paper:#eef0ea;--white:#fff;--muted:#4c5157;--muted-d:#b9bec4;
+--orange:#d64500;--orange-btn:#c24100;--orange-ink:#b93d00;--orange-bright:#ff7a33;--line:#d8dbd2;--line-d:#2a2d31;
+--radius:22px;--wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{letter-spacing:-.035em;margin:0}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-ink)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--orange)}
+.eyebrow.on-dark{color:var(--orange-bright)}
+.h2{font-size:clamp(36px,4.2vw,54px);line-height:1.04;font-weight:650}
+.h2 .accent{color:var(--orange);font-weight:420}
+.on-dark .h2{color:#fff}
+.lede{color:var(--muted);font-size:17px;line-height:1.55}
+.on-dark .lede{color:var(--muted-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 26px;border-radius:999px;border:1px solid transparent;font-weight:650;font-size:15.5px;text-decoration:none;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-orange{background:var(--orange-btn);color:#fff}
+.btn-orange:hover{background:#a83a00}
+.btn-ghost{background:rgba(10,11,12,.45);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-darkline{background:transparent;color:#fff;border-color:#3a3e44}
+section{padding:104px 0}
+.split-head{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end;margin-bottom:52px}
+.split-head .eyebrow{margin-bottom:18px}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(10,11,12,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .25s ease}
+header.scrolled{box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.header-in{max-width:var(--wrap);margin:0 auto;padding:0 24px;height:76px;display:flex;align-items:center;gap:36px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:750;font-size:21px;letter-spacing:-.03em;min-height:44px}
+.logo-mark{display:grid;grid-template-columns:11px 11px;grid-template-rows:11px 11px;gap:3px}
+.logo-mark i{background:#fff;border-radius:3px}
+.logo-mark i:first-child{background:var(--orange)}
+.logo-mark i:last-child{background:transparent;border:3px solid #fff;border-radius:4px}
+nav.main{display:flex;align-items:center;gap:6px;margin-left:auto}
+nav.main>a,nav.main .drop>button{color:#e8eaec;text-decoration:none;font-size:15px;font-weight:550;padding:12px 13px;min-height:44px;display:inline-flex;align-items:center;gap:5px;background:none;border:0;border-radius:10px}
+nav.main>a:hover,nav.main .drop>button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.drop{position:relative}
+.drop-menu{position:absolute;top:calc(100% + 10px);left:0;min-width:260px;background:#141619;border:1px solid var(--line-d);border-radius:16px;padding:8px;opacity:0;pointer-events:none;transform:translateY(6px);transition:.18s ease;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.drop.open .drop-menu{opacity:1;pointer-events:auto;transform:none}
+.drop-menu a{display:block;color:#e8eaec;text-decoration:none;padding:11px 13px;border-radius:10px;font-size:14.5px;min-height:42px}
+.drop-menu a:hover{background:rgba(255,255,255,.07);color:#fff}
+.drop-menu a small{display:block;color:#9aa1a9;font-size:12.5px;margin-top:2px}
+.header-cta{margin-left:14px;min-height:48px;padding:12px 24px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #33373d;color:#fff;border-radius:12px;width:48px;height:48px;font-size:20px}
+.mobile-menu{display:none;background:#0d0e10;border-top:1px solid var(--line-d);padding:14px 24px 24px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:flex;align-items:center;min-height:50px;color:#fff;text-decoration:none;font-size:17px;font-weight:600;border-bottom:1px solid #1e2126}
+.mobile-menu .btn{width:100%;margin-top:16px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--black);padding:0}
+.hero-bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,7,.82) 0%,rgba(5,6,7,.55) 42%,rgba(5,6,7,.08) 75%),linear-gradient(0deg,rgba(5,6,7,.78),transparent 46%)}
+.hero-in{position:relative;z-index:2;width:100%;max-width:var(--wrap);margin:0 auto;padding:150px 24px 84px}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(10,11,12,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;min-height:38px}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(230,77,0,.25)}
+.hero h1{font-size:clamp(42px,4.8vw,68px);line-height:1.04;font-weight:650;margin:26px 0 22px;max-width:730px}
+.hero h1 .accent{display:block;color:#ff6a1a;font-weight:420}
+.hero-sub{font-size:19px;line-height:1.5;color:#e6e8ea;max-width:430px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-meta{position:absolute;right:24px;bottom:30px;z-index:2;font-size:12.5px;letter-spacing:.16em;font-weight:700;color:rgba(255,255,255,.75)}
+/* trust marquee */
+.trust{background:var(--black);color:#fff;border-top:1px solid #1c1f23;overflow:hidden;padding:20px 0}
+.trust-track{display:flex;gap:0;width:max-content;animation:marquee 34s linear infinite}
+.trust-track span{display:inline-flex;align-items:center;gap:14px;padding:0 28px;font-size:14px;font-weight:650;letter-spacing:.06em;white-space:nowrap;color:#d7dade}
+.trust-track span::after{content:"";width:7px;height:7px;background:var(--orange);border-radius:2px;margin-left:14px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* about */
+.about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.about .eyebrow{margin-bottom:20px}
+.about-statement{font-size:clamp(27px,3vw,38px);line-height:1.28;font-weight:600;letter-spacing:-.025em}
+.about-statement em{font-style:normal;color:var(--orange-ink)}
+.about-img{border-radius:26px;overflow:hidden;aspect-ratio:4/3}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.stat{border-top:2px solid var(--ink);padding-top:18px}
+.stat b{font-size:clamp(34px,3.6vw,48px);letter-spacing:-.04em;display:block}
+.stat b .star{color:var(--orange);font-size:.72em}
+.stat span{color:var(--muted);font-size:14px;line-height:1.45;display:block;margin-top:6px}
+/* services */
+.services{background:var(--paper)}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:#fff;border-radius:26px;padding:16px 16px 26px;text-align:left;border:1px solid #e3e5dc;transition:transform .22s ease,box-shadow .22s ease;width:100%}
+.svc:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(20,22,26,.12)}
+.svc .ph{border-radius:18px;overflow:hidden;aspect-ratio:1.55}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.svc:hover .ph img{transform:scale(1.05)}
+.svc h3{font-size:23px;font-weight:680;margin:22px 8px 9px}
+.svc p{color:var(--muted);font-size:15px;line-height:1.55;margin:0 8px}
+.svc-cta{background:var(--black);color:#fff;border-color:var(--black);display:flex;flex-direction:column;justify-content:center;padding:34px 30px}
+.svc-cta .k{color:var(--orange-bright);font-size:12.5px;font-weight:750;letter-spacing:.18em}
+.svc-cta h3{margin:16px 0 12px;font-size:29px;line-height:1.18}
+.svc-cta p{color:var(--muted-d);margin:0 0 24px}
+.svc-cta .btn{align-self:flex-start}
+/* how */
+.how{background:var(--white)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;background:#fbfbf8}
+.step .num{font-size:15px;font-weight:800;color:var(--orange-ink);letter-spacing:.1em}
+.step .ic{width:52px;height:52px;border-radius:16px;background:var(--black);color:var(--orange-bright);display:grid;place-items:center;margin:20px 0}
+.step h3{font-size:21px;font-weight:680;margin-bottom:10px}
+.step p{color:var(--muted);font-size:15px;line-height:1.58}
+/* work */
+.work{background:var(--white);padding-top:20px}
+.work-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
+.proj{position:relative;border:0;padding:0;border-radius:24px;overflow:hidden;text-align:left;background:#222;min-height:260px;width:100%}
+.proj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.proj:hover img{transform:scale(1.04)}
+.proj .chip{position:absolute;left:20px;bottom:20px;right:auto;max-width:calc(100% - 40px);background:rgba(8,9,10,.9);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:13px 18px;color:#fff}
+.proj .chip small{display:block;color:var(--orange-bright);font-size:12px;font-weight:750;letter-spacing:.14em;margin-bottom:4px}
+.proj .chip b{font-size:16.5px;font-weight:650;letter-spacing:-.01em}
+.proj-large{min-height:560px}
+.work-side{display:grid;gap:20px}
+.work-bottom{display:grid;grid-template-columns:1fr 1.72fr;gap:20px;margin-top:20px}
+.results{background:var(--black);color:#fff;border-radius:24px;padding:38px 34px;display:flex;flex-direction:column;align-items:flex-start}
+.results .k{color:var(--orange-bright);font-size:12.5px;font-weight:750;letter-spacing:.18em}
+.results b.big{font-size:64px;letter-spacing:-.045em;margin:26px 0 12px}
+.results p{color:var(--muted-d);line-height:1.55;font-size:15.5px;margin-bottom:30px}
+.results .btn{margin-top:auto}
+/* before after */
+.ba-sec{background:var(--paper)}
+.ba-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.ba-tab{min-height:46px;padding:11px 20px;border-radius:999px;border:1px solid #c9ccc2;background:#fff;font-weight:650;font-size:14.5px}
+.ba-tab[aria-selected="true"]{background:var(--black);color:#fff;border-color:var(--black)}
+.ba{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/8.2;background:#222;touch-action:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after-wrap{position:absolute;inset:0;overflow:hidden}
+.ba .after-wrap img{width:100%}
+.ba .tag{position:absolute;top:18px;z-index:4;background:rgba(8,9,10,.9);color:#fff;border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:750;letter-spacing:.12em}
+.ba .tag.before{left:18px}.ba .tag.after{right:18px;color:var(--orange-bright)}
+.ba-line{position:absolute;top:0;bottom:0;width:3px;background:#fff;z-index:5;transform:translateX(-50%);box-shadow:0 0 18px rgba(0,0,0,.5)}
+.ba-handle{position:absolute;top:50%;z-index:6;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:800;transform:translate(-50%,-50%);box-shadow:0 10px 28px rgba(0,0,0,.4);font-size:17px}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:7;cursor:ew-resize;margin:0}
+.ba-info{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.ba-card{background:#fff;border:1px solid #e0e2d9;border-radius:18px;padding:22px 24px}
+.ba-card small{font-size:12px;font-weight:750;letter-spacing:.14em;color:var(--muted)}
+.ba-card.after-c small{color:var(--orange-ink)}
+.ba-card h3{font-size:20px;margin:8px 0 6px}
+.ba-card p{color:var(--muted);font-size:14.5px}
+.ba-note{margin-top:16px;color:var(--muted);font-size:14px;text-align:center}
+.ba-note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<style>
+/* planning suite */
+.planning{background:var(--paper);padding-top:20px}
+.panel{background:var(--black);color:#fff;border-radius:30px;padding:40px;margin-bottom:26px}
+.calc{display:grid;grid-template-columns:1.08fr .92fr;gap:36px}
+.calc-label{font-size:12.5px;font-weight:750;letter-spacing:.16em;color:#c7ccd2;margin:0 0 14px}
+.calc-label.hot{color:var(--orange-bright)}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px}
+.opt{background:#15171a;border:1px solid #2b2f35;border-radius:15px;padding:16px 18px;color:#fff;text-align:left;min-height:64px;transition:border-color .15s,background .15s}
+.opt b{display:block;font-size:15.5px;font-weight:680}
+.opt span{display:block;color:#9aa1a9;font-size:13px;margin-top:3px}
+.opt[aria-pressed="true"]{border-color:var(--orange);background:#2a1408}
+.opt[aria-pressed="true"] span{color:var(--orange-bright)}
+.area-row{display:flex;justify-content:space-between;align-items:baseline}
+.area-val{font-size:27px;font-weight:750;letter-spacing:-.03em}
+.area-val small{font-size:14px;color:#9aa1a9;font-weight:550}
+input[type=range].slider{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:2px 0 0}
+input[type=range].slider::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--orange) var(--fill,20%),#33373d var(--fill,20%))}
+input[type=range].slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--orange);margin-top:-10.5px;border:3px solid #0a0b0c;box-shadow:0 0 0 2px var(--orange);cursor:pointer}
+input[type=range].slider::-moz-range-track{height:5px;border-radius:99px;background:#33373d}
+input[type=range].slider::-moz-range-progress{height:5px;border-radius:99px;background:var(--orange)}
+input[type=range].slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--orange);border:3px solid #0a0b0c;cursor:pointer}
+.area-scale{display:flex;justify-content:space-between;color:#8b929b;font-size:12.5px;margin:-4px 0 28px}
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.tier-grid .opt[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.tier-grid .opt[aria-pressed="true"] span{color:var(--muted)}
+.addon-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.addon-grid .opt{min-height:54px;display:flex;align-items:center;font-weight:620;font-size:14.5px}
+.addon-grid .opt[aria-pressed="true"]{color:var(--orange-bright)}
+.estimate{background:#101214;border:1px solid #262a2f;border-radius:22px;padding:30px}
+.est-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.est-head .calc-label{margin:0}
+.per-sq{background:#22262b;border-radius:999px;padding:6px 13px;font-size:13px;color:#d7dade;font-weight:650;white-space:nowrap}
+.est-range{font-size:clamp(36px,3.6vw,50px);font-weight:750;letter-spacing:-.04em;margin:16px 0 10px}
+.est-spec{color:#aeb5bd;font-size:14px;line-height:1.5;padding-bottom:22px;border-bottom:1px solid #262a2f}
+.break{margin:20px 0 6px;display:grid;gap:16px}
+.break-row{display:flex;justify-content:space-between;font-size:14px;color:#d7dade}
+.break-row b{font-weight:680}
+.bar{height:5px;border-radius:99px;background:#2b2f35;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .45s ease}
+.est-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 18px}
+.est-meta div{background:#171a1e;border:1px solid #262a2f;border-radius:14px;padding:14px 16px}
+.est-meta small{display:block;color:#8b929b;font-size:12.5px;margin-bottom:5px}
+.est-meta b{font-size:16.5px}
+.est .btn{width:100%}
+.est-sub{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.est-sub .btn{min-height:50px;font-size:14.5px;padding:12px 10px}
+.copy-note{min-height:20px;font-size:13px;color:var(--orange-bright);text-align:center;margin-top:10px}
+/* spec lab */
+.lab-tabs{display:flex;flex-wrap:wrap;gap:8px;background:#15171a;border:1px solid #262a2f;border-radius:999px;padding:6px;width:max-content;max-width:100%}
+.lab-tab{min-height:46px;padding:11px 22px;border-radius:999px;border:0;background:transparent;color:#c7ccd2;font-weight:680;font-size:14.5px}
+.lab-tab[aria-selected="true"]{background:var(--orange-btn);color:#fff}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid #22262b;margin-bottom:30px}
+.lab-head .live{font-size:12.5px;font-weight:750;letter-spacing:.16em;color:#9aa1a9}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.finish-preview{border-radius:22px;min-height:340px;position:relative;overflow:hidden;border:1px solid #2b2f35;transition:background .4s ease}
+.finish-preview .fp-label{position:absolute;left:20px;bottom:20px;background:rgba(8,9,10,.9);border-radius:14px;padding:12px 16px}
+.finish-preview .fp-label small{display:block;color:var(--orange-bright);font-size:11.5px;font-weight:750;letter-spacing:.14em}
+.finish-preview .fp-label b{font-size:17px}
+.finish-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spec-list{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.spec-list div{padding:15px 0;border-top:1px solid #22262b}
+.spec-list small{display:block;color:#8b929b;font-size:12.5px;margin-bottom:5px}
+.spec-list b{font-size:16px}
+.finish-desc{color:#aeb5bd;line-height:1.6;font-size:15px;margin-top:20px}
+.matcher{display:none}
+.matcher.active{display:block}
+.lab-main.hidden{display:none}
+.match-q{margin-bottom:26px}
+.match-q h3{font-size:18px;margin-bottom:14px}
+.match-opts{display:flex;flex-wrap:wrap;gap:10px}
+.match-result{background:#171a1e;border:1px solid #2b2f35;border-radius:18px;padding:24px;margin-top:6px}
+.match-result h3{font-size:22px;margin-bottom:8px}
+.match-result p{color:#aeb5bd;line-height:1.58;font-size:15px;margin-bottom:18px}
+/* standard */
+.standard{background:var(--white)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cmp{border-radius:26px;padding:36px 34px}
+.cmp.good{background:var(--black);color:#fff}
+.cmp.bad{background:#f1f0ec;border:1px solid var(--line)}
+.cmp .k{font-size:12.5px;font-weight:750;letter-spacing:.16em}
+.cmp.good .k{color:var(--orange-bright)}
+.cmp.bad .k{color:#8a4a2b}
+.cmp h3{font-size:27px;margin:12px 0 26px}
+.cmp ul{list-style:none;margin:0;padding:0}
+.cmp li{padding:17px 0;border-top:1px solid rgba(128,128,128,.28)}
+.cmp li small{display:block;font-size:12px;font-weight:750;letter-spacing:.13em;margin-bottom:7px}
+.cmp.good li small{color:#9aa1a9}.cmp.bad li small{color:#5f666e}
+.cmp li p{font-size:15px;line-height:1.58}
+.cmp.good li p{color:#e2e5e8}.cmp.bad li p{color:var(--muted)}
+.cmp li p::before{content:"✓ ";color:var(--orange-bright);font-weight:800}
+.cmp.bad li p::before{content:"✕ ";color:#a34a24}
+/* reviews */
+.reviews{background:var(--black)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:#121417;border:1px solid #24282e;border-radius:24px;padding:32px 30px;display:flex;flex-direction:column}
+.stars{color:var(--orange-bright);letter-spacing:4px;font-size:16px;margin-bottom:20px}
+.review blockquote{margin:0;font-size:17px;line-height:1.62;color:#eceef0;flex:1}
+.review footer{margin-top:26px;padding-top:20px;border-top:1px solid #24282e}
+.review footer b{display:block;font-size:15.5px}
+.review footer span{color:var(--orange-bright);font-size:13.5px;display:block;margin-top:4px}
+/* team */
+.team{background:var(--white)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.member .ph{border-radius:22px;overflow:hidden;aspect-ratio:3/3.7;background:#e8e9e4}
+.member .ph img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
+.member:hover .ph img{transform:scale(1.04)}
+.member h3{font-size:20px;margin:18px 0 5px}
+.member p{color:var(--muted);font-size:14.5px}
+.member .cred{color:var(--orange-ink);font-weight:700;font-size:13.5px;margin-top:5px}
+/* faq */
+.faq{background:var(--paper)}
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.faq-list{display:grid;gap:12px}
+.faq-item{background:#fff;border:1px solid #e0e2d9;border-radius:18px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;display:flex;align-items:center;gap:18px;text-align:left;padding:22px 24px;min-height:68px;font-size:16.5px;font-weight:680;letter-spacing:-.01em}
+.faq-q .n{color:var(--orange-ink);font-size:13px;font-weight:800}
+.faq-q .plus{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;background:#f0f0ea;display:grid;place-items:center;font-size:19px;font-weight:550;transition:transform .25s ease,background .25s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--orange-btn);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 24px 24px 62px;color:var(--muted);line-height:1.62;font-size:15px}
+/* contact */
+.contact{background:var(--black);color:#fff}
+.contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:stretch}
+.contact-img{border-radius:26px;overflow:hidden;min-height:520px}
+.contact-img img{width:100%;height:100%;object-fit:cover}
+.contact .k{color:#c7ccd2;font-size:14px;margin-bottom:16px}
+.contact h2{font-size:clamp(40px,4.4vw,56px);line-height:1.05;font-weight:650;margin-bottom:18px}
+.contact .sub{color:var(--muted-d);line-height:1.6;font-size:16px;margin-bottom:32px;max-width:560px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field.full{grid-column:1/-1}
+.field label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.field input,.field select,.field textarea{width:100%;background:#121417;border:1px solid #2b2f35;border-radius:14px;color:#fff;font:inherit;font-size:15.5px;padding:16px 18px;min-height:56px}
+.field textarea{min-height:118px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#8b929b}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:transparent}
+.field .err{display:none;color:#ff9a66;font-size:13px;margin-top:7px}
+.field.invalid input,.field.invalid textarea{border-color:#ff7a33}
+.field.invalid .err{display:block}
+.form-note{color:#8b929b;font-size:13.5px;margin-top:14px;line-height:1.5}
+.success{display:none;background:#121417;border:1px solid #2b2f35;border-radius:20px;padding:30px}
+.success.show{display:block}
+.success h3{font-size:24px;margin-bottom:10px}
+.success p{color:var(--muted-d);line-height:1.6;font-size:15px;margin-bottom:20px}
+.success pre{white-space:pre-wrap;background:#0d0e10;border:1px solid #262a2f;border-radius:14px;padding:18px;font:13.5px/1.6 Inter,sans-serif;color:#d7dade;margin:0 0 20px}
+.success .row{display:flex;flex-wrap:wrap;gap:12px}
+/* footer */
+footer.site{background:#fff;padding:74px 0 0;overflow:hidden}
+.foot-contact{display:flex;flex-wrap:wrap;gap:28px 0;align-items:center;padding-bottom:42px;border-bottom:1px solid var(--line)}
+.foot-contact .fc{padding-right:36px;margin-right:36px;border-right:1px solid var(--line)}
+.foot-contact .fc:last-of-type{border-right:0}
+.foot-contact small{display:block;color:var(--muted);font-size:13.5px;margin-bottom:7px}
+.foot-contact a,.foot-contact b{font-weight:680;font-size:15.5px;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+.socials{margin-left:auto;display:flex;gap:10px}
+.socials a{width:46px;height:46px;border-radius:50%;background:#f0f0ea;display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:14px;transition:background .18s,color .18s}
+.socials a:hover{background:var(--black);color:#fff}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:38px 0 8px}
+.logo.dark{color:var(--ink)}
+.logo.dark .logo-mark i{background:var(--ink)}
+.logo.dark .logo-mark i:first-child{background:var(--orange)}
+.logo.dark .logo-mark i:last-child{background:transparent;border-color:var(--ink)}
+.copyright{color:var(--muted);font-size:14px;font-weight:600}
+.foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:34px 0 20px}
+.foot-cols h4{font-size:12.5px;letter-spacing:.16em;color:var(--orange-ink);margin:0 0 18px;text-transform:uppercase}
+.foot-cols a,.foot-cols button{display:flex;align-items:center;min-height:40px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:580;background:none;border:0;padding:0;text-align:left}
+.foot-cols a:hover,.foot-cols button:hover{color:var(--orange-ink)}
+.foot-cols a.hot{color:var(--orange-ink)}
+.giant{font-size:clamp(72px,14.5vw,208px);font-weight:800;letter-spacing:-.055em;line-height:.92;color:#8a8d82;text-align:center;white-space:nowrap;transform:translateY(12%);user-select:none}
+/* dialog */
+dialog{border:0;border-radius:26px;padding:0;max-width:620px;width:calc(100% - 36px);background:#fff;color:var(--ink);box-shadow:0 40px 90px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(5,6,7,.66);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.dlg-img{height:260px;width:100%;object-fit:cover}
+.dlg-body{padding:30px 32px 34px}
+.dlg-body .k{color:var(--orange-ink);font-size:12.5px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+.dlg-body h3{font-size:29px;margin:10px 0 12px}
+.dlg-body p{color:var(--muted);line-height:1.62;font-size:15.5px}
+.dlg-body ul{margin:18px 0 24px;padding:0;list-style:none;display:grid;gap:10px}
+.dlg-body li{font-size:14.5px;padding-left:26px;position:relative;line-height:1.5}
+.dlg-body li::before{content:"✓";position:absolute;left:0;color:var(--orange-ink);font-weight:800}
+.dlg-close{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(8,9,10,.72);color:#fff;font-size:19px;z-index:2}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:12px}
+/* reveal */
+.reveal{opacity:1}
+.reveal.in{animation:fadeUp .7s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--orange);z-index:80}
+.hero-badge,.hero h1,.hero-sub,.hero-btns{animation:heroUp .85s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.12s}.hero-sub{animation-delay:.26s}.hero-btns{animation-delay:.4s}
+@keyframes heroUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.hero-bg{animation:heroZoom 2.4s ease-out both}
+@keyframes heroZoom{from{scale:1.07}to{scale:1}}
+.reveal.in{animation:fadeUp .75s cubic-bezier(.2,.7,.2,1) both}
+.svc,.proj,.review,.step,.member .ph{will-change:transform}
+.ba-handle{transition:box-shadow .2s ease}
+.ba:active .ba-handle{box-shadow:0 0 0 8px rgba(214,69,0,.35),0 10px 28px rgba(0,0,0,.4)}
+.socials svg{width:19px;height:19px;fill:currentColor}
+.burger svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+ .trust-track{animation:none;flex-wrap:wrap;width:auto}
+ .progress{display:none}
+}
+@media(max-width:1020px){
+ nav.main,.header-cta{display:none}
+ .burger{display:grid;place-items:center}
+ .card-grid,.review-grid{grid-template-columns:1fr 1fr}
+ .steps,.team-grid{grid-template-columns:1fr 1fr}
+ .calc,.lab-grid,.about-grid,.faq-grid,.contact-grid{grid-template-columns:1fr}
+ .contact-img{min-height:340px}
+ .split-head{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:680px){
+ section{padding:72px 0}
+ .wrap{padding:0 18px}
+ .header-in{padding:0 18px;height:68px}
+ .hero-in{padding:130px 18px 96px}
+ .hero-meta{display:none}
+ .card-grid,.review-grid,.steps,.team-grid,.compare,.ba-info,.form-grid,.foot-cols{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr;gap:26px}
+ .work-grid,.work-bottom{grid-template-columns:1fr}
+ .proj-large{min-height:380px}
+ .proj{min-height:300px}
+ .ba{aspect-ratio:4/3.4}
+ .panel{padding:26px 20px;border-radius:24px}
+ .opt-grid,.finish-grid,.addon-grid,.spec-list{grid-template-columns:1fr}
+ .tier-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .tier-grid .opt{padding:13px 12px}
+ .tier-grid .opt b{font-size:13.5px}
+ .est-meta{grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .est-meta div{padding:12px}
+ .est-sub{grid-template-columns:1fr}
+ .foot-contact .fc{border-right:0;margin-right:0;padding-right:0;width:100%}
+ .socials{margin-left:0}
+ .faq-a p{padding-left:24px}
+ .dlg-body{padding:26px 22px 30px}
+ .hero-btns .btn{flex:1 1 100%}
+}
+</style>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header id="siteHeader">
+  <div class="header-in">
+    <a class="logo" href="#top" aria-label="PaveStone home"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>PaveStone</a>
+    <nav class="main" aria-label="Primary">
+      <div class="drop">
+        <button type="button" aria-haspopup="true" aria-expanded="false">Services <span aria-hidden="true">▾</span></button>
+        <div class="drop-menu">
+          <a href="#services">Interlocking Pavers<small>Herringbone driveways &amp; terraces</small></a>
+          <a href="#services">Architectural Concrete<small>4,500 PSI steel-reinforced slabs</small></a>
+          <a href="#services">Polyaspartic Epoxy Floors<small>1-day garage coatings</small></a>
+          <a href="#services">Pool Decks &amp; Stone Coping<small>Honed travertine decks</small></a>
+          <a href="#services">Outdoor Kitchens &amp; Fire Patios<small>Custom stone fire lounges</small></a>
+        </div>
+      </div>
+      <a href="#projects">Projects</a>
+      <div class="drop">
+        <button type="button" aria-haspopup="true" aria-expanded="false">Tools <span aria-hidden="true">▾</span></button>
+        <div class="drop-menu">
+          <a href="#calculator">Cost Calculator<small>Price your surface live</small></a>
+          <a href="#spec-lab">Finish Studio<small>Compare tactile specs</small></a>
+          <a href="#spec-lab" data-open-matcher>Surface Matcher<small>60-second recommendation</small></a>
+          <a href="#before-after">Before &amp; After<small>Drag the divider</small></a>
+        </div>
+      </div>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-orange header-cta" href="#contact">Free Estimation <span aria-hidden="true">→</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#calculator">Cost Calculator</a>
+    <a href="#spec-lab">Finish Studio &amp; Matcher</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-orange" href="#contact">Free Estimation →</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <img class="hero-bg" id="heroBg" src="/templates/pavestone/img-01.jpg" alt="Modern white cubic home at dusk behind a large-slab architectural concrete driveway and leafy trees">
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <span class="hero-badge"><i></i>Austin Metro · 15-Year Warranty</span>
+    <h1>Architectural Pavers &amp; Concrete Surfaces <span class="accent">engineered to outlast.</span></h1>
+    <p class="hero-sub">Pavers, architectural concrete, and 1-day polyaspartic floors.</p>
+    <div class="hero-btns">
+      <a class="btn btn-orange" href="#contact">Get a Free Estimate <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#projects">Explore Our Work</a>
+    </div>
+  </div>
+  <div class="hero-meta">RECENT INSTALLATIONS · 01 / 06</div>
+</div>
+
+<div class="trust" aria-label="Certifications">
+  <div class="trust-track" id="trustTrack">
+    <span>ICPI Certified Pavers</span><span>ACI 318 Structural Concrete</span><span>100% Aliphatic Polyaspartic</span><span>Belgard Authorized Pro</span><span>15-Year Structural Warranty</span><span>Laser-Graded Drainage</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="eyebrow">About PaveStone</p>
+        <p class="about-statement">We are a local, ICPI-certified hardscape &amp; coatings team that engineers every slab <em>from the sub-base up.</em> Laser-graded crushed road base, steel-reinforced pours, and diamond-ground polyaspartic floors built for Central Texas clay — without subcontractors or shortcuts.</p>
+        <div class="stats">
+          <div class="stat"><b><span data-count="1450">1,450</span>+</b><span>Surfaces engineered locally</span></div>
+          <div class="stat"><b><span data-count="15">15</span></b><span>Years structural &amp; adhesion warranty</span></div>
+          <div class="stat"><b><span data-count="4.9" data-decimals="1">4.9</span> <span class="star">★</span></b><span>Verified Austin homeowner rating</span></div>
+        </div>
+      </div>
+      <div class="about-img reveal d1"><img src="/templates/pavestone/img-02.jpg" alt="Curved interlocking paver driveway winding toward a stone home" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="split-head reveal">
+      <div>
+        <p class="eyebrow">Our Services</p>
+        <h2 class="h2">Everything your property needs,<br><span class="accent">built from the ground up.</span></h2>
+      </div>
+      <p class="lede">From interlocking stone driveways to mirror-gloss polyaspartic garages, our certified in-house crews engineer every layer.</p>
+    </div>
+    <div class="card-grid" id="serviceGrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="wrap">
+    <div class="split-head reveal">
+      <div>
+        <p class="eyebrow">How It Works</p>
+        <h2 class="h2">Engineered to last in<br><span class="accent">four simple steps.</span></h2>
+      </div>
+      <p class="lede">A fixed-price spec before we break ground — excavation depth, PSI mix, pattern layout and HOA packet in writing.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><div class="num">01</div><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M11 8v3l2 2"/></svg></div><h3>Laser Site Audit</h3><p>We scan grades, inspect soil drainage, and bring physical stone &amp; epoxy swatches to your door.</p></article>
+      <article class="step reveal d1"><div class="num">02</div><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></div><h3>Fixed-Price Spec</h3><p>Written proposal detailing exact excavation depth, PSI mix, pattern layout, and HOA packet.</p></article>
+      <article class="step reveal d2"><div class="num">03</div><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20 14 10M13 4l7 7-3 3-7-7zM14 4l3-1 4 4-1 3"/></svg></div><h3>In-House Craft</h3><p>Compacted road base, rebar steel, or planetary diamond grinding executed by our W-2 crews.</p></article>
+      <article class="step reveal d3"><div class="num">04</div><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>15-Yr Guarantee</h3><p>Final laser check, breathable commercial sealer, and written 15-year structural warranty.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="projects">
+  <div class="wrap">
+    <div class="split-head reveal">
+      <div>
+        <p class="eyebrow">Our Work</p>
+        <h2 class="h2">Real properties,<br><span class="accent">lasting craft.</span></h2>
+      </div>
+      <p class="lede">Explore recent architectural driveways, poolside terraces, and mirror-gloss garages completed across Central Texas.</p>
+    </div>
+    <div class="work-grid">
+      <button type="button" class="proj proj-large reveal" data-project="0">
+        <img src="/templates/pavestone/img-03.jpg" alt="White cubic home and slab driveway at dusk with uplighted walls and trees" loading="lazy">
+        <span class="chip"><small>DRIPPING SPRINGS · 2,600 SQ FT</small><b>Architectural slab driveway &amp; basalt inlays</b></span>
+      </button>
+      <div class="work-side">
+        <button type="button" class="proj reveal d1" data-project="1">
+          <img src="/templates/pavestone/img-04.jpg" alt="Vast columned parking garage with a mirror-gloss polyaspartic floor" loading="lazy">
+          <span class="chip"><small>LAKEWAY · POLYASPARTIC EPOXY</small><b>Mirror-gloss polyaspartic garage floor</b></span>
+        </button>
+        <button type="button" class="proj reveal d2" data-project="2">
+          <img src="/templates/pavestone/img-05.jpg" alt="Stone paver patio with pergola, dining and lounge seating beside a modern house" loading="lazy">
+          <span class="chip"><small>WESTLAKE HILLS · 1,450 SQ FT</small><b>Custom stone fire lounge &amp; paver patio</b></span>
+        </button>
+      </div>
+    </div>
+    <div class="work-bottom">
+      <div class="results reveal">
+        <span class="k">RESULTS THAT LAST</span>
+        <b class="big"><span data-count="1450">1,450</span>+</b>
+        <p>Driveways, patios &amp; epoxy floors engineered across Central Texas by our local team.</p>
+        <button type="button" class="btn btn-white" id="viewAllProjects">View All Projects <span aria-hidden="true">→</span></button>
+      </div>
+      <button type="button" class="proj reveal d1" data-project="3">
+        <img src="/templates/pavestone/img-06.jpg" alt="Illuminated pool and stone deck in front of a glass-walled modern home at night" loading="lazy">
+        <span class="chip"><small>ROUND ROCK · 1,650 SQ FT</small><b>Honed travertine pool deck &amp; cantilevered coping</b></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="ba-sec" id="before-after">
+  <div class="wrap">
+    <div class="split-head reveal">
+      <div>
+        <p class="eyebrow">Before &amp; After Transformations</p>
+        <h2 class="h2">See the surface<br><span class="accent">difference live.</span></h2>
+      </div>
+      <p class="lede">Switch between completed PaveStone projects and drag the divider to compare tired slabs against finished architectural craft.</p>
+    </div>
+    <div class="ba-tabs" role="tablist" aria-label="Before and after projects" id="baTabs"></div>
+    <div class="ba reveal" id="baBox">
+      <img id="baBefore" src="/templates/pavestone/img-07.jpg" alt="Cracked slab with standing runoff before PaveStone">
+      <div class="after-wrap" id="baAfterWrap"><img id="baAfter" src="/templates/pavestone/img-08.jpg" alt="Finished monolithic architectural stone bays"></div>
+      <span class="tag before">BEFORE</span><span class="tag after">AFTER</span>
+      <div class="ba-line" id="baLine"></div>
+      <div class="ba-handle" id="baHandle" aria-hidden="true">⟨⟩</div>
+      <input type="range" id="baRange" min="2" max="98" value="50" aria-label="Drag to compare before and after">
+    </div>
+    <div class="ba-info">
+      <div class="ba-card"><small id="baBeforeK">BEFORE · SPALLED 1990s CONCRETE</small><h3 id="baBeforeT">Cracked slab &amp; standing runoff</h3><p id="baBeforeP">14-inch grade drop &amp; oil-stained joints</p></div>
+      <div class="ba-card after-c"><small id="baAfterK">AFTER · PAVESTONE ENGINEERED</small><h3 id="baAfterT">Monolithic architectural stone bays</h3><p id="baAfterP">Compacted 10-in road base + basalt inlay</p></div>
+    </div>
+    <p class="ba-note">Drag or use arrow keys to compare weathered slabs vs. <b>PaveStone</b> engineered craft.</p>
+  </div>
+</section>
+<!-- PLANNING SUITE -->
+<section class="planning" id="calculator">
+  <div class="wrap">
+    <div class="split-head reveal">
+      <div>
+        <p class="eyebrow">Interactive Planning Suite</p>
+        <h2 class="h2">Price your surface &amp;<br><span class="accent">test finishes live.</span></h2>
+      </div>
+      <p class="lede">Calculate transparent project ranges, compare tactile paver &amp; epoxy specs, or take the 60-second Surface Matcher—your configuration pre-fills your quote.</p>
+    </div>
+
+    <div class="panel reveal">
+      <div class="calc">
+        <div>
+          <p class="calc-label hot">01 · SELECT SURFACE SYSTEM</p>
+          <div class="opt-grid" id="systemGrid"></div>
+          <div class="area-row">
+            <p class="calc-label" style="margin:0">02 · APPROXIMATE AREA</p>
+            <div class="area-val"><span id="areaVal">1,100</span> <small>sq ft</small></div>
+          </div>
+          <input type="range" class="slider" id="areaSlider" min="250" max="4500" step="50" value="1100" aria-label="Approximate area in square feet">
+          <div class="area-scale"><span>250 sq ft (1-Car)</span><span>1,500 sq ft (Patio)</span><span>4,500 sq ft (Estate)</span></div>
+          <p class="calc-label">03 · ARCHITECTURAL FINISH TIER</p>
+          <div class="tier-grid" id="tierGrid"></div>
+          <div class="addon-grid" id="addonGrid"></div>
+        </div>
+        <div class="estimate">
+          <div class="est-head"><p class="calc-label hot">ESTIMATED INVESTMENT</p><span class="per-sq" id="perSq">~$26/sq ft</span></div>
+          <div class="est-range" id="estRange">$26,300 – $30,900</div>
+          <p class="est-spec" id="estSpec">10&quot; compacted limestone road base + geotextile fabric + polymeric sand</p>
+          <div class="break" id="breakdown"></div>
+          <div class="est-meta">
+            <div><small>Timeline</small><b id="estTimeline">6–8 Days</b></div>
+            <div><small>Warranty</small><b id="estWarranty">15-Yr</b></div>
+            <div><small>Service Life</small><b id="estLife">40+ yrs</b></div>
+          </div>
+          <button type="button" class="btn btn-orange" id="lockEstimate">Lock In This Estimate <span aria-hidden="true">→</span></button>
+          <div class="est-sub">
+            <button type="button" class="btn btn-darkline" id="copySpec">Copy Spec Summary</button>
+            <button type="button" class="btn btn-darkline" id="downloadQuote">Print / Save PDF Quote</button>
+          </div>
+          <p class="copy-note" id="copyNote" role="status"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel reveal" id="spec-lab">
+      <div class="lab-head">
+        <div class="lab-tabs" role="tablist" aria-label="Spec lab">
+          <button type="button" class="lab-tab" role="tab" aria-selected="true" data-lab="studio">Material &amp; Finish Studio</button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="matcher">60-Sec Surface Matcher</button>
+        </div>
+        <span class="live">INTERACTIVE SPEC LAB · LIVE PREVIEW</span>
+      </div>
+      <div class="lab-main" id="labStudio">
+        <div class="lab-grid">
+          <div>
+            <div class="finish-preview" id="finishPreview">
+              <div class="fp-label"><small id="fpK">INTERLOCKING PAVERS</small><b id="fpName">Charcoal Basalt Herringbone</b></div>
+            </div>
+            <p class="finish-desc" id="finishDesc">Interlocking 45° herringbone geometry engineered to distribute heavy SUV turning loads without shifting.</p>
+          </div>
+          <div>
+            <div class="finish-grid" id="finishGrid"></div>
+            <div class="spec-list" id="specList"></div>
+          </div>
+        </div>
+      </div>
+      <div class="matcher" id="labMatcher">
+        <div class="match-q"><h3>1. Where is the surface going?</h3><div class="match-opts" data-q="place">
+          <button type="button" class="opt" data-v="driveway" aria-pressed="false"><b>Driveway</b></button>
+          <button type="button" class="opt" data-v="patio" aria-pressed="false"><b>Patio / Pool Deck</b></button>
+          <button type="button" class="opt" data-v="garage" aria-pressed="false"><b>Garage Floor</b></button>
+          <button type="button" class="opt" data-v="restore" aria-pressed="false"><b>Existing Slab</b></button>
+        </div></div>
+        <div class="match-q"><h3>2. What matters most?</h3><div class="match-opts" data-q="priority">
+          <button type="button" class="opt" data-v="looks" aria-pressed="false"><b>Architectural Look</b></button>
+          <button type="button" class="opt" data-v="strength" aria-pressed="false"><b>Strength on Clay Soil</b></button>
+          <button type="button" class="opt" data-v="speed" aria-pressed="false"><b>Fastest Turnaround</b></button>
+          <button type="button" class="opt" data-v="budget" aria-pressed="false"><b>Lowest Upfront Cost</b></button>
+        </div></div>
+        <div class="match-q"><h3>3. How soon do you need it?</h3><div class="match-opts" data-q="when">
+          <button type="button" class="opt" data-v="asap" aria-pressed="false"><b>As Soon As Possible</b></button>
+          <button type="button" class="opt" data-v="season" aria-pressed="false"><b>This Season</b></button>
+          <button type="button" class="opt" data-v="planning" aria-pressed="false"><b>Just Planning</b></button>
+        </div></div>
+        <div class="match-result" id="matchResult">
+          <h3>Your matched system</h3>
+          <p>Answer the three questions above and we will match you to the surface system our estimators would spec first — then load it straight into the calculator.</p>
+          <button type="button" class="btn btn-orange" id="applyMatch" disabled style="opacity:.45">Apply to Calculator →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STANDARD -->
+<section class="standard">
+  <div class="wrap">
+    <div class="split-head reveal">
+      <div>
+        <p class="eyebrow">The PaveStone Standard</p>
+        <h2 class="h2">Why our surfaces outlast<br><span class="accent">standard pours by 25+ years.</span></h2>
+      </div>
+      <p class="lede">The difference is buried where you cannot see it — excavation depth, steel, and surface prep on every single job.</p>
+    </div>
+    <div class="compare">
+      <div class="cmp good reveal">
+        <span class="k">CERTIFIED IN-HOUSE CRAFT</span>
+        <h3>PaveStone Engineered Spec</h3>
+        <ul>
+          <li><small>SUB-BASE EXCAVATION</small><p>10–12” excavation + woven geotextile fabric + 98% Proctor multi-lift compaction</p></li>
+          <li><small>CONCRETE REINFORCEMENT</small><p>4,500 PSI fiber mix + #4 steel rebar grids tied on 16” centers + saw-cut bays</p></li>
+          <li><small>EPOXY SURFACE PREP</small><p>Planetary HEPA diamond grinding (CSP-3) + moisture-vapor epoxy + UV polyaspartic</p></li>
+          <li><small>CREWS &amp; ACCOUNTABILITY</small><p>100% W-2 PaveStone specialists with a dedicated superintendent on site daily</p></li>
+          <li><small>WRITTEN PROTECTION</small><p>15-Year Structural, Base Settling &amp; Hot-Tire Adhesion Warranty</p></li>
+        </ul>
+      </div>
+      <div class="cmp bad reveal d1">
+        <span class="k">SHORTCUTS THAT FAIL IN 2–4 YRS</span>
+        <h3>Typical Low-Bid Contractor</h3>
+        <ul>
+          <li><small>SUB-BASE EXCAVATION</small><p>3–4” shallow scrape over uncompacted clay soil — causes rapid wheel ruts</p></li>
+          <li><small>CONCRETE REINFORCEMENT</small><p>3,000 PSI thin pour with light wire mesh that settles straight to the bottom</p></li>
+          <li><small>EPOXY SURFACE PREP</small><p>Acid-etch wash with box-store resin that peels under hot tires &amp; yellows in sun</p></li>
+          <li><small>CREWS &amp; ACCOUNTABILITY</small><p>Rotating day-labor subcontractors with zero drainage or HOA engineering</p></li>
+          <li><small>WRITTEN PROTECTION</small><p>1-Year vague workmanship note excluding cracking, settling, and moisture lift</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews on-dark">
+  <div class="wrap">
+    <div class="split-head reveal">
+      <div>
+        <p class="eyebrow on-dark">Client Reviews</p>
+        <h2 class="h2">Trusted by Austin<br><span class="accent">homeowners &amp; builders.</span></h2>
+      </div>
+      <p class="lede">Over 1,450 completed surfaces with a 4.9-star verified rating across Westlake, Lakeway, and Dripping Springs.</p>
+    </div>
+    <div class="review-grid">
+      <article class="review reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“They excavated 11 inches, solved our backyard runoff with French drainage, and laid a herringbone basalt terrace that looks straight out of Architectural Digest.”</blockquote><footer><b>Michael &amp; Hannah Brooks</b><span>Westlake Hills · 1,450 sq ft Pavers</span></footer></article>
+      <article class="review reveal d1"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Diamond-ground our 3-car garage on Tuesday morning and we parked our Porsche on a mirror-gloss bronze metallic polyaspartic floor Wednesday afternoon. Zero dust, flawless edges.”</blockquote><footer><b>David Castellano</b><span>Lakeway · Metallic Polyaspartic</span></footer></article>
+      <article class="review reveal d2"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Three contractors told us concrete would crack on our clay hill. PaveStone engineered a #4 rebar grid with saw-cut architectural bays—two Texas summers later, not a single hairline crack.”</blockquote><footer><b>Rachel &amp; Tom Lin</b><span>Dripping Springs · 2,600 sq ft Driveway</span></footer></article>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="wrap">
+    <div class="split-head reveal">
+      <div>
+        <p class="eyebrow">— Our Team</p>
+        <h2 class="h2">Zero subcontractors.<br><span class="accent">W-2 specialists on site.</span></h2>
+      </div>
+      <p class="lede">Every driveway, pool deck, and polyaspartic floor is led on-site by our certified W-2 specialists.</p>
+    </div>
+    <div class="team-grid">
+      <article class="member reveal"><div class="ph"><img src="/templates/pavestone/img-09.jpg" alt="Daniel Morales holding concrete pavers on a job site" loading="lazy"></div><h3>Daniel Morales</h3><p>Founder &amp; Master Hardscaper</p><p class="cred">16 yrs · ICPI Certified</p></article>
+      <article class="member reveal d1"><div class="ph"><img src="/templates/pavestone/img-10.jpg" alt="Ethan Carter rolling a polyaspartic coating onto a garage floor" loading="lazy"></div><h3>Ethan Carter</h3><p>Epoxy &amp; Coatings Director</p><p class="cred">11 yrs · Polyaspartic Lead</p></article>
+      <article class="member reveal d2"><div class="ph"><img src="/templates/pavestone/img-11.jpg" alt="Marcus Reed in a hard hat and safety vest on site" loading="lazy"></div><h3>Marcus Reed</h3><p>Concrete Operations Manager</p><p class="cred">14 yrs · ACI Flatwork</p></article>
+      <article class="member reveal d3"><div class="ph"><img src="/templates/pavestone/img-12.jpg" alt="David Brooks reviewing landscape plans on a patio" loading="lazy"></div><h3>David Brooks</h3><p>Project Design &amp; Estimating</p><p class="cred">9 yrs · Hardscape Architecture</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div class="reveal">
+        <p class="eyebrow" style="margin-bottom:18px">Common Questions</p>
+        <h2 class="h2">Straight answers,<br><span class="accent">zero guesswork.</span></h2>
+        <p class="lede" style="margin-top:20px">Everything homeowners ask about base depth, polyaspartic cure times, HOA approvals, and our 15-year structural guarantee.</p>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-img reveal"><img src="/templates/pavestone/img-13.jpg" alt="PaveStone crew standing on a steel rebar grid over fresh concrete, long shadows" loading="lazy"></div>
+      <div class="reveal d1">
+        <p class="k">• Contact</p>
+        <h2>Ready to Start Your Project?</h2>
+        <p class="sub">Tell us about your patio, driveway, concrete slab, or garage floor for a free on-site consultation and itemized estimate.</p>
+        <form id="quoteForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="fName">Full Name</label><input id="fName" name="name" type="text" placeholder="Full Name" autocomplete="name"><span class="err">Please add your name.</span></div>
+            <div class="field"><label for="fPhone">Phone Number</label><input id="fPhone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel"><span class="err">Please add a phone number we can reach.</span></div>
+            <div class="field full"><label for="fEmail">Email Address</label><input id="fEmail" name="email" type="email" placeholder="Email Address" autocomplete="email"><span class="err">Please add a valid email address.</span></div>
+            <div class="field"><label for="fService">Service</label>
+              <select id="fService" name="service">
+                <option>Interlocking Pavers</option><option>Architectural Concrete</option><option>Polyaspartic Epoxy Floors</option><option>Pool Decks &amp; Stone Coping</option><option>Outdoor Kitchens &amp; Fire Patios</option><option>Surface Restoration &amp; Sealing</option>
+              </select></div>
+            <div class="field"><label for="fBudget">Budget</label>
+              <select id="fBudget" name="budget">
+                <option>$2,500 – $6,000</option><option>$6,000 – $15,000</option><option>$15,000 – $30,000</option><option>$30,000 – $60,000</option><option>$60,000+</option>
+              </select></div>
+            <div class="field full"><label for="fMsg">Project details</label><textarea id="fMsg" name="message" placeholder="Tell us about your project (approx. sq ft, surface type, city)..."></textarea><span class="err">Tell us a little about the project.</span></div>
+          </div>
+          <button type="submit" class="btn btn-orange" style="margin-top:20px;min-width:240px">Get Free Estimate</button>
+          <p class="form-note">Our estimator confirms scope within 2 hours and delivers a fixed-price written specification within 24 hours of the on-site laser measurement.</p>
+        </form>
+        <div class="success" id="formSuccess" role="status">
+          <h3>Estimate request ready</h3>
+          <p>Thanks — your details are packaged below. Send them to the PaveStone team or copy the summary for your records.</p>
+          <pre id="successSummary"></pre>
+          <div class="row">
+            <a class="btn btn-orange" id="successMail" href="mailto:hello@pavestone.build">Email to PaveStone →</a>
+            <button type="button" class="btn btn-darkline" id="successCopy">Copy Summary</button>
+            <button type="button" class="btn btn-darkline" id="successReset">Start Over</button>
+          </div>
+          <p class="copy-note" id="successNote" style="text-align:left"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-contact">
+      <div class="fc"><small>Email</small><a href="mailto:hello@pavestone.build">hello@pavestone.build</a></div>
+      <div class="fc"><small>Phone</small><a href="tel:+15125550194">+1 (512) 555-0194</a></div>
+      <div class="fc"><small>Showroom &amp; Yard</small><b>2400 Congress Ave, Austin, TX 78701</b></div>
+      <div class="socials">
+        <a href="#top" aria-label="PaveStone on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.3 21H1l7.8-8.9L1.8 3h6.9l4.7 5.7L17.7 3zm-1.2 16h1.9L7.1 4.9H5.1L16.5 19z"/></svg></a>
+        <a href="#top" aria-label="PaveStone on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>
+        <a href="#top" aria-label="PaveStone on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4.5h-3c-2.2 0-4 1.8-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.4.3-.7.5-.7z"/></svg></a>
+        <a href="#top" aria-label="PaveStone on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-top">
+      <a class="logo dark" href="#top"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>PaveStone</a>
+      <span class="copyright">© 2026 PaveStone Surfacing Co. All Rights Reserved.</span>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Services</h4>
+        <a href="#services">Interlocking Pavers</a><a href="#services">Architectural Concrete</a><a href="#services">Epoxy &amp; Polyaspartic Flooring</a><a href="#services">Pool Decks &amp; Stone Coping</a><a href="#services">Outdoor Kitchens &amp; Fire Patios</a><a href="#services">Surface Restoration &amp; Sealing</a>
+      </div>
+      <div><h4>Interactive Tools</h4>
+        <a href="#calculator">Cost Calculator</a><a href="#spec-lab" data-open-matcher>Surface Matcher</a><a href="#spec-lab">Finish Studio</a><a href="#before-after">Before &amp; After</a><a href="#calculator">ROI Estimator</a>
+      </div>
+      <div><h4>Company</h4>
+        <a class="hot" href="#top">Home</a><a href="#about">About PaveStone</a><a href="#services">All Services</a><a href="#projects">Project Portfolio</a><a href="#contact">Free Estimation</a>
+      </div>
+      <div><h4>Template &amp; Legal</h4>
+        <button type="button" data-legal="design">Design System</button>
+        <button type="button" data-legal="terms">Terms &amp; Conditions</button>
+        <button type="button" data-legal="privacy">Privacy Policy</button>
+        <button type="button" data-legal="404">404 Page</button>
+      </div>
+    </div>
+    <div class="giant" aria-hidden="true">PaveStone</div>
+  </div>
+</footer>
+
+<dialog id="detailDialog" aria-labelledby="dlgTitle">
+  <button type="button" class="dlg-close" id="dlgClose" aria-label="Close">✕</button>
+  <img class="dlg-img" id="dlgImg" alt="" style="display:none">
+  <div class="dlg-body">
+    <span class="k" id="dlgKicker"></span>
+    <h3 id="dlgTitle"></h3>
+    <p id="dlgText"></p>
+    <ul id="dlgList"></ul>
+    <div class="dlg-actions">
+      <a class="btn btn-orange" href="#contact" id="dlgCta">Get a Free Estimate →</a>
+      <button type="button" class="btn" id="dlgDismiss" style="border-color:var(--line)">Close</button>
+    </div>
+  </div>
+</dialog>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fmt=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+var fmtRange=function(n){return "$"+(Math.round(n/100)*100).toLocaleString("en-US")};
+
+/* header */
+var header=$("#siteHeader");
+window.addEventListener("scroll",function(){
+  header.classList.toggle("scrolled",window.scrollY>10);
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById("progress").style.width=(max>0?window.scrollY/max*100:0)+"%";
+},{passive:true});
+$$(".drop").forEach(function(drop){
+  var btn=$("button",drop);
+  btn.addEventListener("click",function(e){
+    e.stopPropagation();
+    var open=drop.classList.contains("open");
+    $$(".drop").forEach(function(d){d.classList.remove("open");$("button",d).setAttribute("aria-expanded","false")});
+    if(!open){drop.classList.add("open");btn.setAttribute("aria-expanded","true")}
+  });
+  $$("a",drop).forEach(function(a){a.addEventListener("click",function(){drop.classList.remove("open")})});
+});
+document.addEventListener("click",function(){$$(".drop").forEach(function(d){d.classList.remove("open")})});
+var burger=$("#burger"),mobileMenu=$("#mobileMenu");
+burger.addEventListener("click",function(){
+  var open=mobileMenu.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open);burger.setAttribute("aria-label",open?"Close menu":"Open menu");
+});
+$$("a",mobileMenu).forEach(function(a){a.addEventListener("click",function(){mobileMenu.classList.remove("open");burger.setAttribute("aria-expanded","false")})});
+
+/* trust marquee duplicate */
+var track=$("#trustTrack");track.innerHTML+=track.innerHTML;
+
+/* hero parallax */
+var heroBg=$("#heroBg");
+if(!reduced){
+  window.addEventListener("scroll",function(){
+    var y=window.scrollY;
+    if(y<window.innerHeight)heroBg.style.transform="translateY("+(y*0.16)+"px) scale(1.02)";
+  },{passive:true});
+}
+
+/* reveal + counters */
+function animateCount(el){
+  var target=parseFloat(el.getAttribute("data-count")),dec=parseInt(el.getAttribute("data-decimals")||"0",10);
+  if(reduced){el.textContent=target.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});return}
+  var start=null;
+  function step(t){
+    if(!start)start=t;
+    var p=Math.min((t-start)/1500,1),eased=1-Math.pow(1-p,3),v=target*eased;
+    el.textContent=v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      en.target.classList.add("in");
+      $$("[data-count]",en.target).forEach(animateCount);
+      if(en.target.hasAttribute("data-count"))animateCount(en.target);
+      io.unobserve(en.target);
+    }
+  });
+},{threshold:.14});
+$$(".reveal").forEach(function(el){io.observe(el)});
+
+/* services */
+var services=[
+ {name:"Interlocking Pavers",img:"/templates/pavestone/img-14.jpg",alt:"Curved grey interlocking paver walkway with dappled shade and gravel planting",text:"Herringbone driveways, courtyards & fire terraces locked over 10” compacted road base.",detail:"Interlocking 45° herringbone geometry distributes heavy SUV turning loads without shifting — excavated 10–12 inches, lined with woven geotextile, and compacted in laser-graded lifts to 98% Proctor density.",points:["10–12” excavation + geotextile stabilization","8,500 PSI pavers, R11 wet grip","Polymeric sand joints + breathable sealer","15-year base-settling warranty"]},
+ {name:"Architectural Concrete",img:"/templates/pavestone/img-15.jpg",alt:"Modern home with glass garage door and concrete driveway in sun flare",text:"4,500 PSI steel-reinforced slabs, floating walkways & crisp saw-cut geometric driveways.",detail:"Every slab is poured at 4,500 PSI with #4 steel rebar grids on 16-inch centers over compacted cushion sand, plus early-entry architectural saw cuts that cleanly control thermal movement on expansive clay.",points:["4,500 PSI fiber-reinforced mix","#4 rebar grids tied on 16” centers","Saw-cut architectural bays","Laser-graded drainage falls"]},
+ {name:"Polyaspartic Epoxy Floors",img:"/templates/pavestone/img-16.jpg",alt:"Vast parking garage with concrete columns and mirror-gloss epoxy floor",text:"Diamond-ground metallic & quartz flake garage coatings cured for hot tires in 24 hours.",detail:"Planetary HEPA diamond grinding (CSP-3), a moisture-vapor epoxy barrier, and a 100% aliphatic polyaspartic topcoat — walk-ready in 4–6 hours, full hot-tire parking in 24.",points:["CSP-3 diamond-ground prep, zero dust","Moisture-vapor barrier included","UV-stable — will not yellow","Hot-tire adhesion warranty"]},
+ {name:"Pool Decks & Stone Coping",img:"/templates/pavestone/img-17.jpg",alt:"Modern glass home at night with illuminated pool and stone deck",text:"Honed travertine decks & cantilevered coping that stay cool under bare feet.",detail:"Honed travertine set over a drained, compacted base with cantilevered coping — cool to the touch, R11 wet grip, and detailed to shed splash-out away from the shell.",points:["Honed, cool-touch travertine","Cantilevered stone coping","Drained base, no standing water","Saltwater-safe sealers"]},
+ {name:"Outdoor Kitchens & Fire Patios",img:"/templates/pavestone/img-18.jpg",alt:"Circular stone fire pit patio with autumn leaves and a low retaining wall",text:"Custom stone fire lounges, outdoor kitchens & paver patios built for Texas evenings.",detail:"Custom stone fire lounges and outdoor kitchens engineered on the same 10-inch compacted base as our driveways — with gas, drainage and lighting roughed in before the first stone is set.",points:["Stone fire lounges & kitchens","Gas + LED rough-in included","French drainage for runoff","HOA-ready layout drawings"]}
+];
+var grid=$("#serviceGrid");
+services.forEach(function(s,i){
+  var b=document.createElement("button");
+  b.type="button";b.className="svc reveal"+(i%3===1?" d1":i%3===2?" d2":"");
+  b.innerHTML='<span class="ph" style="display:block"><img src="'+s.img+'" alt="'+s.alt+'" loading="lazy"></span><h3>'+s.name+'</h3><p>'+s.text+'</p>';
+  b.addEventListener("click",function(){openDialog("Our Services",s.name,s.detail,s.points,s.img,s.alt,s.name)});
+  grid.appendChild(b);io.observe(b);
+});
+var cta=document.createElement("div");
+cta.className="svc svc-cta reveal d2";
+cta.innerHTML='<span class="k">FREE ON-SITE ESTIMATE</span><h3>Not sure which surface fits your soil &amp; budget? We’ll inspect it for free.</h3><p>Laser grade scan, drainage check and physical swatches at your door — with a fixed-price spec in 24 hours.</p><a class="btn btn-orange" href="#contact">Book My Free Estimate →</a>';
+grid.appendChild(cta);io.observe(cta);
+
+/* projects + dialog */
+var projects=[
+ {k:"Dripping Springs · 2,600 sq ft",name:"Architectural slab driveway & basalt inlays",img:"/templates/pavestone/img-03.jpg",text:"A monolithic architectural slab driveway with basalt inlay bands, engineered over a compacted 10-inch road base to hold its laser-graded falls on a clay hill — two Texas summers, not a single hairline crack.",points:["4,500 PSI + #4 rebar on 16” centers","Basalt inlay expansion bands","14-inch grade drop corrected","15-year structural warranty"]},
+ {k:"Lakeway · Polyaspartic Epoxy",name:"Mirror-gloss polyaspartic garage floor",img:"/templates/pavestone/img-04.jpg",text:"Diamond-ground on Tuesday morning, a Porsche parked on mirror-gloss bronze metallic polyaspartic by Wednesday afternoon. Zero dust, flawless edges.",points:["CSP-3 planetary diamond grinding","Metallic bronze polyaspartic","Walk-ready in 6 hours","Hot-tire parking in 24 hours"]},
+ {k:"Westlake Hills · 1,450 sq ft",name:"Custom stone fire lounge & paver patio",img:"/templates/pavestone/img-05.jpg",text:"Eleven inches of excavation, French drainage to solve the backyard runoff, and a herringbone basalt terrace with a custom stone fire lounge.",points:["Herringbone basalt terrace","French drainage system","Custom stone fire lounge","Recessed LED borders"]},
+ {k:"Round Rock · 1,650 sq ft",name:"Honed travertine pool deck & cantilevered coping",img:"/templates/pavestone/img-06.jpg",text:"Honed travertine pool deck with cantilevered coping over a drained, compacted base — cool underfoot and detailed to shed splash-out away from the shell.",points:["Honed travertine, R11 wet grip","Cantilevered stone coping","Drained base construction","Saltwater-safe commercial sealer"]}
+];
+var dialog=$("#detailDialog");
+function openDialog(kicker,title,text,points,img,alt,service){
+  $("#dlgKicker").textContent=kicker;
+  $("#dlgTitle").textContent=title;
+  $("#dlgText").textContent=text;
+  var imgEl=$("#dlgImg");
+  if(img){imgEl.src=img;imgEl.alt=alt||"";imgEl.style.display="block"}else{imgEl.style.display="none"}
+  $("#dlgList").innerHTML=(points||[]).map(function(p){return "<li>"+p+"</li>"}).join("");
+  var ctaBtn=$("#dlgCta");
+  ctaBtn.onclick=function(){
+    if(service){
+      var sel=$("#fService");
+      for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===service)sel.selectedIndex=i}
+    }
+    dialog.close();
+  };
+  if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
+}
+$("#dlgClose").addEventListener("click",function(){dialog.close()});
+$("#dlgDismiss").addEventListener("click",function(){dialog.close()});
+dialog.addEventListener("click",function(e){if(e.target===dialog)dialog.close()});
+$$("[data-project]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var p=projects[parseInt(btn.getAttribute("data-project"),10)];
+    openDialog(p.k,p.name,p.text,p.points,p.img,p.name,null);
+  });
+});
+$("#viewAllProjects").addEventListener("click",function(){
+  openDialog("Project Portfolio","1,450+ surfaces across Central Texas",
+    "Recent architectural driveways, poolside terraces, and mirror-gloss garages completed across Westlake, Lakeway, Dripping Springs and Round Rock — every one backed by the written 15-year structural, settling and adhesion warranty.",
+    projects.map(function(p){return p.k+" — "+p.name}),"/templates/pavestone/img-19.jpg","Herringbone paver patio terrace",null);
+});
+var legal={
+ design:{t:"Design System",x:"PaveStone’s visual system: near-black architectural surfaces, warm off-white stone tones, and a single safety-orange accent reserved for action — set in Inter with tight, engineered tracking.",p:["Near-black #0A0B0C + stone #EEF0EA","Safety orange for calls to action","22–30px engineered corner radii","Inter, tight display tracking"]},
+ terms:{t:"Terms & Conditions",x:"Every installation is delivered to the fixed-price written specification agreed before excavation, and covered by the transferable 15-year structural, base-settling and hot-tire adhesion warranty.",p:["Fixed-price spec before work begins","15-year transferable warranty","HOA packet prepared by PaveStone","Final laser check on completion"]},
+ privacy:{t:"Privacy Policy",x:"Estimate requests are used only to prepare your on-site consultation and fixed-price specification. We never sell homeowner details.",p:["Used only for your estimate","No sale of personal details","Swatch & spec follow-up by request"]},
+ "404":{t:"404 Page",x:"That surface has not been poured yet. Head back to the portfolio, or price your project live in the planning suite.",p:["Browse recent projects","Open the cost calculator","Book a free on-site estimate"]}
+};
+$$("[data-legal]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var l=legal[btn.getAttribute("data-legal")];
+    openDialog("Template & Legal",l.t,l.x,l.p,null,"",null);
+  });
+});
+
+/* before / after */
+var baProjects=[
+ {tab:"Dripping Springs Driveway",before:"/templates/pavestone/img-07.jpg",after:"/templates/pavestone/img-08.jpg",bk:"BEFORE · SPALLED 1990s CONCRETE",bt:"Cracked slab & standing runoff",bp:"14-inch grade drop & oil-stained joints",ak:"AFTER · PAVESTONE ENGINEERED",at:"Monolithic architectural stone bays",ap:"Compacted 10-in road base + basalt inlay"},
+ {tab:"Westlake Hills Terrace",before:"/templates/pavestone/img-20.jpg",after:"/templates/pavestone/img-19.jpg",bk:"BEFORE · SUNKEN PAVERS & RUNOFF",bt:"Ponding water & shifted joints",bp:"Backyard runoff pooling against the house",ak:"AFTER · PAVESTONE ENGINEERED",at:"Herringbone basalt terrace",ap:"11-in excavation + French drainage"},
+ {tab:"Lakeway Garage",before:"/templates/pavestone/img-21.jpg",after:"/templates/pavestone/img-04.jpg",bk:"BEFORE · STAINED BARE CONCRETE",bt:"Oil-stained, dusting slab",bp:"Moisture vapor lifting old paint",ak:"AFTER · PAVESTONE ENGINEERED",at:"Mirror-gloss polyaspartic floor",ap:"CSP-3 diamond grind + vapor barrier"}
+];
+var baTabs=$("#baTabs"),baRange=$("#baRange");
+function setBA(pct){
+  pct=Math.max(2,Math.min(98,pct));
+  $("#baAfterWrap").style.clipPath="inset(0 0 0 "+pct+"%)";
+  $("#baLine").style.left=pct+"%";
+  $("#baHandle").style.left=pct+"%";
+  baRange.value=pct;
+}
+baRange.addEventListener("input",function(){setBA(parseFloat(baRange.value))});
+baProjects.forEach(function(p,i){
+  var b=document.createElement("button");
+  b.type="button";b.className="ba-tab";b.setAttribute("role","tab");
+  b.setAttribute("aria-selected",i===0?"true":"false");b.textContent=p.tab;
+  b.addEventListener("click",function(){
+    $$(".ba-tab",baTabs).forEach(function(t){t.setAttribute("aria-selected","false")});
+    b.setAttribute("aria-selected","true");
+    $("#baBefore").src=p.before;$("#baAfter").src=p.after;
+    $("#baBeforeK").textContent=p.bk;$("#baBeforeT").textContent=p.bt;$("#baBeforeP").textContent=p.bp;
+    $("#baAfterK").textContent=p.ak;$("#baAfterT").textContent=p.at;$("#baAfterP").textContent=p.ap;
+    setBA(50);
+  });
+  baTabs.appendChild(b);
+});
+setBA(50);
+
+/* calculator */
+var systems=[
+ {id:"pavers",name:"Interlocking Pavers",sub:"Driveways & Patios",rate:26,spec:'10" compacted limestone road base + geotextile fabric + polymeric sand',timeline:"6–8 Days",life:"40+ yrs",service:"Interlocking Pavers"},
+ {id:"concrete",name:"Architectural Concrete",sub:"Slabs & Pool Decks",rate:21,spec:"4,500 PSI fiber mix + #4 rebar grids on 16\" centers + saw-cut bays",timeline:"5–7 Days",life:"35+ yrs",service:"Architectural Concrete"},
+ {id:"epoxy",name:"Polyaspartic Epoxy",sub:"Garages & Showrooms",rate:9,spec:"CSP-3 diamond grinding + moisture-vapor epoxy + UV polyaspartic",timeline:"1–2 Days",life:"20+ yrs",service:"Polyaspartic Epoxy Floors"},
+ {id:"restore",name:"Surface Restoration",sub:"Re-level & Seal",rate:7,spec:"Lift & re-level + joint re-sand + breathable commercial sealer",timeline:"2–3 Days",life:"15+ yrs",service:"Surface Restoration & Sealing"}
+];
+var tiers=[
+ {id:"arch",name:"Architectural",sub:"Standard",mult:.88},
+ {id:"sig",name:"Signature",sub:"Custom",mult:1},
+ {id:"estate",name:"Estate",sub:"Flagship",mult:1.18}
+];
+var addons=[
+ {id:"drainage",name:"+ Slot / French Drainage",price:1850},
+ {id:"led",name:"+ Recessed LED Borders",price:2400}
+];
+var calc={system:0,tier:1,area:1100,addons:{}};
+function buildOpts(container,items,render,onPick){
+  items.forEach(function(item,i){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt";b.setAttribute("aria-pressed","false");
+    b.innerHTML=render(item);
+    b.addEventListener("click",function(){onPick(i,b)});
+    container.appendChild(b);
+  });
+}
+var systemGrid=$("#systemGrid"),tierGrid=$("#tierGrid"),addonGrid=$("#addonGrid");
+buildOpts(systemGrid,systems,function(s){return "<b>"+s.name+"</b><span>"+s.sub+"</span>"},function(i){calc.system=i;syncCalc()});
+buildOpts(tierGrid,tiers,function(t){return "<b>"+t.name+"</b><span>"+t.sub+"</span>"},function(i){calc.tier=i;syncCalc()});
+buildOpts(addonGrid,addons,function(a){return a.name},function(i,b){
+  calc.addons[addons[i].id]=!calc.addons[addons[i].id];syncCalc();
+});
+var areaSlider=$("#areaSlider");
+areaSlider.addEventListener("input",function(){calc.area=parseInt(areaSlider.value,10);syncCalc()});
+function calcTotals(){
+  var sys=systems[calc.system],tier=tiers[calc.tier];
+  var base=sys.rate*tier.mult*calc.area;
+  var extra=addons.reduce(function(sum,a){return sum+(calc.addons[a.id]?a.price:0)},0);
+  var mid=base+extra;
+  return {sys:sys,tier:tier,mid:mid,low:mid*.92,high:mid*1.08,perSq:mid/calc.area};
+}
+function syncCalc(){
+  $$(".opt",systemGrid).forEach(function(b,i){b.setAttribute("aria-pressed",i===calc.system?"true":"false")});
+  $$(".opt",tierGrid).forEach(function(b,i){b.setAttribute("aria-pressed",i===calc.tier?"true":"false")});
+  $$(".opt",addonGrid).forEach(function(b,i){b.setAttribute("aria-pressed",calc.addons[addons[i].id]?"true":"false")});
+  $("#areaVal").textContent=calc.area.toLocaleString("en-US");
+  areaSlider.value=calc.area;
+  areaSlider.style.setProperty("--fill",((calc.area-250)/(4500-250)*100)+"%");
+  var t=calcTotals();
+  $("#perSq").textContent="~$"+Math.round(t.perSq)+"/sq ft";
+  $("#estRange").textContent=fmtRange(t.low)+" – "+fmtRange(t.high);
+  $("#estSpec").textContent=t.sys.spec;
+  $("#estTimeline").textContent=t.sys.timeline;
+  $("#estLife").textContent=t.sys.life;
+  var rows=[["Sub-Base Excavation & Prep",.34],["Materials & Certified Install",.54],["Commercial Sealer & QA",.12]];
+  $("#breakdown").innerHTML=rows.map(function(r){
+    return '<div><div class="break-row"><span>'+r[0]+'</span><b>'+fmt(t.mid*r[1])+'</b></div><div class="bar"><i style="width:'+Math.round(r[1]*100)+'%"></i></div></div>';
+  }).join("");
+}
+function specSummary(){
+  var t=calcTotals();
+  var chosen=addons.filter(function(a){return calc.addons[a.id]}).map(function(a){return a.name.replace("+ ","")});
+  return "PaveStone Estimate Spec\n"+
+    "System: "+t.sys.name+" ("+t.sys.sub+")\n"+
+    "Area: "+calc.area.toLocaleString("en-US")+" sq ft\n"+
+    "Finish tier: "+t.tier.name+" ("+t.tier.sub+")\n"+
+    (chosen.length?"Add-ons: "+chosen.join(", ")+"\n":"")+
+    "Spec: "+t.sys.spec+"\n"+
+    "Estimated investment: "+fmtRange(t.low)+" – "+fmtRange(t.high)+" (~$"+Math.round(t.perSq)+"/sq ft)\n"+
+    "Timeline: "+t.sys.timeline+" · Warranty: 15-Yr · Service life: "+t.sys.life+"\n"+
+    "PaveStone Architectural Surfaces · hello@pavestone.build · +1 (512) 555-0194";
+}
+function copyText(text,noteEl,msg){
+  function done(){noteEl.textContent=msg}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);done();
+  }
+}
+$("#copySpec").addEventListener("click",function(){copyText(specSummary(),$("#copyNote"),"Spec summary copied — paste it anywhere.")});
+$("#downloadQuote").addEventListener("click",function(){
+  var lines=specSummary().split("\n");
+  var esc=function(t){return t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)").replace(/[^\x20-\x7E]/g,"-")};
+  var stream="BT /F1 20 Tf 56 760 Td (PaveStone Estimate) Tj /F1 12 Tf 0 -34 Td "+
+    lines.slice(1).map(function(l){return "("+esc(l)+") Tj 0 -22 Td"}).join(" ")+" ET";
+  var objs=["<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+    "<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"];
+  var pdf="%PDF-1.4\n",offsets=[];
+  objs.forEach(function(o,i){offsets.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n"});
+  var xref=pdf.length;
+  pdf+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n"+
+    offsets.map(function(o){return ("0000000000"+o).slice(-10)+" 00000 n \n"}).join("")+
+    "trailer\n<< /Size "+(objs.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  var blob=new Blob([pdf],{type:"application/pdf"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="pavestone-quote.pdf";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  $("#copyNote").textContent="Quote saved to your files — print it or keep it for your records.";
+});
+$("#lockEstimate").addEventListener("click",function(){
+  var t=calcTotals(),sel=$("#fService"),budget=$("#fBudget");
+  for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===t.sys.service)sel.selectedIndex=i}
+  var mid=t.mid,idx=mid<6000?0:mid<15000?1:mid<30000?2:mid<60000?3:4;
+  budget.selectedIndex=idx;
+  $("#fMsg").value="Calculator spec: "+t.sys.name+", "+calc.area.toLocaleString("en-US")+" sq ft, "+t.tier.name+" tier. Estimated "+fmtRange(t.low)+" – "+fmtRange(t.high)+". "+t.sys.spec+".";
+  document.getElementById("contact").scrollIntoView({behavior:reduced?"auto":"smooth"});
+  setTimeout(function(){$("#fName").focus({preventScroll:true})},reduced?50:700);
+});
+syncCalc();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* finish studio */
+var finishes=[
+ {name:"Charcoal Basalt",sub:"Interlocking Pavers",k:"INTERLOCKING PAVERS",full:"Charcoal Basalt Herringbone",
+  desc:"Interlocking 45° herringbone geometry engineered to distribute heavy SUV turning loads without shifting.",
+  bg:"repeating-linear-gradient(45deg,#23262b 0 34px,#17191d 34px 36px),repeating-linear-gradient(-45deg,#2b2f36 0 34px,#1b1e23 34px 36px)",
+  specs:[["Compressive Strength","8,500 PSI"],["Traction Rating","R11 Wet Grip"],["UV & Fade Stability","Integral Mineral"],["Return to Service","Immediate Use"]]},
+ {name:"Warm Travertine",sub:"Architectural Pavers",k:"ARCHITECTURAL PAVERS",full:"Warm Travertine Honed",
+  desc:"Honed travertine that stays cool under bare feet — the pool-deck standard across Round Rock and Lakeway.",
+  bg:"repeating-linear-gradient(0deg,#d9c6a8 0 58px,#c4ab84 58px 60px),repeating-linear-gradient(90deg,#e2d0b2 0 58px,#cbb28c 58px 60px)",
+  specs:[["Compressive Strength","6,200 PSI"],["Traction Rating","R11 Wet Grip"],["UV & Fade Stability","Natural Stone"],["Return to Service","Immediate Use"]]},
+ {name:"Obsidian Bronze",sub:"Polyaspartic Flooring",k:"POLYASPARTIC FLOORING",full:"Obsidian Bronze Metallic",
+  desc:"Mirror-gloss bronze metallic polyaspartic over a moisture-vapor barrier — the Lakeway 3-car garage finish.",
+  bg:"radial-gradient(ellipse at 30% 20%,#8a5a33 0%,#4a2f1c 38%,#171310 78%)",
+  specs:[["Compressive Strength","10,000 PSI"],["Traction Rating","R10 + Grip Additive"],["UV & Fade Stability","100% Aliphatic"],["Return to Service","24-Hour Parking"]]},
+ {name:"Graphite Quartz",sub:"Garage Coating",k:"GARAGE COATING",full:"Graphite Quartz Flake",
+  desc:"Quartz flake broadcast into polyaspartic for a granite-hard, slip-resistant showroom floor.",
+  bg:"radial-gradient(circle at 20% 30%,#565d66 0 3px,transparent 4px),radial-gradient(circle at 70% 60%,#7c858f 0 3px,transparent 4px),radial-gradient(circle at 45% 80%,#3a4048 0 3px,transparent 4px),linear-gradient(135deg,#262a30,#14171b)",
+  specs:[["Compressive Strength","10,000 PSI"],["Traction Rating","R11 Wet Grip"],["UV & Fade Stability","100% Aliphatic"],["Return to Service","24-Hour Parking"]]},
+ {name:"Limestone Cream",sub:"Architectural Concrete",k:"ARCHITECTURAL CONCRETE",full:"Limestone Cream Saw-Cut",
+  desc:"4,500 PSI architectural slabs with saw-cut geometric bays and a warm limestone-cream integral color.",
+  bg:"repeating-linear-gradient(0deg,#ddd6c6 0 118px,#b9b09a 118px 121px),repeating-linear-gradient(90deg,#e4ddcd 0 118px,#c0b7a1 118px 121px)",
+  specs:[["Compressive Strength","4,500 PSI"],["Traction Rating","Broom Finish Grip"],["UV & Fade Stability","Integral Color"],["Return to Service","7-Day Cure"]]},
+ {name:"Slate Herringbone",sub:"Interlocking Pavers",k:"INTERLOCKING PAVERS",full:"Slate Herringbone Terrace",
+  desc:"Blue-grey slate tones in a 45° herringbone — the Westlake Hills fire-terrace pattern, locked over French drainage.",
+  bg:"repeating-linear-gradient(45deg,#3d4652 0 34px,#2a313b 34px 36px),repeating-linear-gradient(-45deg,#46505d 0 34px,#303843 34px 36px)",
+  specs:[["Compressive Strength","8,500 PSI"],["Traction Rating","R11 Wet Grip"],["UV & Fade Stability","Integral Mineral"],["Return to Service","Immediate Use"]]}
+];
+var finishGrid=$("#finishGrid");
+function selectFinish(i){
+  var f=finishes[i];
+  $$(".opt",finishGrid).forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});
+  $("#finishPreview").style.background=f.bg;
+  $("#finishPreview").style.backgroundSize="auto";
+  $("#fpK").textContent=f.k;
+  $("#fpName").textContent=f.full;
+  $("#finishDesc").textContent=f.desc;
+  $("#specList").innerHTML=f.specs.map(function(s){
+    return "<div><small>"+s[0]+"</small><b>"+s[1]+"</b></div>";
+  }).join("");
+}
+finishes.forEach(function(f,i){
+  var b=document.createElement("button");
+  b.type="button";b.className="opt";b.setAttribute("aria-pressed","false");
+  b.innerHTML="<b>"+f.name+"</b><span>"+f.sub+"</span>";
+  b.addEventListener("click",function(){selectFinish(i)});
+  finishGrid.appendChild(b);
+});
+selectFinish(0);
+
+/* lab tabs + matcher */
+function setLab(which){
+  $$(".lab-tab").forEach(function(t){t.setAttribute("aria-selected",t.getAttribute("data-lab")===which?"true":"false")});
+  $("#labStudio").classList.toggle("hidden",which!=="studio");
+  $("#labMatcher").classList.toggle("active",which==="matcher");
+}
+$$(".lab-tab").forEach(function(t){
+  t.addEventListener("click",function(){setLab(t.getAttribute("data-lab"))});
+});
+$$("[data-open-matcher]").forEach(function(a){
+  a.addEventListener("click",function(){setLab("matcher")});
+});
+var match={};
+var matchMap={
+ driveway:{name:"Interlocking Pavers",sys:0,why:"For a driveway on Central Texas clay, interlocking pavers over a 10–12 inch compacted base flex with the soil instead of cracking — and individual stones can be lifted and re-levelled if roots ever move."},
+ patio:{name:"Interlocking Pavers",sys:0,why:"For patios and pool decks, honed travertine or herringbone pavers over a drained base stay cool, grip when wet, and shed splash-out away from the house."},
+ garage:{name:"Polyaspartic Epoxy",sys:2,why:"For a garage, diamond-ground polyaspartic is walk-ready in 6 hours and takes hot tires in 24 — with a vapor barrier so it never peels like box-store epoxy."},
+ restore:{name:"Surface Restoration",sys:3,why:"If the existing slab is structurally sound, lift-and-re-level plus joint re-sand and a breathable commercial sealer restores it for a fraction of a tear-out."}
+};
+function updateMatch(){
+  var ready=match.place&&match.priority&&match.when;
+  var btn=$("#applyMatch");
+  if(!ready){btn.disabled=true;btn.style.opacity=".45";return}
+  var rec=matchMap[match.place];
+  var extra="";
+  if(match.priority==="speed"&&match.place!=="garage")extra=" It is also our fastest exterior system to return to service.";
+  if(match.priority==="budget")extra=" It keeps upfront cost down without skimping on the buried base work.";
+  if(match.when==="asap")extra+=" Book the laser audit now and we can usually spec within 24 hours.";
+  $("#matchResult").querySelector("h3").textContent="Matched: "+rec.name;
+  $("#matchResult").querySelector("p").textContent=rec.why+extra;
+  btn.disabled=false;btn.style.opacity="1";
+  btn.onclick=function(){
+    var grid=$("#systemGrid");
+    var target=$$(".opt",grid)[rec.sys];
+    if(target)target.click();
+    document.getElementById("calculator").scrollIntoView({behavior:"smooth"});
+  };
+}
+$$(".match-opts").forEach(function(group){
+  var q=group.getAttribute("data-q");
+  $$(".opt",group).forEach(function(b){
+    b.addEventListener("click",function(){
+      $$(".opt",group).forEach(function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");
+      match[q]=b.getAttribute("data-v");
+      updateMatch();
+    });
+  });
+});
+
+/* FAQ */
+var faqs=[
+ ["How deep do you excavate for a paver driveway?","For vehicular driveways we excavate 10 to 12 inches, line the subgrade with woven geotextile stabilization fabric, and compact crushed limestone road base in 3-inch lifts to 98% Proctor density—eliminating wheel ruts and clay heaving."],
+ ["How fast can we drive on a new polyaspartic garage floor?","Unlike slow DIY epoxy kits that take 5+ days and yellow in sunlight, our diamond-ground vapor-barrier + 100% aliphatic polyaspartic system allows foot traffic in 6 hours and full hot-tire vehicle parking in 24 hours."],
+ ["How is your architectural concrete reinforced?","Every driveway and patio slab is poured at 4,500 PSI with #4 steel rebar grids on 16-inch centers over compacted cushion sand, plus early-entry architectural saw cuts that cleanly control thermal movement."],
+ ["Do you use subcontractors?","100% in-house. Every excavator operator, ICPI paver craftsman, concrete finisher, and planetary-grinder technician is a W-2 PaveStone specialist supervised by a dedicated project superintendent."],
+ ["Can you handle HOA approvals?","Yes. Before excavation starts, we prepare scaled layout drawings, material swatch sheets, impervious-cover calculations, and drainage slope specs for seamless HOA and municipal approval."],
+ ["What does the 15-Year Structural & Adhesion Warranty cover?","It covers base settling over 1/4 inch on paver systems, structural workmanship on steel-reinforced concrete, and hot-tire peel or UV yellowing on our polyaspartic garage floors."]
+];
+var faqList=$("#faqList");
+faqs.forEach(function(f,i){
+  var item=document.createElement("div");
+  item.className="faq-item reveal";
+  var num=("0"+(i+1)).slice(-2);
+  item.innerHTML='<button type="button" class="faq-q" aria-expanded="false"><span class="n">'+num+'</span><span>'+f[0]+'</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>'+f[1]+'</p></div>';
+  var btn=$(".faq-q",item),ans=$(".faq-a",item);
+  btn.addEventListener("click",function(){
+    var open=item.classList.contains("open");
+    $$(".faq-item",faqList).forEach(function(x){
+      x.classList.remove("open");
+      $(".faq-q",x).setAttribute("aria-expanded","false");
+      $(".faq-a",x).style.maxHeight="0px";
+    });
+    if(!open){
+      item.classList.add("open");
+      btn.setAttribute("aria-expanded","true");
+      ans.style.maxHeight=ans.scrollHeight+"px";
+    }
+  });
+  faqList.appendChild(item);
+});
+/* reveal faq items (observer from first script only saw static nodes) */
+if("IntersectionObserver" in window){
+  var io2=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io2.unobserve(en.target)}});
+  },{threshold:.1});
+  $$(".faq-item").forEach(function(el){io2.observe(el)});
+}else{
+  $$(".faq-item").forEach(function(el){el.classList.add("in")});
+}
+
+/* contact form */
+var form=$("#quoteForm");
+function setInvalid(id,bad){
+  var input=document.getElementById(id);
+  input.closest(".field").classList.toggle("invalid",bad);
+  return !bad;
+}
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("#fName").value.trim(),phone=$("#fPhone").value.trim(),
+      email=$("#fEmail").value.trim(),msg=$("#fMsg").value.trim();
+  var ok=true;
+  ok=setInvalid("fName",name.length<2)&&ok;
+  ok=setInvalid("fPhone",phone.replace(/\D/g,"").length<7)&&ok;
+  ok=setInvalid("fEmail",!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))&&ok;
+  ok=setInvalid("fMsg",msg.length<4)&&ok;
+  if(!ok){
+    var first=$(".field.invalid input, .field.invalid textarea",form);
+    if(first)first.focus();
+    return;
+  }
+  var summary="PaveStone — Free Estimate Request\n"+
+    "Name: "+name+"\nPhone: "+phone+"\nEmail: "+email+"\n"+
+    "Service: "+$("#fService").value+"\nBudget: "+$("#fBudget").value+"\n"+
+    "Project: "+msg;
+  $("#successSummary").textContent=summary;
+  $("#successMail").href="mailto:hello@pavestone.build?subject="+
+    encodeURIComponent("Free Estimate Request — "+$("#fService").value)+
+    "&body="+encodeURIComponent(summary);
+  form.style.display="none";
+  $("#formSuccess").classList.add("show");
+  $("#successCopy").onclick=function(){
+    function done(){$("#successNote").textContent="Summary copied."}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(done,done);
+    }else done();
+  };
+});
+$("#successReset").addEventListener("click",function(){
+  form.reset();form.style.display="";
+  $("#formSuccess").classList.remove("show");
+  $("#successNote").textContent="";
+});
+["fName","fPhone","fEmail","fMsg"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",function(){setInvalid(id,false)});
+});
+})();
+</script>
+</body>
+</html>

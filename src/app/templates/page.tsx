@@ -19,6 +19,7 @@ export default function TemplatesPage() {
   const plumbing = TEMPLATES.filter((t) => t.niche === "plumbing");
   const renovation = TEMPLATES.filter((t) => t.niche === "renovation");
   const roofing = TEMPLATES.filter((t) => t.niche === "roofing");
+  const flooring = TEMPLATES.filter((t) => t.niche === "flooring");
   return (
     <>
       <TwoColumnHero
@@ -60,8 +61,9 @@ export default function TemplatesPage() {
           <Reveal>
             <h2>Available templates</h2>
             <p className="plain-p">
-              Seven niches live today — Retreats, LEV Testing &amp; Compliance,
-              Barbershops, Electrical, Plumbing, Renovation and Roofing — with more niches on the way. Each template is a
+              Eight niches live today — Retreats, LEV Testing &amp; Compliance,
+              Barbershops, Electrical, Plumbing, Renovation, Roofing and
+              Flooring — with more niches on the way. Each template is a
               complete, working site you can walk through before you commit.
             </p>
           </Reveal>
@@ -209,6 +211,29 @@ export default function TemplatesPage() {
             <Reveal>
               <p className="plain-p" style={{ marginTop: 20 }}>
                 <Link href="/templates-roofing">See the roofing templates →</Link>
+              </p>
+            </Reveal>
+          </div>
+          <div className="cat-block">
+            <Reveal>
+              <h2>Flooring</h2>
+              <p className="plain-p">
+                Three flooring and surfaces templates — Plankwell, an
+                owner-run installer for hardwood, LVP, tile, refinishing
+                and stairs; PaveStone, architectural pavers, concrete,
+                pool decks and polyaspartic epoxy floors with live planning
+                tools; and Grainhouse, a showroom and fitters with priced
+                ranges, free samples and fitting prices.
+              </p>
+            </Reveal>
+            <Stagger className="card-grid">
+              {flooring.map((t) => (
+                <TemplateCard key={t.slug} t={t} />
+              ))}
+            </Stagger>
+            <Reveal>
+              <p className="plain-p" style={{ marginTop: 20 }}>
+                <Link href="/templates-flooring">See the flooring templates →</Link>
               </p>
             </Reveal>
           </div>

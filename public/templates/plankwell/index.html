@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,"><title>Plankwell — Flooring installers in Portland, Oregon</title>
+
+<style>@font-face{font-family:"Inter Tight";src:url(/templates/plankwell/font-1.woff2) format("woff2");font-weight:400 600;font-display:swap}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:"Inter Tight",Helvetica,Arial,sans-serif;background:#000;color:#111;-webkit-font-smoothing:antialiased;letter-spacing:-.02em;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;min-height:36px}
+.wrap{padding-left:9vw;padding-right:9vw}@media(max-width:700px){.wrap{padding-left:20px;padding-right:20px}}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 9vw;color:#fff;transition:color .35s,background .35s}header.onLight{color:#111}header.scrolled{background:rgba(0,0,0,.18);backdrop-filter:blur(10px)}header.onLight.scrolled{background:rgba(255,255,255,.72)}#progress{position:fixed;top:0;left:0;height:3px;background:#fff;mix-blend-mode:difference;width:0;z-index:70}
+@media(max-width:700px){header{padding:20px}}
+.logo{font-size:21px;font-weight:600;letter-spacing:-.04em}.menuBtn{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:12px 0 12px 16px;min-height:44px}
+#menu{position:fixed;inset:0;background:#0a0a0a;color:#fff;z-index:60;padding:26px 9vw;display:none;flex-direction:column}
+#menu.open{display:flex}#menu nav{margin:auto 0;display:grid;gap:6px}#menu nav a{font-size:clamp(42px,7vw,84px);font-weight:500;line-height:1.02;letter-spacing:-.045em}
+#menu nav a:hover{opacity:.55}.menuFoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:#c9c9c9;font-size:15px}
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:#222 url(/templates/plankwell/img-01.jpg) center/cover no-repeat}
+.hero .bg{position:absolute;inset:0}.hero .bg img{position:absolute;inset:0}.hero .bg img{filter:brightness(.82)}
+.hero::before{content:"";position:absolute;inset:-4%;background:inherit;animation:ken 14s ease-out both}@keyframes ken{from{transform:scale(1.08)}to{transform:scale(1)}}.heroInner{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),transparent 35%,transparent 62%,rgba(0,0,0,.38));display:flex;flex-direction:column;padding:118px 9vw 0}
+@media(max-width:700px){.heroInner{padding:96px 20px 0}}
+.heroTop{display:flex;justify-content:space-between;gap:40px}.est{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding-top:8px}
+.tag{font-size:clamp(20px,1.9vw,28px);line-height:1.22;font-weight:500;max-width:540px;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.heroMeta{margin-top:auto;display:flex;justify-content:space-between;font-size:13px;font-weight:600;text-transform:uppercase;padding-bottom:14px}
+.hero h1{font-size:clamp(64px,13.2vw,215px);line-height:.92;font-weight:600;letter-spacing:-.055em;text-align:center;padding-bottom:22px;overflow:hidden}.hero h1 span{display:inline-block;animation:heroUp 1s cubic-bezier(.22,1,.36,1) both}@keyframes heroUp{from{transform:translateY(55%);opacity:0}to{transform:none;opacity:1}}
+section{padding:110px 0}.labelRow{display:flex;justify-content:space-between;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-bottom:70px}
+h2{font-size:clamp(38px,4.4vw,68px);line-height:1.02;font-weight:500;letter-spacing:-.045em}
+.lede{color:#555;font-size:18px;line-height:1.45;max-width:460px;margin-top:26px}
+.white{background:#fff}.black{background:#000;color:#fff}
+.credGrid{display:grid;grid-template-columns:1.18fr 1fr;gap:5vw}.credGrid h2{font-size:clamp(36px,3.9vw,60px);max-width:640px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f1f2f0;padding:26px;min-height:225px;display:flex;flex-direction:column}
+.stat small{font-size:13px;font-weight:600;text-transform:uppercase;color:#4d4d4d}
+.stat b{font-size:clamp(44px,4vw,64px);font-weight:500;letter-spacing:-.05em;margin-top:auto}
+.stat p{color:#555;font-size:16px;margin-top:6px}
+.carousel{overflow:hidden}.track{display:flex;gap:18px;transition:transform .7s cubic-bezier(.22,1,.36,1);padding:0 9vw}
+.slide{flex:0 0 24vw;opacity:.55;transition:opacity .5s,flex-basis .7s cubic-bezier(.22,1,.36,1);cursor:pointer}.slide.active{opacity:1;flex-basis:36vw;cursor:default}
+.slide .ph{height:44vh;position:relative;overflow:hidden;transition:height .7s cubic-bezier(.22,1,.36,1)}.slide.active .ph{height:58vh}.slide figcaption{opacity:0;transition:opacity .45s}.slide.active figcaption{opacity:1}.bracket{position:absolute;width:22px;height:22px;border:0 solid #fff;opacity:0;transition:opacity .4s;z-index:2}.slide.active .bracket{opacity:1}.bracket.tl{top:14px;left:14px;border-top-width:2px;border-left-width:2px}.bracket.tr{top:14px;right:14px;border-top-width:2px;border-right-width:2px}.bracket.bl{bottom:14px;left:14px;border-bottom-width:2px;border-left-width:2px}.bracket.br{bottom:14px;right:14px;border-bottom-width:2px;border-right-width:2px}.carousel{cursor:grab}.carousel:active{cursor:grabbing}.slide figcaption{display:flex;justify-content:space-between;gap:20px;padding-top:18px}
+.slide h3{font-size:24px;font-weight:500}.slide p{color:#d6d6d6;margin-top:5px;font-size:16px}.count{color:#c9c9c9}
+.carBtns{display:flex;gap:10px;padding:34px 9vw 0}.carBtns button{border:1px solid #666;color:#fff;border-radius:999px;padding:12px 24px;font-size:14px;min-height:44px}
+.carBtns button:hover{background:#fff;color:#000}
+.svcStack{display:grid;gap:14px}
+.svc{position:sticky;top:86px;display:grid;grid-template-columns:1fr 1fr;background:#171717;min-height:72vh}
+.svcTxt{padding:42px;display:flex;flex-direction:column}.svcTop{display:flex;justify-content:space-between;font-size:14px;font-weight:600;text-transform:uppercase}
+.svcTop span:first-child{color:#c9c9c9}.svc h3{font-size:clamp(38px,4vw,62px);font-weight:500;letter-spacing:-.045em;margin-top:auto}
+.svcTxt>p{color:#d0d0d0;font-size:18px;line-height:1.45;max-width:420px;margin-top:18px}
+.svcMeta{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;font-size:13px;font-weight:600;text-transform:uppercase}
+.svcMeta span:last-child{color:#c9c9c9;font-weight:500}
+.glimpseHead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px}
+.glimpseHead span{font-size:13px;font-weight:600;text-transform:uppercase}
+.gGrid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
+.gGrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+figure .ph{overflow:hidden}figure img{transition:transform .8s}figure:hover img{transform:scale(1.04)}
+.gBig .ph{height:66vh}.gSide .ph{height:66vh}.gGrid3 .ph{height:56vh}.gWide{margin-top:18px}.gWide .ph{height:72vh}
+figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:14px;font-size:17px}
+figcaption span{color:#c9c9c9;font-size:13px;font-weight:600;text-transform:uppercase;padding-top:3px}
+.aboutTxt{font-size:clamp(30px,3.6vw,54px);line-height:1.12;font-weight:500;letter-spacing:-.04em;max-width:1050px}
+.aboutTxt em{color:#6b6b6b;font-style:normal}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:70px}
+.principle{background:#f1f2f0;padding:30px;min-height:210px}.principle small{color:#595959;font-weight:600}
+.principle h3{font-size:28px;font-weight:500;margin:52px 0 8px}.principle p{color:#555;font-size:16px;line-height:1.45}
+.aboutWrap{display:grid;grid-template-columns:170px 1fr 170px;gap:4vw;align-items:start}.rail{display:grid;gap:14px}.rail .ph{height:250px;overflow:hidden}.rail{will-change:transform}@media(max-width:900px){.aboutWrap{grid-template-columns:1fr}.rail{display:none}}
+.priceRows{border-top:1px solid #ddd;margin-top:60px}
+.priceRow{display:grid;grid-template-columns:1fr auto auto;gap:40px;align-items:center;padding:28px 0;border-bottom:1px solid #ddd;width:100%;text-align:left}
+.priceRow h3{font-size:clamp(24px,2.6vw,38px);font-weight:500}.priceRow p{color:#777;margin-top:4px}
+.priceRow b{font-size:20px;font-weight:600;white-space:nowrap}.priceRow .arr{font-size:24px}
+.includeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.include{background:#111;color:#fff;padding:36px;min-height:220px}.include.light{background:#f1f2f0;color:#111}
+.include h3{font-size:30px;font-weight:500;margin-bottom:12px}.include p{color:#d8d8d8;line-height:1.5;font-size:17px}.include.light p{color:#555}
+.estimator{margin-top:18px;background:#f1f2f0;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.estimator h3{font-size:32px;font-weight:500}.estimator label{font-size:13px;font-weight:600;text-transform:uppercase;color:#666;display:block;margin:22px 0 8px}
+select,input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:14px;border:1px solid #ccc;background:#fff;font:inherit;border-radius:0;min-height:48px}
+input[type=range]{width:100%;accent-color:#111;height:36px}
+.estOut{font-size:clamp(44px,5vw,72px);font-weight:500;letter-spacing:-.05em}.estNote{color:#666;line-height:1.5;margin-top:10px}
+.btn{display:inline-block;background:#111;color:#fff;padding:16px 30px;min-height:48px;border-radius:999px;font-weight:600;font-size:15px;margin-top:26px}
+.btn.whiteB{background:#fff;color:#000}.btn:hover{opacity:.75}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:60px}
+.step{border-top:2px solid #fff;padding-top:22px}.step small{color:#c9c9c9;font-weight:600}.step h3{font-size:26px;font-weight:500;margin:40px 0 8px}.step p{color:#d0d0d0;line-height:1.5}
+.quote{font-size:clamp(30px,3.8vw,56px);line-height:1.15;font-weight:500;letter-spacing:-.04em;max-width:1000px}
+.qMeta{color:#555;margin-top:28px;font-size:16px}.stars{letter-spacing:4px;margin-bottom:30px}
+.faqGrid{display:grid;grid-template-columns:1fr 1.4fr;gap:7vw}
+.faqItem{border-top:1px solid #ddd}.faqItem:last-child{border-bottom:1px solid #ddd}
+.faqQ{width:100%;display:flex;justify-content:space-between;gap:24px;text-align:left;padding:26px 0;min-height:44px;font-size:21px;font-weight:500}
+.faqA{max-height:0;overflow:hidden;transition:max-height .45s}.faqA p{color:#555;line-height:1.6;padding:0 40px 28px 0;font-size:17px}
+.jGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.jGrid .ph{height:300px}.jGrid h3{font-size:24px;font-weight:500;line-height:1.2;margin-top:16px}
+.jGrid p{color:#555;line-height:1.5;margin-top:8px}.jGrid small{color:#595959;font-weight:600;text-transform:uppercase;font-size:12px}
+.cta{text-align:center;padding:150px 20px 0;overflow:hidden}.cta h2{font-size:clamp(44px,6vw,92px)}
+.cta .big{font-size:clamp(76px,16vw,260px);font-weight:600;letter-spacing:-.055em;line-height:.85;transform:translateY(16%);color:#1c1c1c}
+footer{background:#000;color:#fff;padding:90px 9vw 50px;border-top:1px solid #222}
+.footGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+footer small{color:#c9c9c9;font-weight:600;text-transform:uppercase;font-size:13px;display:block;margin-bottom:18px}
+footer p,footer a{font-size:18px;line-height:1.55;display:block}footer a{padding:7px 0;min-height:44px}footer a:hover{opacity:.6}
+.footBase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:#bdbdbd;margin-top:80px;font-size:14px}
+dialog{border:0;padding:0;max-width:560px;width:calc(100% - 32px);margin:auto}dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg{padding:38px}.dlg h3{font-size:34px;font-weight:500;letter-spacing:-.04em}.dlg>p{color:#555;line-height:1.5;margin:12px 0 8px}
+.dlg label{font-size:13px;font-weight:600;text-transform:uppercase;color:#555;display:block;margin:18px 0 7px}
+.err{color:#b00020;font-size:14px;margin-top:12px;min-height:20px}.summary{background:#f1f2f0;padding:18px;white-space:pre-wrap;line-height:1.55;margin-top:18px;display:none}
+.reveal{opacity:1}@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}.reveal.in{animation:rise .6s ease both}
+@media(max-width:900px){.credGrid,.faqGrid,.estimator{grid-template-columns:1fr}.svc{grid-template-columns:1fr;min-height:0;top:70px}.svc .ph{height:300px;order:-1}.svc h3{margin-top:60px}
+.gGrid,.gGrid3,.jGrid,.principles,.steps,.includeGrid{grid-template-columns:1fr}.gBig .ph,.gSide .ph,.gGrid3 .ph,.gWide .ph{height:340px}
+.slide{flex-basis:62vw}.slide.active{flex-basis:82vw}.slide .ph{height:36vh}.slide.active .ph{height:46vh}.track{padding:0 20px}.carBtns{padding-left:20px}.footGrid{grid-template-columns:1fr 1fr}section{padding:76px 0}
+.heroTop{flex-direction:column;gap:18px}.tag{max-width:340px}.priceRow{grid-template-columns:1fr auto}.priceRow .arr{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head><body><div id="progress"></div>
+<header><a class="logo" href="#top">Plankwell</a><button class="menuBtn" id="menuOpen">Menu&nbsp; +</button></header>
+<div id="menu" role="dialog" aria-label="Menu"><div style="display:flex;justify-content:space-between"><span class="logo">Plankwell</span><button class="menuBtn" id="menuClose">Close&nbsp; ×</button></div>
+<nav><a href="#credentials">Credentials</a><a href="#work">Selected work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a><a href="#journal">Journal</a></nav>
+<div class="menuFoot"><span>2140 SE Division St, Portland, OR 97202</span><a href="tel:+15035550148">(503) 555-0148</a><a href="mailto:hello@plankwell.co">hello@plankwell.co</a></div></div>
+
+<div class="hero" id="top" role="img" aria-label="Wood-panelled living space with hardwood floors and garden windows">
+<div class="heroInner"><div class="heroTop"><p class="est">Est. 2008 — Portland, Oregon</p>
+<p class="tag">Hardwood, LVP and tile laid by one small crew. Measured twice, finished once, and built to outlast the trend.</p></div>
+<div class="heroMeta"><span>Hardwood — LVP — Tile — Refinishing — Stairs</span><span>Scroll to explore ↓</span></div>
+<h1><span>Plankwell</span></h1></div></div>
+
+<section class="white wrap" id="credentials"><div class="labelRow"><span>Credentials</span><span>(01)</span></div>
+<div class="credGrid"><div class="reveal"><h2>Licensed, insured and on every job since 2008.</h2>
+<p class="lede">No subcontractors and no surprises. The person who quotes your floor is the person who lays it, and we put the warranty in writing before we start.</p></div>
+<div class="stats">
+<div class="stat reveal"><small>In business</small><b><span data-count="18">18</span> yrs</b><p>Laying floors in Portland since 2008.</p></div>
+<div class="stat reveal"><small>Google rating</small><b>4.9</b><p>From 212 verified reviews.</p></div>
+<div class="stat reveal"><small>Workmanship warranty</small><b><span data-count="10">10</span> yr</b><p>On every floor we install.</p></div>
+<div class="stat reveal"><small>Floors finished</small><b><span data-count="1400">1,400</span>+</b><p>Homes, condos and small studios.</p></div>
+</div></div></section>
+
+<section class="black" id="work" style="padding-left:0;padding-right:0"><div class="labelRow wrap"><span>Selected work</span><span>(02)</span></div>
+<div class="carousel"><div class="track" id="track"></div></div>
+<p style="padding:26px 9vw 0;color:#c9c9c9;font-size:13px;font-weight:600;text-transform:uppercase">Drag or tap a project</p></section>
+
+<section class="black wrap" id="services" style="padding-top:40px"><div class="labelRow"><span>Services</span><span>(03)</span></div>
+<div class="svcStack" id="svcStack"></div></section>
+
+<section class="black wrap"><div class="glimpseHead reveal"><h2>A glimpse of our work.</h2><span>Selected · 2021–2024</span></div>
+<div class="gGrid">
+<figure class="gBig reveal"><div class="ph"><img src="/templates/plankwell/img-02.jpg" alt="Rift-sawn white oak floor in a long wood-panelled room with glass wall"></div><figcaption>Rift-sawn white oak <span>Lake Oswego — 2024</span></figcaption></figure>
+<figure class="gSide reveal"><div class="ph"><img src="/templates/plankwell/img-03.jpg" alt="Herringbone hallway opening through an arch to a brown sofa"></div><figcaption>Herringbone hallway <span>Sellwood — 2024</span></figcaption></figure></div>
+<div class="gGrid3">
+<figure class="reveal"><div class="ph"><img src="/templates/plankwell/img-04.jpg" alt="Curved oak stair against a curved white wall"></div><figcaption>Curved oak stair <span>Eastmoreland — 2022</span></figcaption></figure>
+<figure class="reveal"><div class="ph"><img src="/templates/plankwell/img-05.jpg" alt="Smoked parquet boards in shadow"></div><figcaption>Smoked parquet <span>Hawthorne — 2022</span></figcaption></figure>
+<figure class="reveal"><div class="ph"><img src="/templates/plankwell/img-06.jpg" alt="Chevron floor with matte oil finish beneath a grey chair and dark TV wall"></div><figcaption>Chevron, matte oil <span>West Hills — 2023</span></figcaption></figure></div>
+<figure class="gWide reveal"><div class="ph"><img src="/templates/plankwell/img-07.jpg" alt="Wide-plank oak beneath a cream sectional sofa"></div><figcaption>Wide-plank oak <span>Laurelhurst — 2024</span></figcaption></figure></section>
+
+<section class="white wrap" id="about"><div class="labelRow"><span>About us</span><span></span></div>
+<div class="aboutWrap"><div class="rail" data-rail="-1"><div class="ph"><img src="/templates/plankwell/img-08.jpg" alt="Small studio with a wood floor and desk"></div><div class="ph"><img src="/templates/plankwell/img-09.jpg" alt="Oak floor in a bright work room"></div></div>
+<div><p class="aboutTxt reveal">Plankwell is an owner-run flooring crew built on a simple belief: <em>a good floor starts with listening to the house it goes in.</em></p>
+<p class="lede reveal" style="max-width:640px">Moisture checks, honest quotes and a sharp eye for grain and light result in floors that feel considered — and last for decades.</p>
+<div class="principles">
+<div class="principle reveal"><small>01</small><h3>Measure twice</h3><p>Moisture, levels and layout checked first.</p></div>
+<div class="principle reveal"><small>02</small><h3>Leave no dust</h3><p>Contained sanding, sealed rooms.</p></div>
+<div class="principle reveal"><small>03</small><h3>Owner on site</h3><p>Daniel signs off every floor.</p></div></div>
+</div><div class="rail" data-rail="1"><div class="ph"><img src="/templates/plankwell/img-10.jpg" alt="Chevron oak floor in a living room"></div><div class="ph"><img src="/templates/plankwell/img-11.jpg" alt="Sunlight across a herringbone floor"></div></div></div></section>
+
+<section class="white wrap" id="pricing" style="padding-top:20px"><div class="labelRow"><span>Pricing</span><span>(04)</span></div>
+<h2 class="reveal">Every floor, priced up front.</h2>
+<div class="includeGrid">
+<div class="include reveal"><h3>Always included</h3><p>Labour, materials, moisture checks, finish, clean-up and a written 10-year warranty.</p></div>
+<div class="include light reveal"><h3>Free measure</h3><p>Your exact price, in writing, within 48 hours.</p><button class="btn" data-quote>Book a free measure</button></div></div>
+</section>
+
+<section class="black wrap"><div class="labelRow"><span>How it works</span><span>(05)</span></div>
+<h2 class="reveal">Measured twice.<br>Finished once.</h2>
+<div class="steps">
+<div class="step reveal"><small>01</small><h3>Measure</h3><p>We check moisture, levels and layout, then quote in writing within 48 hours.</p></div>
+<div class="step reveal"><small>02</small><h3>Prepare</h3><p>Subfloor prep, sealed rooms and dust-contained sanding where needed.</p></div>
+<div class="step reveal"><small>03</small><h3>Lay</h3><p>Boards run with the grain and the light, trim fitted as we go.</p></div>
+<div class="step reveal"><small>04</small><h3>Finish</h3><p>Three finish coats, a full clean-up and Daniel's sign-off on every floor.</p></div></div></section>
+
+<section class="white wrap" id="testimonials"><div class="labelRow"><span>Testimonials</span><span>(06)</span></div>
+<div class="stars" aria-label="Five star rating">★★★★★</div><p class="quote" id="quote"></p><p class="qMeta" id="qMeta"></p>
+<div class="carBtns" style="padding-left:0"><button id="qPrev" style="border-color:#bbb;color:#111">← Prev</button><button id="qNext" style="border-color:#bbb;color:#111">Next →</button></div></section>
+
+<section class="white wrap" id="questions" style="padding-top:20px"><div class="labelRow"><span>Questions</span><span>(07)</span></div>
+<div class="faqGrid"><div class="reveal"><h2>Questions, answered.</h2>
+<p class="lede">Still unsure about something? Call Daniel on <a href="tel:+15035550148" style="text-decoration:underline">(503) 555-0148</a>. He quotes every job himself.</p></div>
+<div id="faq"></div></div></section>
+
+<section class="white wrap" id="journal" style="padding-top:20px"><div class="labelRow"><span>Journal</span><span>(08)</span></div>
+<h2 class="reveal">Notes from the job site.</h2><div class="jGrid" id="jGrid"></div></section>
+
+
+<footer><div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;margin-bottom:70px"><h2>Ready when<br>your floor is.</h2><div><button class="btn whiteB" data-quote>Book a free measure</button><p style="color:#c9c9c9;margin-top:16px">Or call Daniel — <a href="tel:+15035550148" style="color:#fff;display:inline;padding:0;min-height:0">(503) 555-0148</a></p></div></div><div class="footGrid">
+<div><small>Visit</small><p>2140 SE Division St<br>Portland, OR 97202</p></div>
+<div><small>Talk</small><a href="mailto:hello@plankwell.co">hello@plankwell.co</a><a href="tel:+15035550148">(503) 555-0148</a></div>
+<div><small>Hours</small><p>Mon–Fri, 7 am – 5 pm<br>Sat by appointment</p></div>
+<div><small>Follow</small><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.houzz.com" target="_blank" rel="noopener">Houzz ↗</a><a href="https://www.google.com" target="_blank" rel="noopener">Google ↗</a></div></div>
+<div style="font-size:clamp(64px,13vw,210px);font-weight:600;letter-spacing:-.055em;line-height:.95;color:#2a2a2a;text-align:center;margin-top:70px">Plankwell</div><div class="footBase"><span>© Plankwell — Flooring installers in Portland, Oregon</span><span>Licensed &amp; insured since 2008</span></div></footer>
+
+<dialog id="quoteDlg"><div class="dlg"><div style="display:flex;justify-content:space-between;align-items:start"><h3>Book a free measure</h3><button id="dlgClose" aria-label="Close" style="font-size:26px;padding:4px 10px">×</button></div>
+<p>Your exact price, in writing, within 48 hours. Tell us about the floor and Daniel will call you back.</p>
+<form id="quoteForm" novalidate>
+<label for="qName">Name</label><input id="qName" type="text" autocomplete="name">
+<label for="qPhone">Phone</label><input id="qPhone" type="tel" autocomplete="tel">
+<label for="qSvc">Service</label><select id="qSvc"><option>Hardwood installation</option><option>Sand &amp; refinish</option><option>LVP &amp; laminate</option><option>Stairs &amp; repairs</option><option>Not sure yet</option></select>
+<label for="qMsg">About the job</label><textarea id="qMsg" rows="3" placeholder="Room, rough size, current floor…"></textarea>
+<p class="err" id="qErr"></p><button class="btn" type="submit" style="margin-top:6px">Request my free measure</button>
+<div class="summary" id="qSummary"></div>
+<div id="qActions" style="display:none;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="qCopy">Copy details</button><a class="btn" id="qMail" href="mailto:hello@plankwell.co">Email Plankwell</a></div>
+</form></div></dialog>
+
+<script>
+document.documentElement.classList.add("js");
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var menu=$("#menu");$("#menuOpen").onclick=function(){menu.classList.add("open")};
+function closeMenu(){menu.classList.remove("open")}$("#menuClose").onclick=closeMenu;
+$$("#menu nav a").forEach(function(a){a.onclick=closeMenu});
+
+var slides=[
+{img:"/templates/plankwell/img-12.jpg",t:"Laurelhurst",d:"Wide-plank oak beneath a cream sectional.",alt:"Cream sectional sofa on a wide-plank oak floor"},
+{img:"/templates/plankwell/img-13.jpg",t:"Sellwood",d:"A herringbone hallway sanded back to bare wood.",alt:"Through an arch to a brown sofa on a wood floor"},
+{img:"/templates/plankwell/img-14.jpg",t:"Alameda",d:"Engineered oak run from kitchen to dining room.",alt:"Dark kitchen with engineered oak floor"},
+{img:"/templates/plankwell/img-15.jpg",t:"Irvington",d:"Oak boards through a quiet reading room.",alt:"Wooden sideboard and beige armchair on an oak floor"},
+{img:"/templates/plankwell/img-16.jpg",t:"West Hills",d:"Chevron, matte oil, wall to wall.",alt:"Chevron oak floor in a bright living room"},
+{img:"/templates/plankwell/img-17.jpg",t:"Eastmoreland",d:"Curved oak stair, treads matched to the hall.",alt:"Curved oak staircase from above"}];
+var track=$("#track");
+slides.forEach(function(s,i){var f=document.createElement("figure");f.className="slide";
+f.innerHTML='<div class="ph"><span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span><img src="'+s.img+'" alt="'+s.alt+'"></div><figcaption><div><h3>'+s.t+'</h3><p>'+s.d+'</p></div><span class="count">0'+(i+1)+' / 06</span></figcaption>';track.appendChild(f)});
+var cur=1;
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));
+$$(".slide").forEach(function(el,i){el.classList.toggle("active",i===cur)});
+var el=track.children[cur];var pad=window.innerWidth>700?window.innerWidth*.09:20;
+requestAnimationFrame(function(){var x=el.offsetLeft-pad-(window.innerWidth/2-pad-el.offsetWidth/2);track.style.transform="translateX("+(-x)+"px)"});
+}
+
+window.addEventListener("resize",function(){go(cur)});go(1);
+$$(".slide").forEach(function(el,i){el.addEventListener("click",function(){go(i);restartAuto()})});
+var dragX=null;var car=document.querySelector(".carousel");
+car.addEventListener("pointerdown",function(e){dragX=e.clientX});
+car.addEventListener("pointerup",function(e){if(dragX===null)return;var dx=e.clientX-dragX;dragX=null;if(Math.abs(dx)>45){go(cur+(dx<0?1:-1));restartAuto()}});
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+var auto=null;function restartAuto(){if(auto)clearInterval(auto);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)auto=setInterval(function(){go(cur>=slides.length-1?0:cur+1)},4500)}restartAuto();
+
+var services=[
+{n:"01 / 04",price:"From $9 / sq ft",t:"Hardwood installation",d:"Solid oak, maple and walnut, nailed or glued over a properly prepared subfloor.",meta:"Timeline — 3–5 days",inc:"Includes — Subfloor prep, boards, trim, finish",img:"/templates/plankwell/img-18.jpg",alt:"Hardwood floor beside a long wood-panelled wall"},
+{n:"02 / 04",price:"From $4 / sq ft",t:"Sand & refinish",d:"Dust-contained sanding, stain matching and hard-wearing finishes.",meta:"Timeline — 2–3 days",inc:"Includes — Sanding, stain, three finish coats",img:"/templates/plankwell/img-19.jpg",alt:"Warm herringbone parquet close up after refinishing"},
+{n:"03 / 04",price:"From $5 / sq ft",t:"LVP & laminate",d:"Waterproof, pet-proof floors for kitchens, baths and busy homes.",meta:"Timeline — 1–3 days",inc:"Includes — Levelling, planks, trim",img:"/templates/plankwell/img-20.jpg",alt:"Chevron-look plank floor beneath a dark TV wall and grey chair"},
+{n:"04 / 04",price:"From $180 / step",t:"Stairs & repairs",d:"New treads and nosing, board-by-board repairs and water damage.",meta:"Timeline — 1–3 days",inc:"Includes — Treads, nosing, matching boards",img:"/templates/plankwell/img-21.jpg",alt:"Dark oak stair treads against a white wall"}];
+$("#svcStack").innerHTML=services.map(function(s){return '<article class="svc"><div class="svcTxt"><div class="svcTop"><span>'+s.n+'</span><span>'+s.price+'</span></div><h3>'+s.t+'</h3><p>'+s.d+'</p><div class="svcMeta"><span>'+s.meta+'</span><span>'+s.inc+'</span></div></div><div class="ph"><img src="'+s.img+'" alt="'+s.alt+'"></div></article>'}).join("");
+
+
+var quotes=[
+{q:"“Daniel quoted it, laid it and signed it off himself. The herringbone hall is the first thing every guest mentions.”",m:"Sarah M. — Sellwood · Herringbone hallway, 2024"},
+{q:"“Dust-contained meant exactly that. We stayed home with the kids through the whole refinish.”",m:"James T. — Laurelhurst · Sand & refinish, 2024"},
+{q:"“Exact price in writing before they started, and the floor still looks new three winters on.”",m:"Priya K. — Alameda · Engineered oak, 2023"}];
+var qi=0;function showQ(){$("#quote").textContent=quotes[qi].q;$("#qMeta").textContent=quotes[qi].m+"  ·  "+(qi+1)+" / "+quotes.length}
+$("#qPrev").onclick=function(){qi=(qi+quotes.length-1)%quotes.length;showQ()};
+$("#qNext").onclick=function(){qi=(qi+1)%quotes.length;showQ()};showQ();
+
+var faqs=[
+["How much does a new hardwood floor cost?","Most installs land between $9 and $14 per square foot, including prep, materials and finish. We confirm your exact price in writing after measuring."],
+["How long will my home be disrupted?","A typical room takes three to five working days. You'll get a day-by-day plan before we start, so you know exactly when it's quiet and when it's not."],
+["Is sanding dusty?","We use dust-contained sanding that captures over 95% of dust at the machine, and we seal doorways and vents before the first pass."],
+["Can we stay home with kids and pets?","Yes. Water-based, low-VOC finishes mean very little smell, and the work area stays sealed off from the rest of the house."],
+["Refinish, recoat or replace?","If your boards have enough wear layer left, refinishing is cheaper and greener than replacing. We'll measure it and tell you honestly."],
+["Do you offer a warranty?","Ten years on our workmanship, on top of the manufacturer's warranty on materials. It's written into your quote."]];
+$("#faq").innerHTML=faqs.map(function(f,i){return '<div class="faqItem"><button class="faqQ" aria-expanded="'+(i===0)+'">'+f[0]+'<span>'+(i===0?"−":"+")+'</span></button><div class="faqA"><p>'+f[1]+'</p></div></div>'}).join("");
+$$(".faqItem").forEach(function(item,i){var a=item.querySelector(".faqA"),b=item.querySelector(".faqQ");
+if(i===0)a.style.maxHeight=a.scrollHeight+"px";
+b.onclick=function(){var open=b.getAttribute("aria-expanded")==="true";
+$$(".faqItem").forEach(function(o){o.querySelector(".faqA").style.maxHeight="0";o.querySelector(".faqQ").setAttribute("aria-expanded","false");o.querySelector(".faqQ span").textContent="+"});
+if(!open){a.style.maxHeight=a.scrollHeight+"px";b.setAttribute("aria-expanded","true");b.querySelector("span").textContent="−"}}});
+
+var journal=[
+{img:"/templates/plankwell/img-22.jpg",alt:"Dark herringbone parquet reflecting light",tag:"Refinishing",t:"Refinish, recoat or replace? How we measure the wear layer",d:"The honest test we run before quoting — and when refinishing stops being the greener option."},
+{img:"/templates/plankwell/img-23.jpg",alt:"Choosing oak floor samples by hand",tag:"Materials",t:"LVP in kitchens and baths: what pet-proof really means",d:"Waterproof cores, scratch ratings and the rooms where we still steer you to real oak."},
+{img:"/templates/plankwell/img-24.jpg",alt:"Bright hallway with a long wood floor",tag:"On site",t:"Moisture first: why we never lay over a damp subfloor",d:"Portland winters, crawl spaces and the readings that decide your start date."}];
+$("#jGrid").innerHTML=journal.map(function(j){return '<article class="reveal"><div class="ph"><img src="'+j.img+'" alt="'+j.alt+'"></div><small>'+j.tag+'</small><h3>'+j.t+'</h3><p>'+j.d+'</p></article>'}).join("");
+
+var dlg=$("#quoteDlg");
+function openQuote(svc){if(svc)$("#qSvc").value=svc;dlg.showModal()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-quote]");if(b)openQuote(b.getAttribute("data-svc"))});
+$("#dlgClose").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+$("#quoteForm").onsubmit=function(e){e.preventDefault();
+var name=$("#qName").value.trim(),phone=$("#qPhone").value.trim();
+if(!name||phone.replace(/\D/g,"").length<7){$("#qErr").textContent="Please add your name and a phone number Daniel can call back.";return}
+$("#qErr").textContent="";
+var txt="Free measure request — Plankwell\nName: "+name+"\nPhone: "+phone+"\nService: "+$("#qSvc").value+($("#qMsg").value.trim()?"\nAbout the job: "+$("#qMsg").value.trim():"");
+var s=$("#qSummary");s.textContent=txt;s.style.display="block";
+$("#qActions").style.display="flex";
+$("#qMail").href="mailto:hello@plankwell.co?subject="+encodeURIComponent("Free measure — "+$("#qSvc").value)+"&body="+encodeURIComponent(txt);
+$("#qCopy").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(txt);$("#qCopy").textContent="Copied ✓"}};
+
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:0,rootMargin:"0px 0px 12% 0px"});
+$$(".reveal").forEach(function(el){io.observe(el)});setTimeout(function(){$$(".reveal").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight*1.2)el.classList.add("in")})},600);
+var cio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;cio.unobserve(en.target);
+var end=+en.target.getAttribute("data-count"),t0=null;
+function tick(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300);en.target.textContent=Math.round(end*p).toLocaleString();if(p<1)requestAnimationFrame(tick)}
+requestAnimationFrame(tick)})},{threshold:.4});
+$$("[data-count]").forEach(function(el){cio.observe(el)});
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var hdr=document.querySelector("header");
+function onScroll(){var y=window.scrollY;hdr.classList.toggle("scrolled",y>40);
+var probe=document.elementFromPoint(window.innerWidth/2,44);var sec=probe?probe.closest("section,.hero,footer"):null;
+hdr.classList.toggle("onLight",!!(sec&&sec.classList.contains("white")));
+var max=document.documentElement.scrollHeight-window.innerHeight;
+$("#progress").style.width=(max>0?(y/max*100):0)+"%";
+if(!reduced){if(y<window.innerHeight)document.querySelector(".hero").style.backgroundPosition="center calc(50% + "+(y*.12)+"px)";
+$$("[data-rail]").forEach(function(r){var rect=r.parentElement.getBoundingClientRect();var off=(rect.top-window.innerHeight/2)*.06*(+r.getAttribute("data-rail"));r.style.transform="translateY("+off+"px)"});
+$$(".svc").forEach(function(card,i,cards){var next=cards[i+1];if(!next)return;var nr=next.getBoundingClientRect();var cr=card.getBoundingClientRect();var covered=nr.top<cr.bottom&&nr.top>cr.top;card.style.filter=covered?"brightness(.72)":"";card.style.transform=covered?"scale(.985)":""})}}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+</script></body></html>

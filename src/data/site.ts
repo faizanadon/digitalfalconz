@@ -621,6 +621,19 @@ export const pageMeta = {
     "source_file": "templates-roofing",
     "publication_priority": "Core"
   },
+  "/templates-flooring": {
+    "page_type": "main",
+    "url_path": "/templates-flooring",
+    "canonical": "https://www.digitalfalconz.com/templates-flooring",
+    "seo_title": "Flooring Website Templates | DigitalFalconz",
+    "title_chars": 43,
+    "meta_description": "Website templates for flooring installers, showrooms and surface specialists — hardwood, vinyl, tile, pavers, concrete and epoxy, with pricing, projects and quote flows built in.",
+    "description_chars": 178,
+    "h1": "Flooring website templates",
+    "words": 400,
+    "source_file": "templates-flooring",
+    "publication_priority": "Core"
+  },
   "/templates/bali-retreat": {
     "page_type": "main",
     "url_path": "/templates/bali-retreat",
@@ -1035,6 +1048,45 @@ export const pageMeta = {
     "h1": "Roofora — trusted experts for home repairs",
     "words": 600,
     "source_file": "templates/roofora",
+    "publication_priority": "Core"
+  },
+  "/templates/plankwell": {
+    "page_type": "main",
+    "url_path": "/templates/plankwell",
+    "canonical": "https://www.digitalfalconz.com/templates/plankwell",
+    "seo_title": "Plankwell — Flooring Installer Template | DigitalFalconz",
+    "title_chars": 56,
+    "meta_description": "An owner-run flooring-installer website template: hardwood, LVP, tile, refinishing and stairs, selected work, upfront pricing, process, reviews, journal and free measure.",
+    "description_chars": 170,
+    "h1": "Plankwell — measured twice, finished once",
+    "words": 600,
+    "source_file": "templates/plankwell",
+    "publication_priority": "Core"
+  },
+  "/templates/pavestone": {
+    "page_type": "main",
+    "url_path": "/templates/pavestone",
+    "canonical": "https://www.digitalfalconz.com/templates/pavestone",
+    "seo_title": "PaveStone — Pavers, Concrete & Epoxy Template | DigitalFalconz",
+    "title_chars": 62,
+    "meta_description": "A premium pavers, architectural concrete and polyaspartic epoxy flooring template with projects, before-and-after slider, cost calculator, finish studio and surface matcher.",
+    "description_chars": 173,
+    "h1": "PaveStone — architectural pavers and concrete surfaces",
+    "words": 600,
+    "source_file": "templates/pavestone",
+    "publication_priority": "Core"
+  },
+  "/templates/grainhouse": {
+    "page_type": "main",
+    "url_path": "/templates/grainhouse",
+    "canonical": "https://www.digitalfalconz.com/templates/grainhouse",
+    "seo_title": "Grainhouse — Flooring Showroom Template | DigitalFalconz",
+    "title_chars": 56,
+    "meta_description": "A flooring showroom and fitters website template: hardwood, engineered, vinyl, tile and carpet, priced products, free samples, fitting prices, estimator, reviews and FAQs.",
+    "description_chars": 171,
+    "h1": "Grainhouse — the flooring showroom that fits what it sells",
+    "words": 600,
+    "source_file": "templates/grainhouse",
     "publication_priority": "Core"
   }
 };
