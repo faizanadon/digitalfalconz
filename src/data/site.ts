@@ -984,6 +984,32 @@ export const pageMeta = {
     "words": 600,
     "source_file": "templates/greyforge",
     "publication_priority": "Core"
+  },
+  "/templates/northbeam": {
+    "page_type": "main",
+    "url_path": "/templates/northbeam",
+    "canonical": "https://www.digitalfalconz.com/templates/northbeam",
+    "seo_title": "Northbeam — Roofing & Home Services Template | DigitalFalconz",
+    "title_chars": 61,
+    "meta_description": "A conversion-first home-services website template led by roofing: repairs, replacements and storm damage plus HVAC, plumbing and electrical, financing, plans and 60-second booking.",
+    "description_chars": 180,
+    "h1": "Northbeam — roofs, heat, pipes, power, fixed right",
+    "words": 600,
+    "source_file": "templates/northbeam",
+    "publication_priority": "Core"
+  },
+  "/templates/crest-roofing": {
+    "page_type": "main",
+    "url_path": "/templates/crest-roofing",
+    "canonical": "https://www.digitalfalconz.com/templates/crest-roofing",
+    "seo_title": "Crest Roofing — Roofing Website Template | DigitalFalconz",
+    "title_chars": 57,
+    "meta_description": "A clean roofing-company website template: installation, repairs, replacement, leak detection, gutters and inspections, 25-year warranty, reviews, FAQs and arrange-a-call.",
+    "description_chars": 170,
+    "h1": "Crest Roofing — roofs built to last a lifetime",
+    "words": 600,
+    "source_file": "templates/crest-roofing",
+    "publication_priority": "Core"
   }
 };
 export const orgJsonLd = {

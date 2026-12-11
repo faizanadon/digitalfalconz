@@ -385,4 +385,28 @@ export const TEMPLATES: TemplateEntry[] = [
     cover: "/templates/covers/greyforge-cover.jpg",
     href: "/templates/greyforge",
   },
+  {
+    slug: "northbeam",
+    name: "Northbeam — Home Services",
+    category: "Roofing & Home Services",
+    niche: "roofing",
+    tagline: "Roofs. Heat. Pipes. Power. Fixed right.",
+    description:
+      "A dark, conversion-first home-services website template led by roofing — repairs, replacements and storm damage alongside HVAC, plumbing and electrical, with service-area pages, before-and-after proof, financing, maintenance plans and 60-second booking.",
+    image: "/templates/northbeam/img-01.jpg",
+    cover: "/templates/covers/northbeam-cover.jpg",
+    href: "/templates/northbeam",
+  },
+  {
+    slug: "crest-roofing",
+    name: "Crest Roofing — Built to Last",
+    category: "Roofing",
+    niche: "roofing",
+    tagline: "Roofs built to last a lifetime.",
+    description:
+      "A clean, light roofing-company website template: installation, repairs, replacement, leak detection, gutters and inspections, a 25-year workmanship warranty, homeowner reviews, FAQs and an arrange-a-call flow.",
+    image: "/templates/crest-roofing/img-04.jpg",
+    cover: "/templates/covers/crest-roofing-cover.jpg",
+    href: "/templates/crest-roofing",
+  },
 ];

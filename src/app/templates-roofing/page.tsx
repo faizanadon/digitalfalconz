@@ -41,16 +41,18 @@ export default function TemplatesRoofingPage() {
         }
       >
         <p className="lede">
-          <strong>One roofing template live, with more on the way.</strong>
+          <strong>Three roofing templates live, with more on the way.</strong>
         </p>
         <p className="plain-p">
           GreyForge is a complete website for a documented build practice —
           roofing inspection, replacement, repair and storm restoration
-          alongside custom homes, renovations and commercial fit-outs.
-          A frame-by-frame site archive shows the sequence as it happened,
-          six gates carry the job from first drawing to handover, and a
-          planning estimator gives prospects a first number before they
-          call. More roofing templates are coming to this niche.
+          alongside custom homes, renovations and commercial fit-outs,
+          with a frame-by-frame site archive and a planning estimator.
+          Northbeam leads with roofing and carries HVAC, plumbing and
+          electrical with it — service areas, before-and-after proof,
+          financing and maintenance plans. Crest Roofing is roofing only:
+          installation, repairs, replacement, leak detection, gutters
+          and inspections, backed by a 25-year workmanship warranty.
         </p>
         <p>
           <Link className="btn" href="/contact">
@@ -67,9 +69,10 @@ export default function TemplatesRoofingPage() {
           <Reveal>
             <h2>The roofing templates</h2>
             <p className="plain-p">
-              One template live in this niche today — GreyForge. A complete,
-              working site you can walk through before you commit, with more
-              roofing templates on the way.
+              Three templates live in this niche today — GreyForge,
+              Northbeam and Crest Roofing. Complete, working sites you can
+              walk through before you commit, with more roofing templates
+              on the way.
             </p>
           </Reveal>
           <Stagger className="card-grid">
