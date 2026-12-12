@@ -538,13 +538,13 @@ initBA();
 var testi=[
  ['Everyone who touched our house was actually a Renover employee. That was the whole reason we picked them over three other quotes.','Rachel M.','Riverside','Home Extension','6 Weeks','/templates/renover/img-23.jpg'],
  ['Three weeks, start to finish, and it already feels like the best room in the house.','Marcus T.','Downtown, Ashford','Extension','3 Weeks','/templates/renover/img-24.jpg'],
- ['They matched the new addition to the original house so well that our neighbors didn\'t notice construction had even happened.','Lauren B.','Brookline, Ashford','Bathroom','2 Weeks','/templates/renover/img-25.jpg'],
- ['They sealed off the kitchen properly and kept the mess contained. We barely noticed construction was happening most days.','Priya S.','Sequoia Hills, Ashford','Bathroom','4 Weeks','/templates/renover/img-26.jpg'],
- ['Other quotes were vague about who\'d actually be on-site. With Renover it was the same four people every day, and they finished exactly when they said they would.','David P.','Cedar Park','Kitchen','1 Week','/templates/renover/img-27.jpg'],
- ['One project manager for the whole house meant we only ever had one person to call, for four months straight.','The Whitman Family','Maple Grove, Ashford','Kitchen','5 Weeks','/templates/renover/img-28.jpg']
+ ['They matched the new addition to the original house so well that our neighbors didn\'t notice construction had even happened.','Lauren B.','Brookline, Ashford','Home Extension','2 Weeks','/templates/renover/img-25.jpg'],
+ ['They sealed off the kitchen properly and kept the mess contained. We barely noticed construction was happening most days.','Priya S.','Sequoia Hills, Ashford','Kitchen','4 Weeks','/templates/renover/img-26.jpg'],
+ ['Other quotes were vague about who\'d actually be on-site. With Renover it was the same four people every day, and they finished exactly when they said they would.','David P.','Cedar Park','Full Renovation','','/templates/renover/img-27.jpg'],
+ ['One project manager for the whole house meant we only ever had one person to call, for four months straight.','The Whitman Family','Maple Grove, Ashford','Whole-Home Renovation','4 Months','/templates/renover/img-28.jpg']
 ];
 $('#testi').innerHTML=testi.map(function(t){
- return '<div class="t-card reveal"><p>'+t[0]+'</p><div class="t-who"><img src="'+t[5]+'" alt="Portrait of '+t[1]+'" loading="lazy"><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div><div class="t-meta">'+t[3]+'<br>'+t[4]+'</div></div></div>';
+ return '<div class="t-card reveal"><p>'+t[0]+'</p><div class="t-who"><img src="'+t[5]+'" alt="Portrait of '+t[1]+'" loading="lazy"><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div><div class="t-meta">'+t[3]+(t[4]?'<br>'+t[4]:'')+'</div></div></div>';
 }).join('');
 
 /* faq */
